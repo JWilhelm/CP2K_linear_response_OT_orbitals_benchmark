@@ -1,0 +1,986 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 22:02:10.865
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1217229
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   2b43df52f5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 21:40:21
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                      GTH_BASIS_SETS
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                   response
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             263829340     263829340     263829340     263829340
+ MEMORY| Buffers                   580           580           580           580
+ MEMORY| Cached               77923308      77923308      77923308      77923308
+ MEMORY| Slab                 40393892      40393892      40393892      40393892
+ MEMORY| SReclaimable         34370888      34370888      34370888      34370888
+ MEMORY| MemLikelyFree       366149560     366149560     366149560     366149560
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          3
+                             - Shell sets:                                     6
+                             - Shells:                                        11
+                             - Primitive Cartesian functions:                 15
+                             - Cartesian basis functions:                     24
+                             - Spherical basis functions:                     23
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      0
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                          8
+ Number of occupied orbitals:                                                  4
+ Number of molecular orbitals:                                                 4
+
+ Number of orbital functions:                                                 23
+ Number of independent orbital functions:                                     23
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.30E+00    0.0     0.83545984       -17.0599609544 -1.71E+01
+     2 Broy./Diag. 0.30E+00    0.0     0.23907152       -15.5076995261  1.55E+00
+     3 Broy./Diag. 0.30E+00    0.0     0.10234101       -16.8314056877 -1.32E+00
+     4 Broy./Diag. 0.30E+00    0.0     0.02319068       -17.1758256738 -3.44E-01
+     5 Broy./Diag. 0.30E+00    0.0     0.01121954       -17.1559065504  1.99E-02
+     6 Broy./Diag. 0.30E+00    0.0     0.00668689       -17.1927317436 -3.68E-02
+     7 Broy./Diag. 0.30E+00    0.0     0.00283118       -17.1852449882  7.49E-03
+     8 Broy./Diag. 0.30E+00    0.0     0.00056515       -17.1981096601 -1.29E-02
+     9 Broy./Diag. 0.30E+00    0.0     0.00013330       -17.1977341402  3.76E-04
+    10 Broy./Diag. 0.30E+00    0.0     0.00024620       -17.1971840946  5.50E-04
+    11 Broy./Diag. 0.30E+00    0.0     0.00004623       -17.1972629512 -7.89E-05
+    12 Broy./Diag. 0.30E+00    0.0     0.00002877       -17.1973214278 -5.85E-05
+    13 Broy./Diag. 0.30E+00    0.0     0.00000967       -17.1972941862  2.72E-05
+    14 Broy./Diag. 0.30E+00    0.0     0.00000703       -17.1972971345 -2.95E-06
+    15 Broy./Diag. 0.30E+00    0.0     0.00000174       -17.1973034400 -6.31E-06
+    16 Broy./Diag. 0.30E+00    0.0     0.00000042       -17.1973062810 -2.84E-06
+    17 Broy./Diag. 0.30E+00    0.0     0.00000092       -17.1973081069 -1.83E-06
+    18 Broy./Diag. 0.30E+00    0.0     0.00000011       -17.1973090305 -9.24E-07
+    19 Broy./Diag. 0.30E+00    0.0     0.00000010       -17.1973086327  3.98E-07
+    20 Broy./Diag. 0.30E+00    0.0     0.00000002       -17.1973086229  9.84E-09
+    21 Broy./Diag. 0.30E+00    0.0     0.00000002       -17.1973085461  7.67E-08
+    22 Broy./Diag. 0.30E+00    0.0     4.7093E-09       -17.1973085334  1.27E-08
+
+  *** SCF run converged in    22 steps ***
+
+
+  Electronic density on regular grids:         -7.9999998685        0.0000001315
+  Core density on regular grids:                8.0000000010        0.0000000010
+  Total charge density on r-space grids:        0.0000001325
+  Total charge density g-space grids:           0.0000001325
+
+  Overlap energy of the core charge distribution:               0.00000006198612
+  Self energy of the core charge distribution:                -44.54061621428737
+  Core Hamiltonian energy:                                     12.97225164199117
+  Hartree energy:                                              18.60046723390672
+  Exchange-correlation energy:                                 -4.22941125704337
+
+  Total energy:                                               -17.19730853344674
+
+ ELECTRIC/MAGNETIC MOMENTS
+  Reference Point [Bohr]              0.00000000      0.00000000      0.00000000
+  Charges
+    Electronic=     -8.00000000    Core=     8.00000000    Total=     0.00000000
+  Dipoles are based on the traditional operator.
+  Dipole moment [Debye]
+    X=  0.6321068E-11 Y=  0.1959344E+01 Z= -0.3442995E-09  Total=      1.9593441
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -17.197308533446744
+
+  Localization of ground state orbitals before starting linear response calculation
+
+ LOCALIZE| The spread relative to a set of orbitals is computed
+ LOCALIZE| Orbitals to be localized: All orbitals
+ LOCALIZE| If fractional occupation, fully occupied MOs are those 
+           within occupation tolerance of       0.00000001
+ LOCALIZE| Spread defined by the Berry phase operator 
+ LOCALIZE| Optimal unitary transformation generated by Jacobi algorithm
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Initial Spread (Berry) :                 9.3964127946        8.0704614434
+                                             2.0176153609
+    Localization by iterative distributed Jacobi rotation
+                      Iteration            Functional         Tolerance   Time 
+    Localization  for spin   1 converged in     19 iterations
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Total Spread (Berry) :                   6.8711050810        6.2877719954
+                                             1.5719429988
+
+ WANNIER CENTERS for spin  1
+
+                 --------------- Centers ---------------    --- Spreads ---
+    state      1      4.881219   -5.585567   -5.669178         1.674368
+    state      2     -4.881219   -5.585567   -5.669178         1.674368
+    state      3     -5.669178    4.828750    5.149496         1.761185
+    state      4      5.669178    4.828750   -5.149496         1.761185
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+ LINRES|                                                         LOCALIZED PSI0
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                                FULL_ALL
+ LINRES| EPS                                                            1.0E-10
+ LINRES| MAX_ITER                                                          1000
+
+  Total energy ground state:                                 -17.19730854571803
+
+                   *** Start DCDR calculation ***
+
+
+                   *** Start NVPT/MFPT calculation ***
+
+The reference point is  0.000000  0.000000  0.000000
+The magnetic origin is  0.000000  0.000000  0.000000
+The velocity origin is  0.000000  0.000000  0.000000
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-1-1.lr> not found
+         Response to the perturbation operator referring to atom    1 displaced in x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0084909124        0.00
+        2        PCG       F         0.84E+00      0.0009344006        0.05
+        3        PCG       F         0.64E+00      0.0001416704        0.07
+        4        PCG       F         0.67E+00      0.0000233781        0.10
+        5        PCG       F         0.64E+00      0.0000057593        0.13
+        6        PCG       F         0.76E+00      0.0000004226        0.16
+        7        PCG       F         0.87E+00      0.0000000711        0.19
+        8        PCG       F         0.60E+00      0.0000000039        0.22
+        9        PCG       F         0.88E+00      0.0000000001        0.25
+       10        PCG       F         0.97E+00      0.0000000000        0.29
+  The linear solver converged in   10 iterations.                           0.29
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-1-1.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-1-1.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            1  in x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.4063436354        0.00
+        2        PCG       F         0.97E+00      0.0372428747        0.00
+        3        PCG       F         0.72E+00      0.0056777066        0.00
+        4        PCG       F         0.86E+00      0.0008540873        0.01
+        5        PCG       F         0.93E+00      0.0000735397        0.01
+        6        PCG       F         0.70E+00      0.0000091974        0.01
+        7        PCG       F         0.98E+00      0.0000002662        0.01
+        8        PCG       F         0.10E+01      0.0000000179        0.01
+        9        PCG       F         0.12E+01      0.0000000016        0.01
+       10        PCG       F         0.97E+00      0.0000000001        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-1-1.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-2-1.lr> not found
+         Response to the perturbation operator referring to atom    1 displaced in y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0407791061        0.00
+        2        PCG       F         0.91E+00      0.0053975178        0.04
+        3        PCG       F         0.51E+00      0.0004785335        0.06
+        4        PCG       F         0.61E+00      0.0000651249        0.09
+        5        PCG       F         0.58E+00      0.0000041520        0.12
+        6        PCG       F         0.78E+00      0.0000001968        0.15
+        7        PCG       F         0.64E+00      0.0000000303        0.18
+        8        PCG       F         0.77E+00      0.0000000018        0.22
+        9        PCG       F         0.94E+00      0.0000000001        0.25
+       10        PCG       F         0.11E+01      0.0000000000        0.28
+  The linear solver converged in   10 iterations.                           0.28
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-2-1.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-2-1.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            1  in y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.3770170468        0.00
+        2        PCG       F         0.93E+00      0.0554724212        0.00
+        3        PCG       F         0.67E+00      0.0067456343        0.00
+        4        PCG       F         0.88E+00      0.0007327377        0.00
+        5        PCG       F         0.10E+01      0.0000574256        0.01
+        6        PCG       F         0.77E+00      0.0000097653        0.01
+        7        PCG       F         0.90E+00      0.0000002772        0.01
+        8        PCG       F         0.99E+00      0.0000000176        0.01
+        9        PCG       F         0.12E+01      0.0000000017        0.01
+       10        PCG       F         0.98E+00      0.0000000001        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-2-1.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-3-1.lr> not found
+         Response to the perturbation operator referring to atom    1 displaced in z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2357832063        0.00
+        2        PCG       F         0.98E+00      0.0186184119        0.03
+        3        PCG       F         0.69E+00      0.0012498121        0.07
+        4        PCG       F         0.40E+00      0.0000474629        0.10
+        5        PCG       F         0.90E+00      0.0000078523        0.13
+        6        PCG       F         0.56E+00      0.0000004611        0.16
+        7        PCG       F         0.95E+00      0.0000000395        0.19
+        8        PCG       F         0.74E+00      0.0000000062        0.21
+        9        PCG       F         0.68E+00      0.0000000004        0.24
+       10        PCG       F         0.12E+01      0.0000000000        0.27
+  The linear solver converged in   10 iterations.                           0.27
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-3-1.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-3-1.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            1  in z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.6783570968        0.00
+        2        PCG       F         0.10E+01      0.0337856411        0.00
+        3        PCG       F         0.82E+00      0.0044770389        0.00
+        4        PCG       F         0.84E+00      0.0008589291        0.01
+        5        PCG       F         0.82E+00      0.0000559421        0.01
+        6        PCG       F         0.82E+00      0.0000120986        0.01
+        7        PCG       F         0.80E+00      0.0000003044        0.01
+        8        PCG       F         0.10E+01      0.0000000230        0.01
+        9        PCG       F         0.11E+01      0.0000000018        0.01
+       10        PCG       F         0.10E+01      0.0000000001        0.01
+       11        PCG       F         0.11E+01      0.0000000000        0.01
+  The linear solver converged in   11 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-3-1.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-1-2.lr> not found
+         Response to the perturbation operator referring to atom    2 displaced in x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0036509222        0.00
+        2        PCG       F         0.74E+00      0.0004922443        0.04
+        3        PCG       F         0.49E+00      0.0000644603        0.07
+        4        PCG       F         0.76E+00      0.0000035181        0.10
+        5        PCG       F         0.10E+01      0.0000007724        0.13
+        6        PCG       F         0.59E+00      0.0000000713        0.16
+        7        PCG       F         0.98E+00      0.0000000060        0.20
+        8        PCG       F         0.90E+00      0.0000000005        0.23
+        9        PCG       F         0.65E+00      0.0000000001        0.26
+  The linear solver converged in    9 iterations.                           0.26
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-1-2.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-1-2.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            2  in x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2968618435        0.00
+        2        PCG       F         0.86E+00      0.0242825322        0.00
+        3        PCG       F         0.61E+00      0.0014753473        0.00
+        4        PCG       F         0.72E+00      0.0001039163        0.00
+        5        PCG       F         0.99E+00      0.0000251240        0.01
+        6        PCG       F         0.76E+00      0.0000015716        0.01
+        7        PCG       F         0.11E+01      0.0000000798        0.01
+        8        PCG       F         0.97E+00      0.0000000033        0.01
+        9        PCG       F         0.10E+01      0.0000000003        0.01
+       10        PCG       F         0.11E+01      0.0000000000        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-1-2.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-2-2.lr> not found
+         Response to the perturbation operator referring to atom    2 displaced in y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0030042163        0.00
+        2        PCG       F         0.79E+00      0.0003024871        0.03
+        3        PCG       F         0.58E+00      0.0000577596        0.06
+        4        PCG       F         0.62E+00      0.0000051289        0.08
+        5        PCG       F         0.67E+00      0.0000009387        0.11
+        6        PCG       F         0.77E+00      0.0000000520        0.14
+        7        PCG       F         0.98E+00      0.0000000123        0.17
+        8        PCG       F         0.66E+00      0.0000000014        0.19
+        9        PCG       F         0.88E+00      0.0000000001        0.22
+  The linear solver converged in    9 iterations.                           0.22
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-2-2.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-2-2.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            2  in y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2360379764        0.00
+        2        PCG       F         0.85E+00      0.0212977494        0.00
+        3        PCG       F         0.62E+00      0.0014065976        0.00
+        4        PCG       F         0.76E+00      0.0001209179        0.00
+        5        PCG       F         0.10E+01      0.0000266135        0.00
+        6        PCG       F         0.73E+00      0.0000017636        0.01
+        7        PCG       F         0.11E+01      0.0000000890        0.01
+        8        PCG       F         0.95E+00      0.0000000033        0.01
+        9        PCG       F         0.98E+00      0.0000000002        0.01
+       10        PCG       F         0.11E+01      0.0000000000        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-2-2.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-3-2.lr> not found
+         Response to the perturbation operator referring to atom    2 displaced in z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0022263561        0.00
+        2        PCG       F         0.98E+00      0.0000560555        0.03
+        3        PCG       F         0.70E+00      0.0000063547        0.06
+        4        PCG       F         0.52E+00      0.0000004540        0.09
+        5        PCG       F         0.57E+00      0.0000000798        0.12
+        6        PCG       F         0.74E+00      0.0000000044        0.14
+        7        PCG       F         0.92E+00      0.0000000006        0.17
+        8        PCG       F         0.90E+00      0.0000000001        0.20
+        9        PCG       F         0.60E+00      0.0000000000        0.24
+  The linear solver converged in    9 iterations.                           0.24
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-3-2.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-3-2.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            2  in z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2286768072        0.00
+        2        PCG       F         0.90E+00      0.0156116365        0.00
+        3        PCG       F         0.60E+00      0.0009525238        0.00
+        4        PCG       F         0.73E+00      0.0000833208        0.01
+        5        PCG       F         0.10E+01      0.0000184541        0.01
+        6        PCG       F         0.72E+00      0.0000012292        0.01
+        7        PCG       F         0.11E+01      0.0000000656        0.01
+        8        PCG       F         0.97E+00      0.0000000024        0.01
+        9        PCG       F         0.10E+01      0.0000000002        0.01
+       10        PCG       F         0.11E+01      0.0000000000        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-3-2.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-1-3.lr> not found
+         Response to the perturbation operator referring to atom    3 displaced in x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0029859948        0.00
+        2        PCG       F         0.89E+00      0.0005012069        0.04
+        3        PCG       F         0.54E+00      0.0000851394        0.07
+        4        PCG       F         0.70E+00      0.0000096961        0.10
+        5        PCG       F         0.65E+00      0.0000015036        0.13
+        6        PCG       F         0.92E+00      0.0000001248        0.17
+        7        PCG       F         0.89E+00      0.0000000156        0.21
+        8        PCG       F         0.62E+00      0.0000000020        0.25
+        9        PCG       F         0.86E+00      0.0000000001        0.28
+       10        PCG       F         0.96E+00      0.0000000000        0.31
+  The linear solver converged in   10 iterations.                           0.31
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-1-3.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-1-3.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            3  in x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.1189182573        0.00
+        2        PCG       F         0.13E+01      0.0091470822        0.00
+        3        PCG       F         0.83E+00      0.0019293661        0.00
+        4        PCG       F         0.78E+00      0.0002644379        0.00
+        5        PCG       F         0.85E+00      0.0000103404        0.01
+        6        PCG       F         0.10E+01      0.0000004703        0.01
+        7        PCG       F         0.91E+00      0.0000000650        0.01
+        8        PCG       F         0.77E+00      0.0000000078        0.01
+        9        PCG       F         0.10E+01      0.0000000004        0.01
+       10        PCG       F         0.92E+00      0.0000000000        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-1-3.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-2-3.lr> not found
+         Response to the perturbation operator referring to atom    3 displaced in y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0025551415        0.00
+        2        PCG       F         0.93E+00      0.0003052238        0.04
+        3        PCG       F         0.57E+00      0.0000478826        0.07
+        4        PCG       F         0.66E+00      0.0000070207        0.10
+        5        PCG       F         0.58E+00      0.0000009053        0.13
+        6        PCG       F         0.80E+00      0.0000000528        0.17
+        7        PCG       F         0.75E+00      0.0000000077        0.20
+        8        PCG       F         0.65E+00      0.0000000006        0.23
+        9        PCG       F         0.91E+00      0.0000000000        0.26
+  The linear solver converged in    9 iterations.                           0.26
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-2-3.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-2-3.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            3  in y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.1655284874        0.00
+        2        PCG       F         0.12E+01      0.0184933781        0.00
+        3        PCG       F         0.74E+00      0.0026157031        0.00
+        4        PCG       F         0.79E+00      0.0003940296        0.00
+        5        PCG       F         0.95E+00      0.0000317664        0.01
+        6        PCG       F         0.76E+00      0.0000045714        0.01
+        7        PCG       F         0.82E+00      0.0000001409        0.01
+        8        PCG       F         0.10E+01      0.0000000107        0.01
+        9        PCG       F         0.12E+01      0.0000000008        0.01
+       10        PCG       F         0.96E+00      0.0000000000        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-2-3.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdR-3-3.lr> not found
+         Response to the perturbation operator referring to atom    3 displaced in z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0020695464        0.00
+        2        PCG       F         0.11E+01      0.0000525543        0.03
+        3        PCG       F         0.69E+00      0.0000098475        0.05
+        4        PCG       F         0.66E+00      0.0000008130        0.09
+        5        PCG       F         0.74E+00      0.0000002039        0.11
+        6        PCG       F         0.49E+00      0.0000000060        0.15
+        7        PCG       F         0.85E+00      0.0000000005        0.17
+        8        PCG       F         0.75E+00      0.0000000000        0.20
+  The linear solver converged in    8 iterations.                           0.20
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdR-3-3.lr>
+         *** Self consistent optimization of the response wavefunction ***
+
+ LINRES| Restart file  <response-RESTART-dCdV-3-3.lr> not found
+ Response to the perturbation operator referring to the velocity of atom            3  in z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.1592973062        0.00
+        2        PCG       F         0.13E+01      0.0112140766        0.00
+        3        PCG       F         0.93E+00      0.0013090045        0.00
+        4        PCG       F         0.95E+00      0.0002457187        0.00
+        5        PCG       F         0.69E+00      0.0000166914        0.00
+        6        PCG       F         0.90E+00      0.0000022059        0.01
+        7        PCG       F         0.64E+00      0.0000001419        0.01
+        8        PCG       F         0.10E+01      0.0000000112        0.01
+        9        PCG       F         0.12E+01      0.0000000007        0.01
+       10        PCG       F         0.94E+00      0.0000000000        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <response-RESTART-dCdV-3-3.lr>
+APT | Write the final APT matrix per atom (Position perturbation)
+APT | Atom  1 - GAPT        0.384882
+APT |       -0.564104      -0.000017      -0.000001
+APT |       -0.000018      -0.225256       0.000002
+APT |        0.000014       0.000004       1.944007
+APT | Atom  2 - GAPT        0.220008
+APT |        0.198114      -0.072665       0.000015
+APT |       -0.118774       0.123858       0.000013
+APT |       -0.000003       0.000002       0.338050
+APT | Atom  3 - GAPT        0.220008
+APT |        0.198121       0.072690       0.000001
+APT |        0.118759       0.123858       0.000005
+APT |        0.000001       0.000014       0.338045
+NVP | Write the final APT matrix per atom (Velocity perturbation)
+NVP | Atom  1 - GAPT        0.297441
+NVP |       -0.430780      -0.000031      -0.000005
+NVP |       -0.000029      -0.228802      -0.000001
+NVP |        0.000015       0.000006       1.551906
+NVP | Atom  2 - GAPT        0.173385
+NVP |        0.128937      -0.137187       0.000016
+NVP |       -0.091854       0.094891       0.000014
+NVP |       -0.000020       0.000016       0.296326
+NVP | Atom  3 - GAPT        0.173392
+NVP |        0.128978       0.137227       0.000003
+NVP |        0.091836       0.094878       0.000006
+NVP |        0.000014       0.000018       0.296319
+NVP | Write the final AAT matrix per atom (Velocity perturbation)
+NVP | Atom  1
+NVP |        0.000140      -2.442130       2.480729
+NVP |        1.297113      -0.000148      -0.605680
+NVP |        8.523213      -9.489223      -0.000062
+NVP | Atom  2
+NVP |        0.777839      -0.977508      -0.137528
+NVP |        1.170517      -0.520830      -0.210030
+NVP |        0.272892      -0.532832       0.000198
+NVP | Atom  3
+NVP |       -0.777952       2.439567      -2.321408
+NVP |       -2.246228       0.520608       0.594690
+NVP |        4.012204      -2.135755       0.000043
+APT | Position perturbation sum rules
+APT |              Total APT      Dipole         R * APT        AAT
+APT |   1  1      -0.167868       0.000000       0.000252       0.000000       0.000119
+APT |   1  2       0.000007      -0.000000      -0.951740       0.000000       0.448654
+APT |   1  3       0.000015      -0.770865       0.079959       0.000000       0.383627
+APT |   2  1      -0.000034       0.000000      -0.127210       0.000000       0.059967
+APT |   2  2       0.022461       0.000000      -0.000059       0.000000       0.000028
+APT |   2  3       0.000019       0.000000       0.127270       0.000000       0.059996
+APT |   3  1       0.000012       0.770865      14.151688       0.000000       6.497101
+APT |   3  2       0.000021      -0.000000     -14.853748       0.000000       7.002124
+APT |   3  3       2.620102       0.000000       0.000024       0.000000       0.000011
+                                                                              14.451627
+NVP | Velocity perturbation sum rules
+NVP |              Total APT      Dipole         R * APT        AAT
+NVP |   1  1      -0.172865       0.000000       0.000304       0.000028       0.000137
+NVP |   1  2       0.000009      -0.000000      -0.980005      -0.980071       0.461994
+NVP |   1  3       0.000014      -0.770865       0.335640       0.021793       0.465613
+NVP |   2  1      -0.000047       0.000000       0.221527       0.221403       0.104400
+NVP |   2  2      -0.039033       0.000000      -0.000171      -0.000370       0.000151
+NVP |   2  3       0.000020       0.000000      -0.221360      -0.221020       0.104270
+NVP |   3  1       0.000009       0.770865      11.626599      12.808309       5.417497
+NVP |   3  2       0.000040      -0.000000     -12.157775     -12.157810       5.731238
+NVP |   3  3       2.144551       0.000000       0.000033       0.000179       0.000078
+                                                                              12.285378
+
+ ===============================================================================
+                        ENDED LINRES CALCULATION
+ ===============================================================================
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    13 x     5 x     4                99320       0.0%    100.0%      0.0%     
+ flops     5 x    13 x     4                99320       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     4               114600       0.0%    100.0%      0.0%     
+ flops    13 x    13 x     4               258232       0.0%    100.0%      0.0%     
+ flops    10 x     4 x     5               403200       0.0%    100.0%      0.0%     
+ flops     5 x     4 x     5               580000       0.0%    100.0%      0.0%     
+ flops     5 x     4 x    13               754000       0.0%    100.0%      0.0%     
+ flops    13 x     4 x    13               980200       0.0%    100.0%      0.0%     
+ flops    13 x     4 x     5              1278160       0.0%    100.0%      0.0%     
+ flops    10 x     4 x    18              1451520       0.0%    100.0%      0.0%     
+ flops    13 x     4 x    18              1886976       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         7.905528E+06       0.0%    100.0%      0.0%
+ flops max/rank                      4.502888E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                              11703       0.0%    100.0%      0.0%
+ number of processed stacks                  9146       0.0%    100.0%      0.0%
+ average stack size                                     0.0       1.3       0.0
+ marketing flops                     8.142368E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           1924
+ max memory usage/rank             959.000576E+06
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                    3848
+ MPI messages size (bytes):
+  total size                         1.416064E+06
+  min size                           0.000000E+00
+  max size                         736.000000E+00
+  average size                     368.000000E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                 191                        0
+       128 < size <=     8192                3657                  1416064
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               12                     12.
+ MP_Allreduce         8211                      8.
+ MP_Alltoall         34785                    383.
+ MP_ISend            12994                    164.
+ MP_IRecv            13376                     99.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 1     collocate ortho    CPU                                  10752      20.97%
+ 0     collocate ortho    CPU                                   9024      17.60%
+ 1     integrate ortho    CPU                                   7094      13.84%
+ 2     collocate ortho    CPU                                   7002      13.66%
+ 0     integrate ortho    CPU                                   5875      11.46%
+ 2     integrate ortho    CPU                                   5380      10.49%
+ 3     integrate ortho    CPU                                   2384       4.65%
+ 3     collocate ortho    CPU                                   2256       4.40%
+ 4     integrate ortho    CPU                                    810       1.58%
+ 4     collocate ortho    CPU                                    402       0.78%
+ 5     integrate ortho    CPU                                    192       0.37%
+ 5     collocate ortho    CPU                                     60       0.12%
+ 6     integrate ortho    CPU                                     19       0.04%
+ 2     collocate general  CPU                                      9       0.02%
+ 6     collocate ortho    CPU                                      6       0.01%
+ 0     collocate general  CPU                                      3       0.01%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           5784     0.000     0.000     1.165     1.165
+ 2d_local                          2884     0.003     0.003     0.823     0.830
+ 2d_l_bw_o_60_60_30                 956     0.423     0.426     0.423     0.426
+ 2d_l_fw_o_60_60_30                 884     0.346     0.349     0.346     0.349
+ 1d_local                          2884     0.003     0.003     0.338     0.344
+ 1d_l_bw_o_60_1800                  956     0.169     0.172     0.169     0.172
+ 1d_l_fw_o_60_1800                  884     0.146     0.149     0.146     0.149
+ 2d_l_fw_o_36_36_18                 201     0.025     0.025     0.025     0.025
+ 2d_l_bw_o_36_36_18                 147     0.022     0.022     0.022     0.022
+ 1d_l_fw_o_36_649                   201     0.005     0.010     0.005     0.010
+ 1d_l_bw_o_36_649                   147     0.004     0.007     0.004     0.007
+ register_2d_local                    8     0.000     0.000     0.003     0.003
+ 2d_l_fw_o_20_20_10                 201     0.002     0.002     0.002     0.002
+ 2d_l_bw_o_20_20_10                 147     0.001     0.002     0.001     0.002
+ register_2d_l_fw_o_36_36_18          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_36_36_18          1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_60_60_30          1     0.001     0.001     0.001     0.001
+ 1d_l_bw_o_20_201                   147     0.000     0.001     0.000     0.001
+ 1d_l_fw_o_20_201                   201     0.000     0.001     0.000     0.001
+ 2d_l_fw_o_12_12_6                  201     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_12_12_6                  147     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_60_60_30          1     0.000     0.000     0.000     0.000
+ register_1d_local                    8     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_12_73                    201     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_12_73                    147     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_20_20_10          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_12_12_6           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_649            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_649            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_60_1800           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_60_1800           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_20_20_10          1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_12_12_6           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_20_201            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_73             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_20_201            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_73             1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           2           2
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 257
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                5
+ MP_Bcast              253                  32450.
+ MP_Allreduce         3087                     34.
+ MP_Sync                29
+ MP_Alltoall          3314                2014242.
+ MP_SendRecv           980                 236053.
+ MP_ISendRecv          588                 272384.
+ MP_Wait               588
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ E. Ditler, T. Zimmermann, C. Kumar, S. Luber.
+ J. Chem. Theory Comput. 18, 2448-2461 (2022).
+ Implementation of Nuclear Velocity Perturbation and Magnetic Field Perturbation 
+ Theory in CP2K and Their Application to Vibrational Circular Dichroism.
+ https://doi.org/10.1021/acs.jctc.2c00006
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ A. D. Becke.
+ Phys. Rev. A 38, 3098-3100 (1988).
+ Density-functional exchange-energy approximation with correct asymptotic 
+ behavior.
+ https://doi.org/10.1103/PhysRevA.38.3098
+
+ C. T. Lee, W. T. Yang, R. G. Parr.
+ Phys. Rev. B 37, 785-789 (1988).
+ Development of the Colle-Salvetti correlation-energy formula into a functional 
+ of the electron density.
+ https://doi.org/10.1103/PhysRevB.37.785
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.004    5.136    5.136
+ linres_calculation                   1  2.0    0.000    0.000    4.330    4.330
+ linres_calculation_low               1  3.0    0.000    0.000    4.330    4.330
+ fft_wrap_pw1pw2                   2884 10.0    0.012    0.012    2.527    2.564
+ linres_solver                       18  5.0    0.006    0.010    2.406    2.406
+ fft_wrap_pw1pw2_130               1840 11.1    0.060    0.064    2.322    2.356
+ apply_op                           175  6.0    0.003    0.003    2.351    2.355
+ dcdr_response_dR                     9  4.0    0.000    0.000    2.329    2.329
+ fft3d_ps                          2884 12.0    1.455    1.458    2.121    2.158
+ apply_op_2_dft                      75  7.0    0.003    0.003    1.413    1.413
+ qs_fxc_apply                        75  8.0    0.001    0.001    1.002    1.003
+ qs_fxc_eval                         75  9.0    0.106    0.107    1.001    1.002
+ qs_rho_update_rho_low              192  7.0    0.001    0.001    0.899    0.899
+ calculate_rho_elec                 192  8.0    0.040    0.040    0.898    0.898
+ qs_vxc_create                       45  7.4    0.001    0.001    0.809    0.840
+ xc_vxc_pw_create                    45  8.4    0.017    0.017    0.809    0.839
+ xc_rho_set_and_dset_create          64  9.3    0.129    0.129    0.788    0.820
+ xc_pw_divergence                   138 10.2    0.075    0.076    0.787    0.790
+ density_rs2pw                      201  9.0    0.004    0.004    0.782    0.785
+ qs_energies                          1  2.0    0.000    0.000    0.776    0.776
+ scf_env_do_scf                       1  3.0    0.000    0.000    0.748    0.748
+ scf_env_do_scf_inner_loop           22  4.0    0.001    0.002    0.748    0.748
+ xc_calc_2nd_deriv_analytical        93  9.6    0.135    0.137    0.702    0.702
+ cp_dbcsr_sm_fm_multiply           1733  5.7    0.009    0.009    0.611    0.618
+ qs_ks_update_qs_env                 23  5.0    0.000    0.000    0.542    0.543
+ qs_fxc_create                       18  6.0    0.000    0.001    0.541    0.541
+ rebuild_ks_matrix                   23  6.0    0.000    0.000    0.540    0.540
+ qs_ks_build_kohn_sham_matrix        23  7.0    0.003    0.003    0.540    0.540
+ qs_fxc_calculate                    18  7.0    0.027    0.027    0.540    0.540
+ build_matrix_hr_rh                  19  5.0    0.000    0.000    0.531    0.531
+ vcd_build_op_dV                      9  4.0    0.000    0.000    0.530    0.530
+ prepare_per_atom                     3  4.0    0.000    0.000    0.512    0.512
+ mp_alltoall_z22v                  2884 14.0    0.474    0.512    0.474    0.512
+ build_vhxc_matrices                 19  6.0    0.001    0.001    0.433    0.463
+ dcdr_build_op_dR                     9  4.0    0.000    0.000    0.418    0.418
+ integrate_v_rspace                 125  7.8    0.003    0.003    0.412    0.413
+ dbcsr_multiply_generic            1924  7.8    0.026    0.027    0.406    0.409
+ apply_op_constant_term               9  5.0    0.001    0.001    0.403    0.403
+ d_vhxc_dR                            3  5.0    0.000    0.000    0.380    0.380
+ potential_pw2rs                    147  8.6    0.004    0.004    0.378    0.378
+ cp_dbcsr_sm_fm_multiply_core      1733  6.7    0.002    0.002    0.358    0.361
+ p_env_update_rho                    75  7.0    0.000    0.000    0.359    0.359
+ x_to_yz                           1397 12.7    0.082    0.083    0.322    0.355
+ yz_to_x                           1487 13.2    0.093    0.096    0.327    0.328
+ xc_functional_eval                 128 10.3    0.001    0.001    0.303    0.304
+ aat_dV                               9  4.0    0.001    0.001    0.291    0.291
+ xc_prep_2nd_deriv                   19  8.1    0.000    0.000    0.270    0.271
+ make_m2s                          3848  8.8    0.013    0.013    0.192    0.195
+ dbcsr_complete_redistribute       3961  7.9    0.048    0.049    0.188    0.190
+ lyp_lda_eval                        64 11.3    0.174    0.175    0.174    0.175
+ fft_wrap_pw1pw2_50                 348 10.8    0.006    0.006    0.155    0.158
+ copy_dbcsr_to_fm                  1767  6.7    0.006    0.006    0.143    0.144
+ apply_op_1                         175  7.0    0.000    0.000    0.133    0.137
+ transfer_rs2pw                     814  9.9    0.003    0.003    0.132    0.135
+ make_images                       3848  9.8    0.029    0.029    0.130    0.130
+ xb88_lda_eval                       64 11.3    0.128    0.128    0.128    0.128
+ build_rcore_matrices                19  6.0    0.095    0.125    0.095    0.125
+ pw_scatter_p                      1397 11.7    0.118    0.121    0.118    0.121
+ multiply_cannon                   1924  8.8    0.044    0.045    0.116    0.119
+ grid_collocate_task_list           192  9.0    0.108    0.110    0.108    0.110
+ pw_gather_p                       1487 12.2    0.101    0.105    0.101    0.105
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 22:02:16.186
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1217229
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

@@ -1,0 +1,1671 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 21:05:08.374
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                669641
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   45d27ec517
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 13:21:41
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                   response
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             235377836     235377836     235378340     235378088
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              141102632     141102632     141102632     141102632
+ MEMORY| Slab                 38884148      38884148      38884148      38884148
+ MEMORY| SReclaimable         33795636      33795636      33795636      33795636
+ MEMORY| MemLikelyFree       400102812     400102812     400103316     400103064
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          8
+                             - Shell sets:                                     8
+                             - Shells:                                        40
+                             - Primitive Cartesian functions:                 48
+                             - Cartesian basis functions:                     92
+                             - Spherical basis functions:                     88
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      1
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                              60
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        Outer loop SCF in use 
+                        No variables optimised in outer loop
+                        eps_scf                                         1.00E-07
+                        max_scf                                                5
+                        No outer loop optimization
+                        step_size                                       5.00E-01
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         64
+ Number of occupied orbitals:                                                 32
+ Number of molecular orbitals:                                                32
+
+ Number of orbital functions:                                                 88
+ Number of independent orbital functions:                                     88
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     1 OT DIIS     0.15E+00    0.1     0.16195698      -312.9534892068 -3.13E+02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     2 OT DIIS     0.15E+00    0.2     0.19124561      -313.9509845891 -9.97E-01
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     3 OT DIIS     0.15E+00    0.2     0.08441465      -316.3407033948 -2.39E+00
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     4 OT DIIS     0.15E+00    0.2     0.03106623      -317.0640135467 -7.23E-01
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     5 OT DIIS     0.15E+00    0.2     0.02375242      -317.2082327902 -1.44E-01
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     6 OT DIIS     0.15E+00    0.2     0.01972121      -317.2952814449 -8.70E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     7 OT DIIS     0.15E+00    0.2     0.01244986      -317.3713065562 -7.60E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     8 OT DIIS     0.15E+00    0.2     0.01108252      -317.4166963421 -4.54E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     9 OT DIIS     0.15E+00    0.2     0.00895374      -317.4406808689 -2.40E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    10 OT DIIS     0.15E+00    0.2     0.00925413      -317.4414455529 -7.65E-04
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    11 OT DIIS     0.15E+00    0.2     0.00335094      -317.4536920978 -1.22E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    12 OT DIIS     0.15E+00    0.2     0.00186004      -317.4571235925 -3.43E-03
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    13 OT DIIS     0.15E+00    0.2     0.00150180      -317.4583487964 -1.23E-03
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    14 OT DIIS     0.15E+00    0.2     0.00154184      -317.4586317785 -2.83E-04
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    15 OT DIIS     0.15E+00    0.2     0.00073486      -317.4589407454 -3.09E-04
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    16 OT DIIS     0.15E+00    0.2     0.00047835      -317.4590751615 -1.34E-04
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    17 OT DIIS     0.15E+00    0.2     0.00031843      -317.4591342950 -5.91E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    18 OT DIIS     0.15E+00    0.2     0.00019842      -317.4591696098 -3.53E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    19 OT DIIS     0.15E+00    0.2     0.00016711      -317.4591725149 -2.91E-06
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    20 OT DIIS     0.15E+00    0.2     0.00009608      -317.4591787221 -6.21E-06
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    21 OT DIIS     0.15E+00    0.2     0.00006683      -317.4591804252 -1.70E-06
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    22 OT DIIS     0.15E+00    0.2     0.00007718      -317.4591807520 -3.27E-07
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    23 OT DIIS     0.15E+00    0.2     0.00004453      -317.4591810901 -3.38E-07
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    24 OT DIIS     0.15E+00    0.2     0.00002724      -317.4591812981 -2.08E-07
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    25 OT DIIS     0.15E+00    0.2     0.00001755      -317.4591814016 -1.04E-07
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    26 OT DIIS     0.15E+00    0.2     0.00001314      -317.4591814802 -7.85E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    27 OT DIIS     0.15E+00    0.2     0.00001343      -317.4591815112 -3.11E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    28 OT DIIS     0.15E+00    0.2     0.00000870      -317.4591815379 -2.66E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    29 OT DIIS     0.15E+00    0.2     0.00000656      -317.4591815603 -2.24E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    30 OT DIIS     0.15E+00    0.2     0.00000695      -317.4591815681 -7.79E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    31 OT DIIS     0.15E+00    0.2     0.00000570      -317.4591815725 -4.40E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    32 OT DIIS     0.15E+00    0.2     0.00000358      -317.4591815775 -5.04E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    33 OT DIIS     0.15E+00    0.2     0.00000263      -317.4591815803 -2.76E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    34 OT DIIS     0.15E+00    0.2     0.00000168      -317.4591815820 -1.74E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    35 OT DIIS     0.15E+00    0.2     0.00000161      -317.4591815828 -7.78E-10
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    36 OT DIIS     0.15E+00    0.2     0.00000113      -317.4591815830 -2.00E-10
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    37 OT DIIS     0.15E+00    0.2     0.00000079      -317.4591815832 -2.67E-10
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    38 OT DIIS     0.15E+00    0.2     0.00000077      -317.4591815833 -9.26E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    39 OT DIIS     0.15E+00    0.2     0.00000079      -317.4591815834 -3.14E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    40 OT DIIS     0.15E+00    0.2     0.00000042      -317.4591815834 -3.28E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    41 OT DIIS     0.15E+00    0.2     0.00000030      -317.4591815834 -2.08E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    42 OT DIIS     0.15E+00    0.2     0.00000021      -317.4591815834 -1.11E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    43 OT DIIS     0.15E+00    0.2     0.00000018      -317.4591815834 -8.24E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    44 OT DIIS     0.15E+00    0.2     0.00000016      -317.4591815834 -1.99E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    45 OT DIIS     0.15E+00    0.2     0.00000012      -317.4591815834 -1.36E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    46 OT DIIS     0.15E+00    0.2     0.00000010      -317.4591815834  1.65E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    47 OT DIIS     0.15E+00    0.2     0.00000011      -317.4591815834  2.61E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    48 OT DIIS     0.15E+00    0.2     0.00000007      -317.4591815834  1.88E-12
+
+  *** SCF run converged in    48 steps ***
+
+
+  Electronic density on regular grids:        -64.0000519316       -0.0000519316
+  Core density on regular grids:               64.0000000000       -0.0000000000
+  Total charge density on r-space grids:       -0.0000519317
+  Total charge density g-space grids:          -0.0000519317
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -728.30595031637870
+  Core Hamiltonian energy:                                    218.03830103434117
+  Hartree energy:                                             242.02074107638703
+  Exchange-correlation energy:                                -49.21227337778093
+
+  Total energy:                                              -317.45918158343142
+
+  outer SCF iter =    1 RMS gradient =   0.73E-07 energy =       -317.4591815834
+  outer SCF loop converged in   1 iterations or   48 steps
+
+
+ MO| EIGENVALUES, OCCUPATION NUMBERS, AND SPHERICAL EIGENVECTORS
+ MO|
+ MO|                             1            2            3            4
+ MO|                         -2.434331    -2.411019    -2.410706    -2.410706
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s        0.983023     0.007114    -0.000000    -0.000000
+ MO|    2     1 Mg  3s       -0.104532    -0.003401     0.000000     0.000000
+ MO|    3     1 Mg  4s       -0.046563    -0.000252     0.000000     0.000000
+ MO|    4     1 Mg  3py       0.000000     0.000000    -0.000000    -0.000000
+ MO|    5     1 Mg  3pz       0.000000     0.000000     0.000000    -0.000000
+ MO|    6     1 Mg  3px      -0.000000     0.000000     0.000000    -0.000000
+ MO|    7     1 Mg  4py      -0.000000    -0.000000     0.000000    -0.000000
+ MO|    8     1 Mg  4pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|    9     1 Mg  4px       0.000000     0.000000    -0.000000     0.000000
+ MO|
+ MO|   10     2 Mg  2s        0.013453    -0.577388     0.635181    -0.509129
+ MO|   11     2 Mg  3s        0.035104     0.007778    -0.018294     0.014663
+ MO|   12     2 Mg  4s        0.006355     0.002185    -0.005641     0.004522
+ MO|   13     2 Mg  3py       0.000000     0.000000    -0.000000     0.000000
+ MO|   14     2 Mg  3pz      -0.000000     0.000000    -0.000000     0.000000
+ MO|   15     2 Mg  3px      -0.000000    -0.000000     0.000000    -0.000000
+ MO|   16     2 Mg  4py      -0.000000     0.000000     0.000000     0.000000
+ MO|   17     2 Mg  4pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|   18     2 Mg  4px      -0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   19     3 Mg  2s        0.013453    -0.577395    -0.758510    -0.295502
+ MO|   20     3 Mg  3s        0.035104     0.007778     0.021846     0.008511
+ MO|   21     3 Mg  4s        0.006355     0.002185     0.006737     0.002625
+ MO|   22     3 Mg  3py       0.000000     0.000000     0.000000     0.000000
+ MO|   23     3 Mg  3pz       0.000000     0.000000     0.000000     0.000000
+ MO|   24     3 Mg  3px       0.000000     0.000000     0.000000     0.000000
+ MO|   25     3 Mg  4py       0.000000     0.000000    -0.000000    -0.000000
+ MO|   26     3 Mg  4pz      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   27     3 Mg  4px       0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   28     4 Mg  2s        0.013453    -0.577372     0.123342     0.804656
+ MO|   29     4 Mg  3s        0.035104     0.007777    -0.003552    -0.023175
+ MO|   30     4 Mg  4s        0.006355     0.002185    -0.001095    -0.007146
+ MO|   31     4 Mg  3py       0.000000     0.000000    -0.000000    -0.000000
+ MO|   32     4 Mg  3pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|   33     4 Mg  3px       0.000000    -0.000000     0.000000     0.000000
+ MO|   34     4 Mg  4py      -0.000000     0.000000     0.000000    -0.000000
+ MO|   35     4 Mg  4pz      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   36     4 Mg  4px       0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   37     5  O  2s       -0.004823    -0.001822    -0.000000    -0.000000
+ MO|   38     5  O  3s        0.010676     0.003157    -0.000000    -0.000000
+ MO|   39     5  O  3py       0.000000     0.000000    -0.000000    -0.000000
+ MO|   40     5  O  3pz      -0.000000     0.000000     0.000000    -0.000000
+ MO|   41     5  O  3px      -0.000000    -0.000000     0.000000    -0.000000
+ MO|   42     5  O  4py      -0.000000     0.000000     0.000000     0.000000
+ MO|   43     5  O  4pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|   44     5  O  4px       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   45     5  O  4d-2     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   46     5  O  4d-1     -0.000000     0.000000     0.000000    -0.000000
+ MO|   47     5  O  4d0       0.000000    -0.000000    -0.000236    -0.001542
+ MO|   48     5  O  4d+1     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   49     5  O  4d+2     -0.000000    -0.000000    -0.001542     0.000236
+ MO|
+ MO|   50     6  O  2s        0.005901    -0.001384    -0.001329     0.001066
+ MO|   51     6  O  3s       -0.010244     0.000488     0.001684    -0.001349
+ MO|   52     6  O  3py      -0.000000    -0.000000     0.000000     0.000000
+ MO|   53     6  O  3pz      -0.000000     0.000000     0.000000     0.000000
+ MO|   54     6  O  3px       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   55     6  O  4py      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   56     6  O  4pz      -0.000000     0.000000     0.000000     0.000000
+ MO|   57     6  O  4px       0.000000     0.000000    -0.000000    -0.000000
+ MO|   58     6  O  4d-2      0.000000     0.000000    -0.000000    -0.000000
+ MO|   59     6  O  4d-1     -0.000000    -0.000000     0.000000    -0.000000
+ MO|   60     6  O  4d0       0.000610     0.000197     0.000513     0.000436
+ MO|   61     6  O  4d+1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   62     6  O  4d+2     -0.001056    -0.000341     0.000067     0.000436
+ MO|
+ MO|   63     7  O  2s        0.005901    -0.001384     0.001588     0.000618
+ MO|   64     7  O  3s       -0.010244     0.000488    -0.002010    -0.000783
+ MO|   65     7  O  3py      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   66     7  O  3pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|   67     7  O  3px       0.000000     0.000000    -0.000000    -0.000000
+ MO|   68     7  O  4py      -0.000000     0.000000     0.000000    -0.000000
+ MO|   69     7  O  4pz      -0.000000     0.000000     0.000000     0.000000
+ MO|   70     7  O  4px       0.000000    -0.000000    -0.000000     0.000000
+ MO|   71     7  O  4d-2      0.000000     0.000000    -0.000000     0.000000
+ MO|   72     7  O  4d-1     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   73     7  O  4d0       0.000610     0.000197    -0.000359     0.000570
+ MO|   74     7  O  4d+1      0.000000     0.000000    -0.000000    -0.000000
+ MO|   75     7  O  4d+2      0.001056     0.000341    -0.000067    -0.000436
+ MO|
+ MO|   76     8  O  2s        0.005901    -0.001384    -0.000258    -0.001684
+ MO|   77     8  O  3s       -0.010244     0.000488     0.000327     0.002133
+ MO|   78     8  O  3py      -0.000000    -0.000000     0.000000     0.000000
+ MO|   79     8  O  3pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|   80     8  O  3px       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   81     8  O  4py      -0.000000    -0.000000     0.000000    -0.000000
+ MO|   82     8  O  4pz       0.000000     0.000000     0.000000     0.000000
+ MO|   83     8  O  4px       0.000000     0.000000    -0.000000    -0.000000
+ MO|   84     8  O  4d-2     -0.000000    -0.000000     0.000000     0.000000
+ MO|   85     8  O  4d-1      0.000000     0.000000    -0.000000    -0.000000
+ MO|   86     8  O  4d0      -0.001220    -0.000393    -0.000039    -0.000251
+ MO|   87     8  O  4d+1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   88     8  O  4d+2     -0.000000     0.000000     0.000755    -0.000116
+ MO|
+ MO|                             5            6            7            8
+ MO|                         -1.206980    -1.206980    -1.206980    -1.206667
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|    2     1 Mg  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|    3     1 Mg  4s       -0.000000    -0.000000     0.000000     0.000000
+ MO|    4     1 Mg  3py      -0.000002    -0.000134    -0.030940     0.000000
+ MO|    5     1 Mg  3pz      -0.030923    -0.001017     0.000007     0.000000
+ MO|    6     1 Mg  3px      -0.001017     0.030923    -0.000134     0.000000
+ MO|    7     1 Mg  4py      -0.000000    -0.000018    -0.004270     0.000000
+ MO|    8     1 Mg  4pz      -0.004267    -0.000140     0.000001     0.000000
+ MO|    9     1 Mg  4px      -0.000140     0.004267    -0.000018     0.000000
+ MO|
+ MO|   10     2 Mg  2s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   11     2 Mg  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   12     2 Mg  4s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   13     2 Mg  3py       0.000050     0.003053     0.705522     0.018811
+ MO|   14     2 Mg  3pz       0.705135     0.023196    -0.000151    -0.705024
+ MO|   15     2 Mg  3px      -0.000729     0.022157    -0.000096     0.000000
+ MO|   16     2 Mg  4py       0.000000     0.000011     0.002636     0.000064
+ MO|   17     2 Mg  4pz       0.002635     0.000087    -0.000001    -0.002417
+ MO|   18     2 Mg  4px      -0.000152     0.004632    -0.000020     0.000000
+ MO|
+ MO|   19     3 Mg  2s        0.000000    -0.000000    -0.000000    -0.000000
+ MO|   20     3 Mg  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   21     3 Mg  4s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   22     3 Mg  3py      -0.000002    -0.000096    -0.022169     0.000000
+ MO|   23     3 Mg  3pz       0.705139     0.023197    -0.000151     0.705020
+ MO|   24     3 Mg  3px       0.023197    -0.705144     0.003050     0.038803
+ MO|   25     3 Mg  4py      -0.000000    -0.000020    -0.004634     0.000000
+ MO|   26     3 Mg  4pz       0.002635     0.000087    -0.000001     0.002417
+ MO|   27     3 Mg  4px       0.000087    -0.002635     0.000011     0.000133
+ MO|
+ MO|   28     4 Mg  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   29     4 Mg  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   30     4 Mg  4s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   31     4 Mg  3py       0.000051     0.003054     0.705502    -0.018811
+ MO|   32     4 Mg  3pz      -0.022158    -0.000729     0.000005     0.000000
+ MO|   33     4 Mg  3px       0.023196    -0.705117     0.003050    -0.038804
+ MO|   34     4 Mg  4py       0.000000     0.000011     0.002636    -0.000064
+ MO|   35     4 Mg  4pz      -0.004632    -0.000152     0.000001     0.000000
+ MO|   36     4 Mg  4px       0.000087    -0.002635     0.000011    -0.000133
+ MO|
+ MO|   37     5  O  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   38     5  O  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   39     5  O  3py      -0.000000    -0.000007    -0.001619     0.000000
+ MO|   40     5  O  3pz      -0.001618    -0.000053     0.000000     0.000000
+ MO|   41     5  O  3px      -0.000053     0.001618    -0.000007     0.000000
+ MO|   42     5  O  4py       0.000000     0.000011     0.002490    -0.000000
+ MO|   43     5  O  4pz       0.002488     0.000082    -0.000001    -0.000000
+ MO|   44     5  O  4px       0.000082    -0.002488     0.000011    -0.000000
+ MO|   45     5  O  4d-2      0.000000     0.000000    -0.000000     0.000000
+ MO|   46     5  O  4d-1     -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   47     5  O  4d0       0.000000     0.000000    -0.000000    -0.000000
+ MO|   48     5  O  4d+1      0.000000    -0.000000     0.000000    -0.000000
+ MO|   49     5  O  4d+2      0.000000     0.000000    -0.000000     0.000000
+ MO|
+ MO|   50     6  O  2s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   51     6  O  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   52     6  O  3py       0.000000     0.000025     0.005840    -0.000144
+ MO|   53     6  O  3pz       0.005837     0.000192    -0.000001     0.005405
+ MO|   54     6  O  3px      -0.000055     0.001677    -0.000007     0.000000
+ MO|   55     6  O  4py      -0.000000    -0.000013    -0.003111     0.000054
+ MO|   56     6  O  4pz      -0.003110    -0.000102     0.000001    -0.002009
+ MO|   57     6  O  4px       0.000077    -0.002355     0.000010    -0.000000
+ MO|   58     6  O  4d-2      0.000000     0.000000     0.000000    -0.000000
+ MO|   59     6  O  4d-1     -0.000000    -0.000000     0.000000    -0.000000
+ MO|   60     6  O  4d0       0.000000     0.000000    -0.000000     0.000000
+ MO|   61     6  O  4d+1     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   62     6  O  4d+2      0.000000    -0.000000     0.000000    -0.000000
+ MO|
+ MO|   63     7  O  2s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   64     7  O  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   65     7  O  3py      -0.000000    -0.000007    -0.001678     0.000000
+ MO|   66     7  O  3pz       0.005837     0.000192    -0.000001    -0.005405
+ MO|   67     7  O  3px       0.000192    -0.005836     0.000025    -0.000297
+ MO|   68     7  O  4py       0.000000     0.000010     0.002356    -0.000000
+ MO|   69     7  O  4pz      -0.003110    -0.000102     0.000001     0.002009
+ MO|   70     7  O  4px      -0.000102     0.003109    -0.000013     0.000111
+ MO|   71     7  O  4d-2     -0.000000     0.000000     0.000000     0.000000
+ MO|   72     7  O  4d-1      0.000000     0.000000    -0.000000    -0.000000
+ MO|   73     7  O  4d0       0.000000     0.000000     0.000000    -0.000000
+ MO|   74     7  O  4d+1      0.000000    -0.000000     0.000000    -0.000000
+ MO|   75     7  O  4d+2      0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   76     8  O  2s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   77     8  O  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   78     8  O  3py       0.000000     0.000025     0.005840     0.000144
+ MO|   79     8  O  3pz      -0.001677    -0.000055     0.000000     0.000000
+ MO|   80     8  O  3px       0.000192    -0.005837     0.000025     0.000297
+ MO|   81     8  O  4py      -0.000000    -0.000013    -0.003111    -0.000054
+ MO|   82     8  O  4pz       0.002355     0.000077    -0.000001    -0.000000
+ MO|   83     8  O  4px      -0.000102     0.003110    -0.000013    -0.000111
+ MO|   84     8  O  4d-2     -0.000000     0.000000    -0.000000     0.000000
+ MO|   85     8  O  4d-1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   86     8  O  4d0       0.000000    -0.000000     0.000000    -0.000000
+ MO|   87     8  O  4d+1     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   88     8  O  4d+2     -0.000000    -0.000000    -0.000000    -0.000000
+ MO|
+ MO|                             9           10           11           12
+ MO|                         -1.206667    -1.206667    -1.178572    -1.178572
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s       -0.000000    -0.000000     0.000000    -0.000000
+ MO|    2     1 Mg  3s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|    3     1 Mg  4s       -0.000000    -0.000000     0.000000    -0.000000
+ MO|    4     1 Mg  3py      -0.000000    -0.000000    -0.997614    -0.029826
+ MO|    5     1 Mg  3pz      -0.000000     0.000000    -0.029040     0.994805
+ MO|    6     1 Mg  3px       0.000001    -0.000000     0.011497    -0.075383
+ MO|    7     1 Mg  4py      -0.000000    -0.000000     0.041380     0.001237
+ MO|    8     1 Mg  4pz       0.000000     0.000000     0.001205    -0.041264
+ MO|    9     1 Mg  4px       0.000000    -0.000000    -0.000477     0.003127
+ MO|
+ MO|   10     2 Mg  2s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   11     2 Mg  3s        0.000000     0.000000     0.000000     0.000000
+ MO|   12     2 Mg  4s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   13     2 Mg  3py      -0.009360    -0.706017    -0.024894    -0.000744
+ MO|   14     2 Mg  3pz       0.038565    -0.019296    -0.000725     0.024824
+ MO|   15     2 Mg  3px       0.000000    -0.000000     0.000093    -0.000610
+ MO|   16     2 Mg  4py      -0.000032    -0.002421     0.010381     0.000310
+ MO|   17     2 Mg  4pz       0.000132    -0.000066     0.000302    -0.010352
+ MO|   18     2 Mg  4px       0.000000    -0.000000     0.000032    -0.000207
+ MO|
+ MO|   19     3 Mg  2s        0.000000     0.000000     0.000000     0.000000
+ MO|   20     3 Mg  3s        0.000000     0.000000     0.000000     0.000000
+ MO|   21     3 Mg  4s        0.000000     0.000000     0.000000     0.000000
+ MO|   22     3 Mg  3py       0.000000    -0.000000    -0.008079    -0.000242
+ MO|   23     3 Mg  3pz      -0.038565     0.019295    -0.000725     0.024824
+ MO|   24     3 Mg  3px       0.705210    -0.008315     0.000287    -0.001881
+ MO|   25     3 Mg  4py      -0.000000    -0.000000    -0.002739    -0.000082
+ MO|   26     3 Mg  4pz      -0.000132     0.000066     0.000302    -0.010352
+ MO|   27     3 Mg  4px       0.002418    -0.000029    -0.000120     0.000784
+ MO|
+ MO|   28     4 Mg  2s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   29     4 Mg  3s        0.000000    -0.000000    -0.000000    -0.000000
+ MO|   30     4 Mg  4s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   31     4 Mg  3py       0.009360     0.706037    -0.024894    -0.000744
+ MO|   32     4 Mg  3pz      -0.000000     0.000000    -0.000235     0.008056
+ MO|   33     4 Mg  3px      -0.705237     0.008315     0.000287    -0.001881
+ MO|   34     4 Mg  4py       0.000032     0.002421     0.010381     0.000310
+ MO|   35     4 Mg  4pz      -0.000000    -0.000000    -0.000080     0.002731
+ MO|   36     4 Mg  4px      -0.002418     0.000029    -0.000120     0.000784
+ MO|
+ MO|   37     5  O  2s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   38     5  O  3s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   39     5  O  3py      -0.000000    -0.000000    -0.000240    -0.000007
+ MO|   40     5  O  3pz      -0.000000    -0.000000    -0.000007     0.000239
+ MO|   41     5  O  3px       0.000000    -0.000000     0.000003    -0.000018
+ MO|   42     5  O  4py       0.000000     0.000000     0.002997     0.000090
+ MO|   43     5  O  4pz       0.000000     0.000000     0.000087    -0.002989
+ MO|   44     5  O  4px      -0.000000     0.000000    -0.000035     0.000226
+ MO|   45     5  O  4d-2     -0.000000    -0.000000     0.000000     0.000000
+ MO|   46     5  O  4d-1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   47     5  O  4d0       0.000000     0.000000     0.000000     0.000000
+ MO|   48     5  O  4d+1     -0.000000    -0.000000    -0.000000     0.000000
+ MO|   49     5  O  4d+2      0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO|   50     6  O  2s        0.000000     0.000000    -0.000000     0.000000
+ MO|   51     6  O  3s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   52     6  O  3py       0.000072     0.005413     0.001200     0.000036
+ MO|   53     6  O  3pz      -0.000296     0.000148     0.000035    -0.001197
+ MO|   54     6  O  3px       0.000000    -0.000000     0.000092    -0.000601
+ MO|   55     6  O  4py      -0.000027    -0.002012     0.002497     0.000075
+ MO|   56     6  O  4pz       0.000110    -0.000055     0.000073    -0.002490
+ MO|   57     6  O  4px      -0.000000    -0.000000     0.000091    -0.000597
+ MO|   58     6  O  4d-2      0.000000     0.000000     0.000000    -0.000000
+ MO|   59     6  O  4d-1      0.000000     0.000000     0.000000     0.000000
+ MO|   60     6  O  4d0       0.000000    -0.000000     0.000000    -0.000000
+ MO|   61     6  O  4d+1      0.000000     0.000000     0.000000     0.000000
+ MO|   62     6  O  4d+2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|
+ MO|   63     7  O  2s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   64     7  O  3s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   65     7  O  3py       0.000000    -0.000000    -0.007948    -0.000238
+ MO|   66     7  O  3pz       0.000296    -0.000148     0.000035    -0.001197
+ MO|   67     7  O  3px      -0.005407     0.000064    -0.000014     0.000091
+ MO|   68     7  O  4py       0.000000     0.000000    -0.007900    -0.000236
+ MO|   69     7  O  4pz      -0.000110     0.000055     0.000073    -0.002490
+ MO|   70     7  O  4px       0.002010    -0.000024    -0.000029     0.000189
+ MO|   71     7  O  4d-2      0.000000     0.000000     0.000000    -0.000000
+ MO|   72     7  O  4d-1      0.000000     0.000000    -0.000000     0.000000
+ MO|   73     7  O  4d0      -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   74     7  O  4d+1     -0.000000     0.000000    -0.000000     0.000000
+ MO|   75     7  O  4d+2      0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   76     8  O  2s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   77     8  O  3s       -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   78     8  O  3py      -0.000072    -0.005413     0.001200     0.000036
+ MO|   79     8  O  3pz       0.000000     0.000000    -0.000231     0.007925
+ MO|   80     8  O  3px       0.005407    -0.000064    -0.000014     0.000091
+ MO|   81     8  O  4py       0.000027     0.002012     0.002497     0.000075
+ MO|   82     8  O  4pz       0.000000     0.000000    -0.000230     0.007878
+ MO|   83     8  O  4px      -0.002010     0.000024    -0.000029     0.000189
+ MO|   84     8  O  4d-2      0.000000     0.000000    -0.000000     0.000000
+ MO|   85     8  O  4d-1     -0.000000    -0.000000    -0.000000     0.000000
+ MO|   86     8  O  4d0      -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   87     8  O  4d+1      0.000000    -0.000000     0.000000    -0.000000
+ MO|   88     8  O  4d+2     -0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO|                            13           14           15           16
+ MO|                         -1.178572    -1.167743    -1.167743    -1.167743
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s        0.000000     0.000000    -0.000000    -0.000000
+ MO|    2     1 Mg  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|    3     1 Mg  4s        0.000000     0.000000    -0.000000    -0.000000
+ MO|    4     1 Mg  3py      -0.009265     0.009552    -0.000046    -0.000007
+ MO|    5     1 Mg  3pz      -0.075690     0.000006    -0.000073     0.009552
+ MO|    6     1 Mg  3px      -0.995186     0.000046     0.009552     0.000073
+ MO|    7     1 Mg  4py       0.000384    -0.003797     0.000018     0.000003
+ MO|    8     1 Mg  4pz       0.003140    -0.000002     0.000029    -0.003797
+ MO|    9     1 Mg  4px       0.041279    -0.000018    -0.003797    -0.000029
+ MO|
+ MO|   10     2 Mg  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   11     2 Mg  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   12     2 Mg  4s        0.000000     0.000000     0.000000    -0.000000
+ MO|   13     2 Mg  3py      -0.000231    -0.018351     0.000089     0.000013
+ MO|   14     2 Mg  3pz      -0.001889    -0.000012     0.000141    -0.018351
+ MO|   15     2 Mg  3px      -0.008059    -0.004823    -0.998462    -0.007655
+ MO|   16     2 Mg  4py       0.000096     0.009973    -0.000048    -0.000007
+ MO|   17     2 Mg  4pz       0.000788     0.000006    -0.000076     0.009973
+ MO|   18     2 Mg  4px      -0.002732     0.000214     0.044322     0.000340
+ MO|
+ MO|   19     3 Mg  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   20     3 Mg  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   21     3 Mg  4s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   22     3 Mg  3py      -0.000075    -0.998491     0.004818     0.000684
+ MO|   23     3 Mg  3pz      -0.001889    -0.000012     0.000141    -0.018351
+ MO|   24     3 Mg  3px      -0.024834    -0.000089    -0.018350    -0.000141
+ MO|   25     3 Mg  4py      -0.000025     0.044324    -0.000214    -0.000030
+ MO|   26     3 Mg  4pz       0.000788     0.000006    -0.000076     0.009973
+ MO|   27     3 Mg  4px       0.010356     0.000048     0.009973     0.000076
+ MO|
+ MO|   28     4 Mg  2s        0.000000     0.000000    -0.000000     0.000000
+ MO|   29     4 Mg  3s        0.000000     0.000000    -0.000000     0.000000
+ MO|   30     4 Mg  4s        0.000000     0.000000    -0.000000     0.000000
+ MO|   31     4 Mg  3py      -0.000231    -0.018351     0.000089     0.000013
+ MO|   32     4 Mg  3pz      -0.000613    -0.000647     0.007658    -0.998474
+ MO|   33     4 Mg  3px      -0.024834    -0.000089    -0.018350    -0.000141
+ MO|   34     4 Mg  4py       0.000096     0.009973    -0.000048    -0.000007
+ MO|   35     4 Mg  4pz      -0.000208     0.000029    -0.000340     0.044323
+ MO|   36     4 Mg  4px       0.010356     0.000048     0.009973     0.000076
+ MO|
+ MO|   37     5  O  2s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   38     5  O  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   39     5  O  3py      -0.000002    -0.007984     0.000039     0.000005
+ MO|   40     5  O  3pz      -0.000018    -0.000005     0.000061    -0.007984
+ MO|   41     5  O  3px      -0.000240    -0.000039    -0.007984    -0.000061
+ MO|   42     5  O  4py       0.000028    -0.009896     0.000048     0.000007
+ MO|   43     5  O  4pz       0.000227    -0.000006     0.000076    -0.009896
+ MO|   44     5  O  4px       0.002990    -0.000048    -0.009896    -0.000076
+ MO|   45     5  O  4d-2     -0.000000     0.000000     0.000000     0.000000
+ MO|   46     5  O  4d-1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   47     5  O  4d0      -0.000000     0.000000     0.000000     0.000000
+ MO|   48     5  O  4d+1      0.000000     0.000000    -0.000000     0.000000
+ MO|   49     5  O  4d+2     -0.000000    -0.000000     0.000000     0.000000
+ MO|
+ MO|   50     6  O  2s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   51     6  O  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   52     6  O  3py       0.000011     0.001202    -0.000006    -0.000001
+ MO|   53     6  O  3pz       0.000091     0.000001    -0.000009     0.001202
+ MO|   54     6  O  3px      -0.007928    -0.000001    -0.000125    -0.000001
+ MO|   55     6  O  4py       0.000023     0.002618    -0.000013    -0.000002
+ MO|   56     6  O  4pz       0.000189     0.000002    -0.000020     0.002618
+ MO|   57     6  O  4px      -0.007881     0.000015     0.003020     0.000023
+ MO|   58     6  O  4d-2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|   59     6  O  4d-1     -0.000000     0.000000     0.000000    -0.000000
+ MO|   60     6  O  4d0       0.000000     0.000000     0.000000     0.000000
+ MO|   61     6  O  4d+1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   62     6  O  4d+2     -0.000000     0.000000    -0.000000     0.000000
+ MO|
+ MO|   63     7  O  2s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   64     7  O  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   65     7  O  3py      -0.000074    -0.000125     0.000001     0.000000
+ MO|   66     7  O  3pz       0.000091     0.000001    -0.000009     0.001202
+ MO|   67     7  O  3px       0.001197     0.000006     0.001202     0.000009
+ MO|   68     7  O  4py      -0.000073     0.003020    -0.000015    -0.000002
+ MO|   69     7  O  4pz       0.000189     0.000002    -0.000020     0.002618
+ MO|   70     7  O  4px       0.002491     0.000013     0.002618     0.000020
+ MO|   71     7  O  4d-2      0.000000     0.000000    -0.000000    -0.000000
+ MO|   72     7  O  4d-1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   73     7  O  4d0       0.000000     0.000000    -0.000000    -0.000000
+ MO|   74     7  O  4d+1      0.000000     0.000000     0.000000    -0.000000
+ MO|   75     7  O  4d+2     -0.000000    -0.000000     0.000000    -0.000000
+ MO|
+ MO|   76     8  O  2s        0.000000     0.000000    -0.000000     0.000000
+ MO|   77     8  O  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   78     8  O  3py       0.000011     0.001202    -0.000006    -0.000001
+ MO|   79     8  O  3pz      -0.000603    -0.000000     0.000001    -0.000125
+ MO|   80     8  O  3px       0.001198     0.000006     0.001202     0.000009
+ MO|   81     8  O  4py       0.000023     0.002618    -0.000013    -0.000002
+ MO|   82     8  O  4pz      -0.000599     0.000002    -0.000023     0.003020
+ MO|   83     8  O  4px       0.002491     0.000013     0.002618     0.000020
+ MO|   84     8  O  4d-2     -0.000000    -0.000000     0.000000    -0.000000
+ MO|   85     8  O  4d-1      0.000000     0.000000    -0.000000    -0.000000
+ MO|   86     8  O  4d0       0.000000     0.000000    -0.000000     0.000000
+ MO|   87     8  O  4d+1     -0.000000    -0.000000     0.000000     0.000000
+ MO|   88     8  O  4d+2     -0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|                            17           18           19           20
+ MO|                         -0.355363    -0.296785    -0.290527    -0.290526
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s       -0.060726    -0.046438    -0.000000    -0.000000
+ MO|    2     1 Mg  3s        0.033830    -0.480611    -0.000005    -0.000003
+ MO|    3     1 Mg  4s       -0.044433    -0.151639    -0.000002    -0.000001
+ MO|    4     1 Mg  3py       0.000000     0.000000    -0.000000    -0.000000
+ MO|    5     1 Mg  3pz      -0.000000     0.000000    -0.000000     0.000000
+ MO|    6     1 Mg  3px      -0.000000    -0.000000    -0.000000    -0.000000
+ MO|    7     1 Mg  4py      -0.000000    -0.000000     0.000000    -0.000000
+ MO|    8     1 Mg  4pz      -0.000000     0.000000     0.000000     0.000000
+ MO|    9     1 Mg  4px      -0.000000    -0.000000    -0.000000    -0.000000
+ MO|
+ MO|   10     2 Mg  2s       -0.050863     0.019582     0.018484     0.045358
+ MO|   11     2 Mg  3s        0.085829     0.155949     0.169867     0.416830
+ MO|   12     2 Mg  4s       -0.018183     0.050822     0.056157     0.137801
+ MO|   13     2 Mg  3py       0.000000     0.000000     0.000000     0.000000
+ MO|   14     2 Mg  3pz       0.000000    -0.000000     0.000000     0.000000
+ MO|   15     2 Mg  3px      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   16     2 Mg  4py       0.000000     0.000000    -0.000000    -0.000000
+ MO|   17     2 Mg  4pz      -0.000000     0.000000     0.000000     0.000000
+ MO|   18     2 Mg  4px       0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   19     3 Mg  2s       -0.050863     0.019583    -0.048522    -0.006671
+ MO|   20     3 Mg  3s        0.085828     0.155958    -0.445916    -0.061306
+ MO|   21     3 Mg  4s       -0.018183     0.050825    -0.147417    -0.020267
+ MO|   22     3 Mg  3py      -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   23     3 Mg  3pz       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   24     3 Mg  3px      -0.000000     0.000000     0.000000    -0.000000
+ MO|   25     3 Mg  4py      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   26     3 Mg  4pz       0.000000     0.000000    -0.000000    -0.000000
+ MO|   27     3 Mg  4px      -0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|   28     4 Mg  2s       -0.050863     0.019582     0.030039    -0.038686
+ MO|   29     4 Mg  3s        0.085829     0.155951     0.276053    -0.355522
+ MO|   30     4 Mg  4s       -0.018183     0.050822     0.091262    -0.117533
+ MO|   31     4 Mg  3py      -0.000000     0.000000     0.000000     0.000000
+ MO|   32     4 Mg  3pz      -0.000000     0.000000    -0.000000     0.000000
+ MO|   33     4 Mg  3px      -0.000000    -0.000000     0.000000     0.000000
+ MO|   34     4 Mg  4py      -0.000000     0.000000    -0.000000     0.000000
+ MO|   35     4 Mg  4pz       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   36     4 Mg  4px       0.000000    -0.000000     0.000000    -0.000000
+ MO|
+ MO|   37     5  O  2s        0.446410     0.758968     0.000008     0.000003
+ MO|   38     5  O  3s        0.001763    -0.016030    -0.000000    -0.000000
+ MO|   39     5  O  3py       0.000000     0.000000    -0.000000     0.000000
+ MO|   40     5  O  3pz      -0.000000    -0.000000     0.000000     0.000000
+ MO|   41     5  O  3px      -0.000000     0.000000     0.000000    -0.000000
+ MO|   42     5  O  4py       0.000000     0.000000    -0.000000     0.000000
+ MO|   43     5  O  4pz      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   44     5  O  4px      -0.000000    -0.000000     0.000000    -0.000000
+ MO|   45     5  O  4d-2      0.000000     0.000000    -0.000000     0.000000
+ MO|   46     5  O  4d-1      0.000000     0.000000    -0.000000    -0.000000
+ MO|   47     5  O  4d0       0.000000    -0.000000     0.001843    -0.002374
+ MO|   48     5  O  4d+1      0.000000    -0.000000    -0.000000     0.000000
+ MO|   49     5  O  4d+2      0.000000    -0.000000     0.002374     0.001843
+ MO|
+ MO|   50     6  O  2s        0.393002    -0.281311    -0.278641    -0.683743
+ MO|   51     6  O  3s        0.004077     0.004303     0.005191     0.012738
+ MO|   52     6  O  3py       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   53     6  O  3pz      -0.000000     0.000000     0.000000     0.000000
+ MO|   54     6  O  3px       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   55     6  O  4py       0.000000    -0.000000     0.000000    -0.000000
+ MO|   56     6  O  4pz       0.000000     0.000000    -0.000000     0.000000
+ MO|   57     6  O  4px      -0.000000    -0.000000     0.000000    -0.000000
+ MO|   58     6  O  4d-2      0.000000     0.000000     0.000000    -0.000000
+ MO|   59     6  O  4d-1      0.000000     0.000000    -0.000000     0.000000
+ MO|   60     6  O  4d0       0.000465     0.001414    -0.003164    -0.000222
+ MO|   61     6  O  4d+1      0.000000     0.000000    -0.000000     0.000000
+ MO|   62     6  O  4d+2     -0.000806    -0.002449    -0.000607     0.002864
+ MO|
+ MO|   63     7  O  2s        0.393004    -0.281326     0.731452     0.100562
+ MO|   64     7  O  3s        0.004077     0.004303    -0.013626    -0.001873
+ MO|   65     7  O  3py       0.000000    -0.000000     0.000000     0.000000
+ MO|   66     7  O  3pz      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   67     7  O  3px      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   68     7  O  4py       0.000000     0.000000    -0.000000     0.000000
+ MO|   69     7  O  4pz       0.000000     0.000000    -0.000000     0.000000
+ MO|   70     7  O  4px      -0.000000    -0.000000     0.000000     0.000000
+ MO|   71     7  O  4d-2     -0.000000    -0.000000     0.000000    -0.000000
+ MO|   72     7  O  4d-1      0.000000     0.000000    -0.000000     0.000000
+ MO|   73     7  O  4d0       0.000465     0.001414     0.000999     0.003010
+ MO|   74     7  O  4d+1      0.000000     0.000000    -0.000000     0.000000
+ MO|   75     7  O  4d+2      0.000806     0.002449     0.002625    -0.001298
+ MO|
+ MO|   76     8  O  2s        0.393002    -0.281315    -0.452822     0.583176
+ MO|   77     8  O  3s        0.004077     0.004303     0.008436    -0.010864
+ MO|   78     8  O  3py      -0.000000     0.000000     0.000000    -0.000000
+ MO|   79     8  O  3pz      -0.000000     0.000000     0.000000    -0.000000
+ MO|   80     8  O  3px       0.000000    -0.000000    -0.000000     0.000000
+ MO|   81     8  O  4py       0.000000     0.000000    -0.000000     0.000000
+ MO|   82     8  O  4pz       0.000000     0.000000     0.000000    -0.000000
+ MO|   83     8  O  4px      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   84     8  O  4d-2     -0.000000    -0.000000     0.000000    -0.000000
+ MO|   85     8  O  4d-1      0.000000     0.000000    -0.000000     0.000000
+ MO|   86     8  O  4d0      -0.000930    -0.002827     0.001716    -0.002210
+ MO|   87     8  O  4d+1     -0.000000    -0.000000     0.000000    -0.000000
+ MO|   88     8  O  4d+2     -0.000000     0.000000    -0.002596    -0.002016
+ MO|
+ MO|                            21           22           23           24
+ MO|                          0.123539     0.123539     0.123539     0.220417
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s        0.000000    -0.000000    -0.000000     0.000000
+ MO|    2     1 Mg  3s        0.000000    -0.000000    -0.000000     0.000001
+ MO|    3     1 Mg  4s        0.000000    -0.000000    -0.000000     0.000000
+ MO|    4     1 Mg  3py      -0.089119    -0.002053     0.001547     0.087077
+ MO|    5     1 Mg  3pz       0.001796    -0.088115    -0.013464     0.000013
+ MO|    6     1 Mg  3px       0.001839    -0.013428     0.088120     0.000016
+ MO|    7     1 Mg  4py      -0.146095    -0.003366     0.002536     0.215212
+ MO|    8     1 Mg  4pz       0.002945    -0.144449    -0.022072     0.000032
+ MO|    9     1 Mg  4px       0.003015    -0.022012     0.144457     0.000041
+ MO|
+ MO|   10     2 Mg  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   11     2 Mg  3s       -0.000000     0.000000    -0.000000    -0.000000
+ MO|   12     2 Mg  4s       -0.000000     0.000000    -0.000000    -0.000000
+ MO|   13     2 Mg  3py       0.082211     0.001894    -0.001427    -0.001567
+ MO|   14     2 Mg  3pz      -0.001657     0.081286     0.012421    -0.000000
+ MO|   15     2 Mg  3px       0.001875    -0.013688     0.089829    -0.000016
+ MO|   16     2 Mg  4py       0.121361     0.002796    -0.002107    -0.000559
+ MO|   17     2 Mg  4pz      -0.002446     0.119994     0.018336    -0.000000
+ MO|   18     2 Mg  4px       0.002949    -0.021530     0.141296    -0.000039
+ MO|
+ MO|   19     3 Mg  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   20     3 Mg  3s        0.000000    -0.000000    -0.000000     0.000000
+ MO|   21     3 Mg  4s        0.000000     0.000000     0.000000     0.000000
+ MO|   22     3 Mg  3py      -0.090848    -0.002093     0.001577    -0.086374
+ MO|   23     3 Mg  3pz      -0.001657     0.081285     0.012421    -0.000000
+ MO|   24     3 Mg  3px      -0.001697     0.012387    -0.081290    -0.000000
+ MO|   25     3 Mg  4py      -0.142897    -0.003292     0.002481    -0.204730
+ MO|   26     3 Mg  4pz      -0.002446     0.119994     0.018336    -0.000000
+ MO|   27     3 Mg  4px      -0.002505     0.018286    -0.120000    -0.000000
+ MO|
+ MO|   28     4 Mg  2s       -0.000000    -0.000000     0.000000    -0.000000
+ MO|   29     4 Mg  3s        0.000000    -0.000000     0.000000     0.000000
+ MO|   30     4 Mg  4s        0.000000    -0.000000     0.000000     0.000000
+ MO|   31     4 Mg  3py       0.082211     0.001894    -0.001427    -0.001567
+ MO|   32     4 Mg  3pz       0.001831    -0.089824    -0.013726    -0.000013
+ MO|   33     4 Mg  3px      -0.001697     0.012387    -0.081290    -0.000000
+ MO|   34     4 Mg  4py       0.121361     0.002796    -0.002107    -0.000559
+ MO|   35     4 Mg  4pz       0.002880    -0.141288    -0.021589    -0.000031
+ MO|   36     4 Mg  4px      -0.002505     0.018286    -0.120000    -0.000000
+ MO|
+ MO|   37     5  O  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   38     5  O  3s        0.000000    -0.000000    -0.000000     0.000000
+ MO|   39     5  O  3py       0.359590     0.008284    -0.006243     0.620659
+ MO|   40     5  O  3pz      -0.007248     0.355539     0.054328     0.000093
+ MO|   41     5  O  3px      -0.007421     0.054180    -0.355559     0.000117
+ MO|   42     5  O  4py      -0.006522    -0.000150     0.000113    -0.063513
+ MO|   43     5  O  4pz       0.000131    -0.006449    -0.000985    -0.000010
+ MO|   44     5  O  4px       0.000135    -0.000983     0.006449    -0.000012
+ MO|   45     5  O  4d-2     -0.000000     0.000000     0.000000    -0.000000
+ MO|   46     5  O  4d-1      0.000000     0.000000     0.000000     0.000000
+ MO|   47     5  O  4d0      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   48     5  O  4d+1     -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   49     5  O  4d+2      0.000000    -0.000000     0.000000     0.000000
+ MO|
+ MO|   50     6  O  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   51     6  O  3s        0.000000    -0.000000    -0.000000     0.000000
+ MO|   52     6  O  3py      -0.328291    -0.007563     0.005699     0.011751
+ MO|   53     6  O  3pz       0.006617    -0.324594    -0.049599     0.000002
+ MO|   54     6  O  3px      -0.007136     0.052096    -0.341886    -0.000114
+ MO|   55     6  O  4py      -0.003030    -0.000070     0.000053    -0.000751
+ MO|   56     6  O  4pz       0.000061    -0.002996    -0.000458    -0.000000
+ MO|   57     6  O  4px       0.000104    -0.000759     0.004983     0.000012
+ MO|   58     6  O  4d-2      0.000000     0.000000     0.000000    -0.000000
+ MO|   59     6  O  4d-1     -0.000000     0.000000     0.000000    -0.000000
+ MO|   60     6  O  4d0       0.000000    -0.000000    -0.000000     0.000000
+ MO|   61     6  O  4d+1     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   62     6  O  4d+2     -0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|   63     7  O  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   64     7  O  3s        0.000000    -0.000000    -0.000000     0.000000
+ MO|   65     7  O  3py       0.345763     0.007966    -0.006003    -0.603897
+ MO|   66     7  O  3pz       0.006617    -0.324595    -0.049599     0.000002
+ MO|   67     7  O  3px       0.006775    -0.049464     0.324612     0.000002
+ MO|   68     7  O  4py      -0.005039    -0.000116     0.000087     0.061969
+ MO|   69     7  O  4pz       0.000061    -0.002996    -0.000458    -0.000000
+ MO|   70     7  O  4px       0.000063    -0.000457     0.002996    -0.000000
+ MO|   71     7  O  4d-2     -0.000000    -0.000000     0.000000     0.000000
+ MO|   72     7  O  4d-1      0.000000     0.000000     0.000000    -0.000000
+ MO|   73     7  O  4d0       0.000000    -0.000000    -0.000000     0.000000
+ MO|   74     7  O  4d+1      0.000000     0.000000     0.000000    -0.000000
+ MO|   75     7  O  4d+2      0.000000    -0.000000    -0.000000     0.000000
+ MO|
+ MO|   76     8  O  2s       -0.000000     0.000000    -0.000000    -0.000000
+ MO|   77     8  O  3s        0.000000    -0.000000    -0.000000     0.000000
+ MO|   78     8  O  3py      -0.328292    -0.007563     0.005699     0.011751
+ MO|   79     8  O  3pz      -0.006969     0.341868     0.052239    -0.000091
+ MO|   80     8  O  3px       0.006775    -0.049464     0.324611     0.000002
+ MO|   81     8  O  4py      -0.003030    -0.000070     0.000053    -0.000751
+ MO|   82     8  O  4pz       0.000102    -0.004982    -0.000761     0.000009
+ MO|   83     8  O  4px       0.000063    -0.000457     0.002996    -0.000000
+ MO|   84     8  O  4d-2      0.000000    -0.000000     0.000000     0.000000
+ MO|   85     8  O  4d-1     -0.000000     0.000000     0.000000    -0.000000
+ MO|   86     8  O  4d0      -0.000000     0.000000     0.000000    -0.000000
+ MO|   87     8  O  4d+1      0.000000    -0.000000     0.000000     0.000000
+ MO|   88     8  O  4d+2      0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|                            25           26           27           28
+ MO|                          0.220417     0.220417     0.230636     0.230636
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s        0.000000    -0.000000    -0.000000     0.000000
+ MO|    2     1 Mg  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|    3     1 Mg  4s        0.000000     0.000000    -0.000000     0.000000
+ MO|    4     1 Mg  3py       0.000013     0.000016     0.000000    -0.000000
+ MO|    5     1 Mg  3pz      -0.087077     0.000204     0.000000     0.000000
+ MO|    6     1 Mg  3px      -0.000204    -0.087077    -0.000000     0.000000
+ MO|    7     1 Mg  4py       0.000033     0.000041    -0.000000    -0.000000
+ MO|    8     1 Mg  4pz      -0.215211     0.000503    -0.000000     0.000000
+ MO|    9     1 Mg  4px      -0.000503    -0.215211    -0.000000     0.000000
+ MO|
+ MO|   10     2 Mg  2s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   11     2 Mg  3s        0.000000     0.000000     0.000000    -0.000000
+ MO|   12     2 Mg  4s        0.000000     0.000000     0.000000    -0.000000
+ MO|   13     2 Mg  3py      -0.000000    -0.000000    -0.000103    -0.000085
+ MO|   14     2 Mg  3pz       0.001567    -0.000004    -0.000033     0.080132
+ MO|   15     2 Mg  3px       0.000202     0.086373    -0.000000     0.000000
+ MO|   16     2 Mg  4py      -0.000000    -0.000000    -0.000245    -0.000203
+ MO|   17     2 Mg  4pz       0.000559    -0.000001    -0.000079     0.190063
+ MO|   18     2 Mg  4px       0.000479     0.204730    -0.000000    -0.000000
+ MO|
+ MO|   19     3 Mg  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   20     3 Mg  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   21     3 Mg  4s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   22     3 Mg  3py      -0.000013    -0.000016    -0.000000     0.000000
+ MO|   23     3 Mg  3pz       0.001567    -0.000004     0.000033    -0.080132
+ MO|   24     3 Mg  3px       0.000004     0.001567     0.080132     0.000033
+ MO|   25     3 Mg  4py      -0.000031    -0.000039    -0.000000     0.000000
+ MO|   26     3 Mg  4pz       0.000559    -0.000001     0.000079    -0.190063
+ MO|   27     3 Mg  4px       0.000001     0.000559     0.190063     0.000079
+ MO|
+ MO|   28     4 Mg  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   29     4 Mg  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   30     4 Mg  4s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   31     4 Mg  3py      -0.000000    -0.000000     0.000103     0.000085
+ MO|   32     4 Mg  3pz       0.086373    -0.000202    -0.000000     0.000000
+ MO|   33     4 Mg  3px       0.000004     0.001567    -0.080132    -0.000033
+ MO|   34     4 Mg  4py      -0.000000    -0.000000     0.000245     0.000203
+ MO|   35     4 Mg  4pz       0.204730    -0.000479     0.000000     0.000000
+ MO|   36     4 Mg  4px       0.000001     0.000559    -0.190063    -0.000079
+ MO|
+ MO|   37     5  O  2s        0.000000    -0.000000     0.000000     0.000000
+ MO|   38     5  O  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   39     5  O  3py       0.000094     0.000117    -0.000000    -0.000000
+ MO|   40     5  O  3pz      -0.620658     0.001451     0.000000    -0.000001
+ MO|   41     5  O  3px      -0.001451    -0.620658     0.000001     0.000000
+ MO|   42     5  O  4py      -0.000010    -0.000012     0.000000    -0.000000
+ MO|   43     5  O  4pz       0.063513    -0.000149    -0.000000     0.000000
+ MO|   44     5  O  4px       0.000149     0.063513    -0.000000     0.000000
+ MO|   45     5  O  4d-2      0.000000     0.000000     0.000000    -0.000000
+ MO|   46     5  O  4d-1      0.000000    -0.000000     0.000000    -0.000000
+ MO|   47     5  O  4d0      -0.000000    -0.000000     0.000000     0.000000
+ MO|   48     5  O  4d+1      0.000000    -0.000000     0.000000    -0.000000
+ MO|   49     5  O  4d+2     -0.000000     0.000000    -0.000000     0.000000
+ MO|
+ MO|   50     6  O  2s        0.000000    -0.000000     0.000000     0.000000
+ MO|   51     6  O  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   52     6  O  3py       0.000002     0.000002    -0.000800    -0.000661
+ MO|   53     6  O  3pz      -0.011752     0.000027    -0.000258     0.620068
+ MO|   54     6  O  3px       0.001412     0.603895     0.000001     0.000000
+ MO|   55     6  O  4py      -0.000000    -0.000000     0.000081     0.000067
+ MO|   56     6  O  4pz       0.000751    -0.000002     0.000026    -0.062804
+ MO|   57     6  O  4px      -0.000145    -0.061969    -0.000000     0.000000
+ MO|   58     6  O  4d-2     -0.000000    -0.000000     0.000000     0.000000
+ MO|   59     6  O  4d-1      0.000000     0.000000     0.000000    -0.000000
+ MO|   60     6  O  4d0      -0.000000     0.000000    -0.000000     0.000000
+ MO|   61     6  O  4d+1      0.000000     0.000000     0.000000    -0.000000
+ MO|   62     6  O  4d+2      0.000000    -0.000000     0.000000     0.000000
+ MO|
+ MO|   63     7  O  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   64     7  O  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   65     7  O  3py      -0.000091    -0.000114     0.000000    -0.000000
+ MO|   66     7  O  3pz      -0.011752     0.000027     0.000258    -0.620070
+ MO|   67     7  O  3px      -0.000027    -0.011753     0.620069     0.000257
+ MO|   68     7  O  4py       0.000009     0.000012     0.000000    -0.000000
+ MO|   69     7  O  4pz       0.000751    -0.000002    -0.000026     0.062805
+ MO|   70     7  O  4px       0.000002     0.000751    -0.062805    -0.000026
+ MO|   71     7  O  4d-2     -0.000000    -0.000000     0.000000     0.000000
+ MO|   72     7  O  4d-1      0.000000     0.000000     0.000000    -0.000000
+ MO|   73     7  O  4d0      -0.000000     0.000000    -0.000000    -0.000000
+ MO|   74     7  O  4d+1      0.000000    -0.000000     0.000000     0.000000
+ MO|   75     7  O  4d+2     -0.000000     0.000000    -0.000000    -0.000000
+ MO|
+ MO|   76     8  O  2s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   77     8  O  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   78     8  O  3py       0.000002     0.000002     0.000800     0.000661
+ MO|   79     8  O  3pz       0.603895    -0.001412     0.000000    -0.000002
+ MO|   80     8  O  3px      -0.000028    -0.011752    -0.620068    -0.000257
+ MO|   81     8  O  4py      -0.000000    -0.000000    -0.000081    -0.000067
+ MO|   82     8  O  4pz      -0.061969     0.000145     0.000000     0.000000
+ MO|   83     8  O  4px       0.000002     0.000751     0.062804     0.000026
+ MO|   84     8  O  4d-2     -0.000000     0.000000    -0.000000     0.000000
+ MO|   85     8  O  4d-1      0.000000    -0.000000     0.000000    -0.000000
+ MO|   86     8  O  4d0       0.000000    -0.000000     0.000000     0.000000
+ MO|   87     8  O  4d+1     -0.000000     0.000000    -0.000000     0.000000
+ MO|   88     8  O  4d+2      0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|                            29           30           31           32
+ MO|                          0.230636     0.278367     0.278367     0.278367
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1 Mg  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|    2     1 Mg  3s       -0.000000    -0.000001    -0.000001     0.000000
+ MO|    3     1 Mg  4s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|    4     1 Mg  3py      -0.000000    -0.000917    -0.000557     0.037074
+ MO|    5     1 Mg  3pz       0.000000     0.000508    -0.037082    -0.000544
+ MO|    6     1 Mg  3px      -0.000000     0.037075     0.000494     0.000924
+ MO|    7     1 Mg  4py      -0.000000    -0.002216    -0.001346     0.089631
+ MO|    8     1 Mg  4pz      -0.000000     0.001228    -0.089651    -0.001316
+ MO|    9     1 Mg  4px      -0.000000     0.089633     0.001195     0.002234
+ MO|
+ MO|   10     2 Mg  2s        0.000000     0.000000     0.000000    -0.000000
+ MO|   11     2 Mg  3s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   12     2 Mg  4s        0.000000     0.000000     0.000000    -0.000000
+ MO|   13     2 Mg  3py      -0.080132    -0.000909    -0.000552     0.036768
+ MO|   14     2 Mg  3pz      -0.000085     0.000504    -0.036776    -0.000540
+ MO|   15     2 Mg  3px      -0.000000     0.033331     0.000444     0.000831
+ MO|   16     2 Mg  4py      -0.190063    -0.002144    -0.001302     0.086714
+ MO|   17     2 Mg  4pz      -0.000202     0.001188    -0.086732    -0.001273
+ MO|   18     2 Mg  4px       0.000000     0.072382     0.000965     0.001804
+ MO|
+ MO|   19     3 Mg  2s        0.000000     0.000000     0.000000     0.000000
+ MO|   20     3 Mg  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   21     3 Mg  4s       -0.000000     0.000000     0.000000     0.000000
+ MO|   22     3 Mg  3py      -0.000000    -0.000824    -0.000501     0.033331
+ MO|   23     3 Mg  3pz       0.000085     0.000504    -0.036776    -0.000540
+ MO|   24     3 Mg  3px      -0.000103     0.036769     0.000490     0.000916
+ MO|   25     3 Mg  4py      -0.000000    -0.001789    -0.001087     0.072381
+ MO|   26     3 Mg  4pz       0.000202     0.001188    -0.086733    -0.001273
+ MO|   27     3 Mg  4px      -0.000245     0.086716     0.001156     0.002161
+ MO|
+ MO|   28     4 Mg  2s        0.000000     0.000000     0.000000     0.000000
+ MO|   29     4 Mg  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   30     4 Mg  4s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   31     4 Mg  3py       0.080132    -0.000909    -0.000552     0.036768
+ MO|   32     4 Mg  3pz      -0.000000     0.000457    -0.033338    -0.000489
+ MO|   33     4 Mg  3px       0.000103     0.036769     0.000490     0.000916
+ MO|   34     4 Mg  4py       0.190063    -0.002144    -0.001302     0.086714
+ MO|   35     4 Mg  4pz      -0.000000     0.000992    -0.072397    -0.001063
+ MO|   36     4 Mg  4px       0.000245     0.086715     0.001156     0.002161
+ MO|
+ MO|   37     5  O  2s        0.000000     0.000000     0.000000     0.000000
+ MO|   38     5  O  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   39     5  O  3py       0.000000     0.011564     0.007025    -0.467773
+ MO|   40     5  O  3pz       0.000000    -0.006410     0.467874     0.006868
+ MO|   41     5  O  3px      -0.000000    -0.467781    -0.006237    -0.011658
+ MO|   42     5  O  4py      -0.000000    -0.001918    -0.001165     0.077604
+ MO|   43     5  O  4pz      -0.000000     0.001063    -0.077621    -0.001139
+ MO|   44     5  O  4px      -0.000000     0.077606     0.001035     0.001934
+ MO|   45     5  O  4d-2      0.000000     0.000000     0.000000     0.000000
+ MO|   46     5  O  4d-1      0.000000     0.000000    -0.000000    -0.000000
+ MO|   47     5  O  4d0       0.000000    -0.000000     0.000000    -0.000000
+ MO|   48     5  O  4d+1      0.000000    -0.000000    -0.000000    -0.000000
+ MO|   49     5  O  4d+2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|
+ MO|   50     6  O  2s        0.000000     0.000000     0.000001    -0.000000
+ MO|   51     6  O  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   52     6  O  3py      -0.620068     0.012376     0.007518    -0.500623
+ MO|   53     6  O  3pz      -0.000660    -0.006860     0.500732     0.007350
+ MO|   54     6  O  3px      -0.000000    -0.487104    -0.006495    -0.012139
+ MO|   55     6  O  4py       0.062804    -0.001938    -0.001178     0.078415
+ MO|   56     6  O  4pz       0.000067     0.001074    -0.078433    -0.001151
+ MO|   57     6  O  4px      -0.000000     0.080522     0.001074     0.002007
+ MO|   58     6  O  4d-2      0.000000     0.000000     0.000000     0.000000
+ MO|   59     6  O  4d-1     -0.000000     0.000000    -0.000000    -0.000000
+ MO|   60     6  O  4d0      -0.000000    -0.000000     0.000000    -0.000000
+ MO|   61     6  O  4d+1      0.000000    -0.000000    -0.000000    -0.000000
+ MO|   62     6  O  4d+2     -0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|   63     7  O  2s        0.000000     0.000000     0.000001     0.000000
+ MO|   64     7  O  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   65     7  O  3py       0.000000     0.012041     0.007315    -0.487094
+ MO|   66     7  O  3pz       0.000660    -0.006860     0.500729     0.007350
+ MO|   67     7  O  3px      -0.000800    -0.500631    -0.006675    -0.012476
+ MO|   68     7  O  4py      -0.000000    -0.001990    -0.001209     0.080520
+ MO|   69     7  O  4pz      -0.000067     0.001074    -0.078432    -0.001151
+ MO|   70     7  O  4px       0.000081     0.078417     0.001046     0.001954
+ MO|   71     7  O  4d-2     -0.000000    -0.000000     0.000000     0.000000
+ MO|   72     7  O  4d-1      0.000000     0.000000     0.000000    -0.000000
+ MO|   73     7  O  4d0      -0.000000    -0.000000     0.000000     0.000000
+ MO|   74     7  O  4d+1      0.000000    -0.000000    -0.000000    -0.000000
+ MO|   75     7  O  4d+2     -0.000000    -0.000000    -0.000000    -0.000000
+ MO|
+ MO|   76     8  O  2s        0.000000     0.000000     0.000000     0.000000
+ MO|   77     8  O  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   78     8  O  3py       0.620069     0.012376     0.007518    -0.500622
+ MO|   79     8  O  3pz       0.000000    -0.006674     0.487200     0.007151
+ MO|   80     8  O  3px       0.000800    -0.500633    -0.006675    -0.012476
+ MO|   81     8  O  4py      -0.062804    -0.001938    -0.001178     0.078415
+ MO|   82     8  O  4pz       0.000000     0.001103    -0.080537    -0.001182
+ MO|   83     8  O  4px      -0.000081     0.078417     0.001046     0.001954
+ MO|   84     8  O  4d-2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|   85     8  O  4d-1      0.000000     0.000000     0.000000    -0.000000
+ MO|   86     8  O  4d0       0.000000     0.000000     0.000000     0.000000
+ MO|   87     8  O  4d+1     -0.000000    -0.000000    -0.000000     0.000000
+ MO|   88     8  O  4d+2     -0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO| E(Fermi):            0.278367 a.u.          7.574764 eV
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -317.459181583431416
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+                                                        Electric Polarizability
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                                FULL_ALL
+ LINRES| EPS                                                            1.0E-10
+ LINRES| MAX_ITER                                                          1000
+
+  Total energy ground state:                                -317.45918158342744
+
+ POLAR| Starting polarizability calculation
+ POLAR| Initialization of the polar environment
+ POLAR| Self consistent optimization of the response wavefunctions
+
+
+ POLAR| Response to the perturbation operator Berry phase_x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0963541450        0.01
+        2        PCG       F         0.10E+01      0.0019229120        0.24
+        3        PCG       F         0.66E+00      0.0003040610        0.46
+        4        PCG       F         0.42E+00      0.0000277312        0.68
+        5        PCG       F         0.79E+00      0.0000017894        0.91
+        6        PCG       F         0.41E+00      0.0000002340        1.13
+        7        PCG       F         0.61E+00      0.0000000084        1.35
+        8        PCG       F         0.42E+00      0.0000000006        1.57
+        9        PCG       F         0.63E+00      0.0000000001        1.80
+  The linear solver converged in    9 iterations.                           1.80
+
+ POLAR| Response to the perturbation operator Berry phase_y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0963541426        0.00
+        2        PCG       F         0.81E+00      0.0245904987        0.22
+        3        PCG       F         0.40E+00      0.0035130484        0.45
+        4        PCG       F         0.55E+00      0.0008063137        0.67
+        5        PCG       F         0.71E+00      0.0002010420        0.89
+        6        PCG       F         0.75E+00      0.0000674313        1.11
+        7        PCG       F         0.56E+00      0.0000134502        1.34
+        8        PCG       F         0.72E+00      0.0000046712        1.56
+        9        PCG       F         0.62E+00      0.0000010477        1.78
+       10        PCG       F         0.80E+00      0.0000002815        2.00
+       11        PCG       F         0.59E+00      0.0000000708        2.23
+       12        PCG       F         0.73E+00      0.0000000117        2.45
+       13        PCG       F         0.79E+00      0.0000000021        2.67
+       14        PCG       F         0.64E+00      0.0000000004        2.90
+       15        PCG       F         0.64E+00      0.0000000001        3.12
+  The linear solver converged in   15 iterations.                           3.12
+
+ POLAR| Response to the perturbation operator Berry phase_z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0963541403        0.00
+        2        PCG       F         0.90E+00      0.0110133336        0.23
+        3        PCG       F         0.43E+00      0.0024674434        0.45
+        4        PCG       F         0.53E+00      0.0003575296        0.67
+        5        PCG       F         0.60E+00      0.0001204884        0.89
+        6        PCG       F         0.74E+00      0.0000324058        1.11
+        7        PCG       F         0.70E+00      0.0000154963        1.34
+        8        PCG       F         0.64E+00      0.0000028467        1.56
+        9        PCG       F         0.69E+00      0.0000004523        1.78
+       10        PCG       F         0.66E+00      0.0000000725        2.00
+       11        PCG       F         0.69E+00      0.0000000159        2.23
+       12        PCG       F         0.73E+00      0.0000000040        2.45
+       13        PCG       F         0.64E+00      0.0000000008        2.67
+       14        PCG       F         0.62E+00      0.0000000001        2.89
+       15        PCG       F         0.65E+00      0.0000000000        3.11
+  The linear solver converged in   15 iterations.                           3.11
+
+ POLAR| Polarizability tensor [a.u.]
+ POLAR| xx,yy,zz           33.245220297025    30.713834493932    31.642054941098
+ POLAR| xy,xz,yz            0.225476080736     0.093733298312     0.325557464146
+ POLAR| yx,zx,zy            0.043012897711     0.043191002559     0.325566829711
+
+ POLAR| Polarizability tensor [ang^3]
+ POLAR| xx,yy,zz            4.926433312944     4.551320643006     4.688868720349
+ POLAR| xy,xz,yz            0.033412107530     0.013889841584     0.048242638260
+ POLAR| yx,zx,zy            0.006373853753     0.006400246169     0.048244026093
+  POLAR : CheckSum  =                                         0.966576473052E+02
+
+ ===============================================================================
+                        ENDED LINRES CALCULATION
+ ===============================================================================
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     9 x     9 x    32              6583680       0.0%    100.0%      0.0%     
+ flops    13 x     9 x    32              7607808       0.0%    100.0%      0.0%     
+ flops     9 x    13 x    32              7607808       0.0%    100.0%      0.0%     
+ flops    13 x    13 x    32             13736320       0.0%    100.0%      0.0%     
+ flops     9 x    32 x     9             19906560       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    32             27918336       0.0%    100.0%      0.0%     
+ flops    13 x    32 x     9             28753920       0.0%    100.0%      0.0%     
+ flops     9 x    32 x    13             28753920       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    44             35143680       0.0%    100.0%      0.0%     
+ flops    13 x    32 x    13             41533440       0.0%    100.0%      0.0%     
+ flops    44 x    32 x    32             43433984       0.0%    100.0%      0.0%     
+ flops    44 x    32 x    44             48570368       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                       309.549824E+06       0.0%    100.0%      0.0%
+ flops max/rank                    186.305920E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                              21622       0.0%    100.0%      0.0%
+ number of processed stacks                  6546       0.0%    100.0%      0.0%
+ average stack size                                     0.0       3.3       0.0
+ marketing flops                   337.498112E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           1330
+ max memory usage/rank             888.627200E+06
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                    2660
+ MPI messages size (bytes):
+  total size                        20.340736E+06
+  min size                           0.000000E+00
+  max size                          22.528000E+03
+  average size                       7.646893E+03
+ MPI breakdown and total messages size (bytes):
+             size <=      128                 799                        0
+       128 < size <=     8192                 668                  5472256
+      8192 < size <=    32768                1193                 14868480
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               13                     12.
+ MP_Allreduce         6211                      8.
+ MP_Alltoall          6860                   2938.
+ MP_ISend             8550                   2078.
+ MP_IRecv             9196                   1422.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 2     collocate ortho    CPU                                1240492      28.34%
+ 3     collocate ortho    CPU                                1025112      23.42%
+ 2     integrate ortho    CPU                                 871420      19.91%
+ 3     integrate ortho    CPU                                 720120      16.45%
+ 4     collocate ortho    CPU                                 305404       6.98%
+ 4     integrate ortho    CPU                                 214540       4.90%
+ 0     collocate general  CPU                                      8       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           3348     0.000     0.000     0.253     0.257
+ 2d_local                          1666     0.001     0.001     0.176     0.180
+ 2d_l_bw_o_45_45_23                 549     0.047     0.094     0.047     0.094
+ 2d_l_fw_o_45_45_23                 499     0.040     0.080     0.040     0.080
+ 1d_local                          1666     0.001     0.001     0.073     0.073
+ 1d_l_bw_o_45_1013                  549     0.018     0.037     0.018     0.037
+ 1d_l_fw_o_45_1013                  499     0.017     0.033     0.017     0.033
+ register_2d_local                    8     0.000     0.000     0.004     0.004
+ 2d_l_fw_o_24_24_12                 121     0.002     0.002     0.002     0.002
+ 2d_l_bw_o_24_24_12                  85     0.002     0.002     0.002     0.002
+ register_2d_l_fw_o_24_24_12          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_24_24_12          1     0.001     0.001     0.001     0.001
+ 1d_l_fw_o_24_289                   121     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_24_289                    85     0.000     0.001     0.000     0.001
+ 2d_l_fw_o_15_15_8                  121     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_45_45_23          1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_15_15_8                   85     0.000     0.000     0.000     0.000
+ register_1d_local                    8     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_45_45_23          1     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_15_113                   121     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_8_8_4                    121     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_15_113                    85     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_15_15_8           1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_8_8_4             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_289            1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_8_33                      85     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_8_33                     121     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_289            1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_8_8_4                     85     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_8_8_4             1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_15_8           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_45_1013           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_45_1013           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_113            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_8_33              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_8_33              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_113            1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           1           1
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 191
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                5
+ MP_Bcast              109                  75307.
+ MP_Allreduce         1509                     54.
+ MP_Sync                61
+ MP_Alltoall          1678                 956324.
+ MP_SendRecv           585                  95313.
+ MP_ISendRecv          340                 111086.
+ MP_Wait               340
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ S. Luber, M. Iannuzzi, J. Hutter.
+ J. Chem. Phys. 141, 094503 (2014).
+ Raman spectra from ab initio molecular dynamics and its application to liquid 
+ S-methyloxirane.
+ https://doi.org/10.1063/1.4894425
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ A. D. Becke.
+ Phys. Rev. A 38, 3098-3100 (1988).
+ Density-functional exchange-energy approximation with correct asymptotic 
+ behavior.
+ https://doi.org/10.1103/PhysRevA.38.3098
+
+ C. T. Lee, W. T. Yang, R. G. Parr.
+ Phys. Rev. B 37, 785-789 (1988).
+ Development of the Colle-Salvetti correlation-energy formula into a functional 
+ of the electron density.
+ https://doi.org/10.1103/PhysRevB.37.785
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.004   15.861   15.861
+ qs_rho_update_rho_low              121  6.5    0.000    0.000    8.479    8.479
+ calculate_rho_elec                 121  7.5    0.011    0.011    8.479    8.479
+ grid_collocate_task_list           121  8.5    8.236    8.278    8.236    8.278
+ linres_calculation                   1  2.0    0.000    0.000    8.135    8.135
+ linres_calculation_low               1  3.0    0.000    0.001    8.135    8.135
+ polar_response                       1  4.0    0.000    0.000    8.030    8.030
+ linres_solver                        3  5.0    0.001    0.002    8.030    8.030
+ apply_op                            39  6.0    0.001    0.001    8.014    8.015
+ qs_energies                          1  2.0    0.000    0.000    7.684    7.684
+ scf_env_do_scf                       1  3.0    0.000    0.000    7.516    7.516
+ scf_env_do_scf_inner_loop           48  4.0    0.005    0.009    7.427    7.427
+ integrate_v_rspace                  85  8.6    0.001    0.001    6.263    6.273
+ grid_integrate_task_list            85  9.6    6.195    6.206    6.195    6.206
+ qs_ks_update_qs_env                 50  5.0    0.000    0.000    3.976    3.980
+ rebuild_ks_matrix                   49  6.0    0.000    0.000    3.970    3.970
+ qs_ks_build_kohn_sham_matrix        49  7.0    0.004    0.004    3.970    3.970
+ sum_up_and_integrate                49  8.0    0.000    0.000    3.614    3.622
+ apply_op_2_dft                      36  7.0    0.001    0.001    2.846    2.849
+ p_env_update_rho                    36  7.0    0.000    0.000    2.537    2.537
+ fft_wrap_pw1pw2                   1666 10.2    0.002    0.003    0.484    0.488
+ fft_wrap_pw1pw2_130               1048 11.4    0.008    0.009    0.449    0.453
+ fft3d_ps                          1666 12.2    0.305    0.314    0.425    0.431
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 49
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 21:05:24.404
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                669641
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

@@ -1,0 +1,1611 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 20:35:43.644
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                490297
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   45d27ec517
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 13:21:41
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                      GTH_BASIS_SETS
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                   response
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             260580220     260580220     260580220     260580220
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              129714472     129714472     129714472     129714472
+ MEMORY| Slab                 38807216      38807216      38807216      38807216
+ MEMORY| SReclaimable         33740948      33740948      33740948      33740948
+ MEMORY| MemLikelyFree       413831348     413831348     413831348     413831348
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          3
+                             - Shell sets:                                     6
+                             - Shells:                                        11
+                             - Primitive Cartesian functions:                 15
+                             - Cartesian basis functions:                     24
+                             - Spherical basis functions:                     23
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      0
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                          8
+ Number of occupied orbitals:                                                  4
+ Number of molecular orbitals:                                                 4
+
+ Number of orbital functions:                                                 23
+ Number of independent orbital functions:                                     23
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.30E+00    0.0     0.84661232       -17.0448664113 -1.70E+01
+     2 Broy./Diag. 0.30E+00    0.0     0.24746660       -15.4207423936  1.62E+00
+     3 Broy./Diag. 0.30E+00    0.0     0.10510703       -16.8024455517 -1.38E+00
+     4 Broy./Diag. 0.30E+00    0.0     0.02158092       -17.1693386002 -3.67E-01
+     5 Broy./Diag. 0.30E+00    0.0     0.01097286       -17.1518500348  1.75E-02
+     6 Broy./Diag. 0.30E+00    0.0     0.00302754       -17.1910081278 -3.92E-02
+     7 Broy./Diag. 0.30E+00    0.0     0.00186499       -17.1858257283  5.18E-03
+     8 Broy./Diag. 0.30E+00    0.0     0.00036000       -17.1952574125 -9.43E-03
+     9 Broy./Diag. 0.30E+00    0.0     0.00025650       -17.1950634873  1.94E-04
+    10 Broy./Diag. 0.30E+00    0.0     0.00015375       -17.1938423247  1.22E-03
+    11 Broy./Diag. 0.30E+00    0.0     0.00006795       -17.1940289536 -1.87E-04
+    12 Broy./Diag. 0.30E+00    0.0     0.00003247       -17.1940109012  1.81E-05
+    13 Broy./Diag. 0.30E+00    0.0     0.00002943       -17.1939874516  2.34E-05
+    14 Broy./Diag. 0.30E+00    0.0     0.00000336       -17.1939993642 -1.19E-05
+    15 Broy./Diag. 0.30E+00    0.0     0.00000129       -17.1939799380  1.94E-05
+    16 Broy./Diag. 0.30E+00    0.0     0.00000290       -17.1939776157  2.32E-06
+    17 Broy./Diag. 0.30E+00    0.0     0.00000074       -17.1939810001 -3.38E-06
+    18 Broy./Diag. 0.30E+00    0.0     0.00000082       -17.1939800557  9.44E-07
+    19 Broy./Diag. 0.30E+00    0.0     0.00000005       -17.1939796353  4.20E-07
+    20 Broy./Diag. 0.30E+00    0.0     0.00000005       -17.1939799082 -2.73E-07
+    21 Broy./Diag. 0.30E+00    0.0     0.00000002       -17.1939801248 -2.17E-07
+    22 Broy./Diag. 0.30E+00    0.0     9.8493E-09       -17.1939801040  2.08E-08
+
+  *** SCF run converged in    22 steps ***
+
+
+  Electronic density on regular grids:         -7.9999998662        0.0000001338
+  Core density on regular grids:                8.0000000007        0.0000000007
+  Total charge density on r-space grids:        0.0000001345
+  Total charge density g-space grids:           0.0000001345
+
+  Overlap energy of the core charge distribution:               0.00000006198612
+  Self energy of the core charge distribution:                -44.54061621428737
+  Core Hamiltonian energy:                                     13.01131849020448
+  Hartree energy:                                              18.57522372457890
+  Exchange-correlation energy:                                 -4.23990616646018
+
+  Total energy:                                               -17.19398010397805
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -17.193980103978049
+
+  Localization of ground state orbitals before starting linear response calculation
+
+ LOCALIZE| The spread relative to a set of orbitals is computed
+ LOCALIZE| Orbitals to be localized: All orbitals
+ LOCALIZE| If fractional occupation, fully occupied MOs are those 
+           within occupation tolerance of       0.00000001
+ LOCALIZE| Spread defined by the Berry phase operator 
+ LOCALIZE| Optimal unitary transformation generated by Jacobi algorithm
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Initial Spread (Berry) :                 9.3261222392        8.0203775752
+                                             2.0050943938
+    Localization by iterative distributed Jacobi rotation
+                      Iteration            Functional         Tolerance   Time 
+    Localization  for spin   1 converged in     19 iterations
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Total Spread (Berry) :                   6.8238693623        6.2482012609
+                                             1.5620503152
+
+ WANNIER CENTERS for spin  1
+
+                 --------------- Centers ---------------    --- Spreads ---
+    state      1     -0.784629    0.632578    0.000000         1.655839
+    state      2      0.784629    0.632578    0.000000         1.655839
+    state      3      0.000000   -0.288929   -0.518116         1.756095
+    state      4     -0.000000   -0.288929    0.518116         1.756095
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+                                                        Electric Polarizability
+ LINRES|                                                         LOCALIZED PSI0
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                            FULL_KINETIC
+ LINRES| EPS                                                            1.0E-10
+ LINRES| MAX_ITER                                                          1000
+
+  Total energy ground state:                                 -17.19398008154970
+
+ POLAR| Starting polarizability calculation
+ POLAR| Initialization of the polar environment
+ POLAR| Self consistent optimization of the response wavefunctions
+
+
+ POLAR| Response to the perturbation operator Berry phase_x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0467818976        0.00
+        2        PCG       F         0.96E+00      0.0019438869        0.05
+        3        PCG       F         0.15E+01      0.0003570656        0.07
+        4        PCG       F         0.13E+01      0.0000448642        0.10
+        5        PCG       F         0.13E+01      0.0000090210        0.13
+        6        PCG       F         0.13E+01      0.0000030619        0.16
+        7        PCG       F         0.11E+01      0.0000004608        0.19
+        8        PCG       F         0.13E+01      0.0000000693        0.22
+        9        PCG       F         0.13E+01      0.0000000097        0.25
+       10        PCG       F         0.12E+01      0.0000000010        0.28
+       11        PCG       F         0.94E+00      0.0000000001        0.30
+       12        PCG       F         0.10E+01      0.0000000000        0.33
+  The linear solver converged in   12 iterations.                           0.33
+
+ POLAR| Response to the perturbation operator Berry phase_y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0385228828        0.00
+        2        PCG       F         0.97E+00      0.0015393517        0.03
+        3        PCG       F         0.12E+01      0.0005440028        0.06
+        4        PCG       F         0.96E+00      0.0001722628        0.09
+        5        PCG       F         0.91E+00      0.0000405137        0.12
+        6        PCG       F         0.98E+00      0.0000158151        0.15
+        7        PCG       F         0.73E+00      0.0000049855        0.18
+        8        PCG       F         0.88E+00      0.0000024410        0.21
+        9        PCG       F         0.74E+00      0.0000009792        0.23
+       10        PCG       F         0.77E+00      0.0000003314        0.26
+       11        PCG       F         0.64E+00      0.0000000963        0.29
+       12        PCG       F         0.82E+00      0.0000000441        0.32
+       13        PCG       F         0.78E+00      0.0000000208        0.35
+       14        PCG       F         0.81E+00      0.0000000085        0.38
+       15        PCG       F         0.66E+00      0.0000000032        0.41
+       16        PCG       F         0.72E+00      0.0000000014        0.44
+       17        PCG       F         0.65E+00      0.0000000006        0.47
+       18        PCG       F         0.71E+00      0.0000000004        0.49
+       19        PCG       F         0.62E+00      0.0000000002        0.52
+       20        PCG       F         0.65E+00      0.0000000001        0.55
+       21        PCG       F         0.58E+00      0.0000000000        0.58
+  The linear solver converged in   21 iterations.                           0.58
+
+ POLAR| Response to the perturbation operator Berry phase_z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0209810656        0.00
+        2        PCG       F         0.11E+01      0.0011977792        0.03
+        3        PCG       F         0.14E+01      0.0004093673        0.06
+        4        PCG       F         0.12E+01      0.0001630601        0.09
+        5        PCG       F         0.11E+01      0.0001014073        0.12
+        6        PCG       F         0.93E+00      0.0000485443        0.15
+        7        PCG       F         0.66E+00      0.0000198504        0.17
+        8        PCG       F         0.64E+00      0.0000125453        0.20
+        9        PCG       F         0.62E+00      0.0000098119        0.23
+       10        PCG       F         0.49E+00      0.0000067145        0.26
+       11        PCG       F         0.39E+00      0.0000044835        0.29
+       12        PCG       F         0.36E+00      0.0000036116        0.32
+       13        PCG       F         0.35E+00      0.0000035613        0.35
+       14        PCG       F         0.32E+00      0.0000036931        0.38
+       15        PCG       F         0.27E+00      0.0000035306        0.41
+       16        PCG       F         0.23E+00      0.0000030735        0.44
+       17        PCG       F         0.20E+00      0.0000025959        0.47
+       18        PCG       F         0.18E+00      0.0000022732        0.50
+       19        PCG       F         0.17E+00      0.0000021277        0.52
+       20        PCG       F         0.16E+00      0.0000021054        0.56
+       21        PCG       F         0.15E+00      0.0000021243        0.58
+       22        PCG       F         0.14E+00      0.0000021081        0.61
+       23        PCG       F         0.13E+00      0.0000020201        0.64
+       24        PCG       F         0.12E+00      0.0000018758        0.67
+       25        PCG       F         0.11E+00      0.0000017184        0.70
+       26        PCG       F         0.10E+00      0.0000015876        0.73
+       27        PCG       F         0.97E-01      0.0000015052        0.76
+       28        PCG       F         0.93E-01      0.0000014763        0.79
+       29        PCG       F         0.90E-01      0.0000014943        0.82
+       30        PCG       F         0.86E-01      0.0000015442        0.85
+       31        PCG       F         0.82E-01      0.0000016057        0.88
+       32        PCG       F         0.78E-01      0.0000016566        0.90
+       33        PCG       F         0.73E-01      0.0000016791        0.93
+       34        PCG       F         0.69E-01      0.0000016652        0.96
+       35        PCG       F         0.65E-01      0.0000016188        0.99
+       36        PCG       F         0.61E-01      0.0000015518        1.02
+       37        PCG       F         0.58E-01      0.0000014794        1.05
+       38        PCG       F         0.56E-01      0.0000014146        1.08
+       39        PCG       F         0.54E-01      0.0000013666        1.11
+       40        PCG       F         0.52E-01      0.0000013403        1.14
+       41        PCG       F         0.50E-01      0.0000013371        1.17
+       42        PCG       F         0.48E-01      0.0000013554        1.20
+       43        PCG       F         0.47E-01      0.0000013917        1.23
+       44        PCG       F         0.45E-01      0.0000014405        1.25
+       45        PCG       F         0.43E-01      0.0000014951        1.28
+       46        PCG       F         0.41E-01      0.0000015485        1.31
+       47        PCG       F         0.40E-01      0.0000015939        1.34
+       48        PCG       F         0.38E-01      0.0000016263        1.37
+       49        PCG       F         0.36E-01      0.0000016432        1.40
+       50        PCG       F         0.35E-01      0.0000016443        1.43
+       51        PCG       T         0.33E-01      0.0000016320        1.49
+       52        PCG       F         0.32E-01      0.0000016102        1.52
+       53        PCG       F         0.31E-01      0.0000015835        1.54
+       54        PCG       F         0.29E-01      0.0000015565        1.57
+       55        PCG       F         0.29E-01      0.0000015333        1.60
+       56        PCG       F         0.28E-01      0.0000015170        1.63
+       57        PCG       F         0.27E-01      0.0000015100        1.66
+       58        PCG       F         0.26E-01      0.0000015137        1.69
+       59        PCG       F         0.25E-01      0.0000015288        1.72
+       60        PCG       F         0.25E-01      0.0000015552        1.75
+       61        PCG       F         0.24E-01      0.0000015922        1.78
+       62        PCG       F         0.23E-01      0.0000016384        1.81
+       63        PCG       F         0.23E-01      0.0000016921        1.84
+       64        PCG       F         0.22E-01      0.0000017510        1.86
+       65        PCG       F         0.22E-01      0.0000018125        1.89
+       66        PCG       F         0.21E-01      0.0000018739        1.92
+       67        PCG       F         0.20E-01      0.0000019323        1.95
+       68        PCG       F         0.20E-01      0.0000019854        1.98
+       69        PCG       F         0.19E-01      0.0000020312        2.01
+       70        PCG       F         0.18E-01      0.0000020682        2.04
+       71        PCG       F         0.18E-01      0.0000020957        2.07
+       72        PCG       F         0.17E-01      0.0000021139        2.10
+       73        PCG       F         0.17E-01      0.0000021232        2.13
+       74        PCG       F         0.16E-01      0.0000021251        2.15
+       75        PCG       F         0.16E-01      0.0000021209        2.18
+       76        PCG       F         0.16E-01      0.0000021126        2.20
+       77        PCG       F         0.15E-01      0.0000021018        2.23
+       78        PCG       F         0.15E-01      0.0000020906        2.25
+       79        PCG       F         0.15E-01      0.0000020804        2.28
+       80        PCG       F         0.14E-01      0.0000020726        2.30
+       81        PCG       F         0.14E-01      0.0000020685        2.33
+       82        PCG       F         0.14E-01      0.0000020690        2.35
+       83        PCG       F         0.13E-01      0.0000020746        2.38
+       84        PCG       F         0.13E-01      0.0000020858        2.41
+       85        PCG       F         0.13E-01      0.0000021028        2.43
+       86        PCG       F         0.13E-01      0.0000021255        2.46
+       87        PCG       F         0.12E-01      0.0000021535        2.48
+       88        PCG       F         0.12E-01      0.0000021866        2.51
+       89        PCG       F         0.12E-01      0.0000022240        2.53
+       90        PCG       F         0.12E-01      0.0000022649        2.56
+       91        PCG       F         0.12E-01      0.0000023085        2.58
+       92        PCG       F         0.11E-01      0.0000023538        2.61
+       93        PCG       F         0.11E-01      0.0000023998        2.67
+       94        PCG       F         0.11E-01      0.0000024454        2.69
+       95        PCG       F         0.11E-01      0.0000024896        2.72
+       96        PCG       F         0.11E-01      0.0000025314        2.74
+       97        PCG       F         0.10E-01      0.0000025700        2.77
+       98        PCG       F         0.10E-01      0.0000026047        2.79
+       99        PCG       F         0.10E-01      0.0000026350        2.82
+      100        PCG       F         0.98E-02      0.0000026607        2.84
+      101        PCG       T         0.96E-02      0.0000026815        2.89
+      102        PCG       F         0.94E-02      0.0000026976        2.92
+      103        PCG       F         0.93E-02      0.0000027093        2.94
+      104        PCG       F         0.91E-02      0.0000027170        2.97
+      105        PCG       F         0.90E-02      0.0000027213        3.00
+      106        PCG       F         0.88E-02      0.0000027227        3.02
+      107        PCG       F         0.87E-02      0.0000027221        3.05
+      108        PCG       F         0.85E-02      0.0000027202        3.07
+      109        PCG       F         0.84E-02      0.0000027178        3.10
+      110        PCG       F         0.83E-02      0.0000027156        3.12
+      111        PCG       F         0.81E-02      0.0000027142        3.15
+      112        PCG       F         0.80E-02      0.0000027144        3.17
+      113        PCG       F         0.79E-02      0.0000027167        3.20
+      114        PCG       F         0.78E-02      0.0000027216        3.22
+      115        PCG       F         0.77E-02      0.0000027296        3.25
+      116        PCG       F         0.76E-02      0.0000027408        3.27
+      117        PCG       F         0.75E-02      0.0000027557        3.30
+      118        PCG       F         0.74E-02      0.0000027743        3.32
+      119        PCG       F         0.73E-02      0.0000027967        3.35
+      120        PCG       F         0.72E-02      0.0000028229        3.38
+      121        PCG       F         0.71E-02      0.0000028529        3.40
+      122        PCG       F         0.70E-02      0.0000028864        3.43
+      123        PCG       F         0.69E-02      0.0000029231        3.45
+      124        PCG       F         0.68E-02      0.0000029629        3.48
+      125        PCG       F         0.68E-02      0.0000030053        3.50
+      126        PCG       F         0.67E-02      0.0000030500        3.53
+      127        PCG       F         0.66E-02      0.0000030964        3.55
+      128        PCG       F         0.65E-02      0.0000031440        3.58
+      129        PCG       F         0.64E-02      0.0000031922        3.60
+      130        PCG       F         0.63E-02      0.0000032407        3.63
+      131        PCG       F         0.63E-02      0.0000032887        3.66
+      132        PCG       F         0.62E-02      0.0000033357        3.68
+      133        PCG       F         0.61E-02      0.0000033813        3.71
+      134        PCG       F         0.60E-02      0.0000034248        3.73
+      135        PCG       F         0.59E-02      0.0000034660        3.76
+      136        PCG       F         0.59E-02      0.0000035043        3.78
+      137        PCG       F         0.58E-02      0.0000035395        3.81
+      138        PCG       F         0.57E-02      0.0000035714        3.83
+      139        PCG       F         0.56E-02      0.0000035997        3.86
+      140        PCG       F         0.56E-02      0.0000036245        3.89
+      141        PCG       F         0.55E-02      0.0000036457        3.91
+      142        PCG       F         0.54E-02      0.0000036635        3.94
+      143        PCG       F         0.54E-02      0.0000036779        3.96
+      144        PCG       F         0.53E-02      0.0000036893        3.99
+      145        PCG       F         0.52E-02      0.0000036979        4.01
+      146        PCG       F         0.52E-02      0.0000037040        4.04
+      147        PCG       F         0.51E-02      0.0000037081        4.07
+      148        PCG       F         0.51E-02      0.0000037106        4.09
+      149        PCG       F         0.50E-02      0.0000037118        4.12
+      150        PCG       F         0.49E-02      0.0000037122        4.14
+      151        PCG       T         0.49E-02      0.0000037123        4.19
+      152        PCG       F         0.48E-02      0.0000037125        4.22
+      153        PCG       F         0.48E-02      0.0000037132        4.24
+      154        PCG       F         0.47E-02      0.0000037148        4.27
+      155        PCG       F         0.47E-02      0.0000037176        4.30
+      156        PCG       F         0.46E-02      0.0000037220        4.32
+      157        PCG       F         0.46E-02      0.0000037283        4.35
+      158        PCG       F         0.45E-02      0.0000037368        4.37
+      159        PCG       F         0.45E-02      0.0000037477        4.40
+      160        PCG       F         0.44E-02      0.0000037612        4.43
+      161        PCG       F         0.44E-02      0.0000037774        4.45
+      162        PCG       F         0.43E-02      0.0000037965        4.48
+      163        PCG       F         0.43E-02      0.0000038186        4.50
+      164        PCG       F         0.43E-02      0.0000038437        4.53
+      165        PCG       F         0.42E-02      0.0000038717        4.55
+      166        PCG       F         0.42E-02      0.0000039028        4.58
+      167        PCG       F         0.41E-02      0.0000039369        4.60
+      168        PCG       F         0.41E-02      0.0000039737        4.63
+      169        PCG       F         0.41E-02      0.0000040133        4.66
+      170        PCG       F         0.40E-02      0.0000040554        4.68
+      171        PCG       F         0.40E-02      0.0000040999        4.71
+      172        PCG       F         0.39E-02      0.0000041466        4.73
+      173        PCG       F         0.39E-02      0.0000041951        4.76
+      174        PCG       F         0.39E-02      0.0000042454        4.78
+      175        PCG       F         0.38E-02      0.0000042970        4.81
+      176        PCG       F         0.38E-02      0.0000043497        4.83
+      177        PCG       F         0.37E-02      0.0000044032        4.86
+      178        PCG       F         0.37E-02      0.0000044572        4.88
+      179        PCG       F         0.37E-02      0.0000045113        4.91
+      180        PCG       F         0.36E-02      0.0000045652        4.93
+      181        PCG       F         0.36E-02      0.0000046186        4.96
+      182        PCG       F         0.36E-02      0.0000046712        4.98
+      183        PCG       F         0.35E-02      0.0000047227        5.01
+      184        PCG       F         0.35E-02      0.0000047729        5.04
+      185        PCG       F         0.35E-02      0.0000048213        5.06
+      186        PCG       F         0.34E-02      0.0000048679        5.09
+      187        PCG       F         0.34E-02      0.0000049125        5.11
+      188        PCG       F         0.34E-02      0.0000049547        5.14
+      189        PCG       F         0.33E-02      0.0000049946        5.16
+      190        PCG       F         0.33E-02      0.0000050319        5.19
+      191        PCG       F         0.33E-02      0.0000050666        5.21
+      192        PCG       F         0.32E-02      0.0000050987        5.24
+      193        PCG       F         0.32E-02      0.0000051282        5.26
+      194        PCG       F         0.32E-02      0.0000051551        5.29
+      195        PCG       F         0.31E-02      0.0000051794        5.31
+      196        PCG       F         0.31E-02      0.0000052013        5.34
+      197        PCG       F         0.31E-02      0.0000052209        5.36
+      198        PCG       F         0.30E-02      0.0000052384        5.39
+      199        PCG       F         0.30E-02      0.0000052538        5.41
+      200        PCG       F         0.30E-02      0.0000052674        5.44
+      201        PCG       T         0.30E-02      0.0000052795        5.49
+      202        PCG       F         0.29E-02      0.0000052902        5.52
+      203        PCG       F         0.29E-02      0.0000052998        5.54
+      204        PCG       F         0.29E-02      0.0000053086        5.57
+      205        PCG       F         0.29E-02      0.0000053166        5.59
+      206        PCG       F         0.28E-02      0.0000053244        5.62
+      207        PCG       F         0.28E-02      0.0000053320        5.64
+      208        PCG       F         0.28E-02      0.0000053397        5.67
+      209        PCG       F         0.28E-02      0.0000053477        5.69
+      210        PCG       F         0.27E-02      0.0000053564        5.72
+      211        PCG       F         0.27E-02      0.0000053658        5.75
+      212        PCG       F         0.27E-02      0.0000053762        5.77
+      213        PCG       F         0.27E-02      0.0000053879        5.80
+      214        PCG       F         0.27E-02      0.0000054009        5.82
+      215        PCG       F         0.26E-02      0.0000054155        5.85
+      216        PCG       F         0.26E-02      0.0000054318        5.87
+      217        PCG       F         0.26E-02      0.0000054499        5.90
+      218        PCG       F         0.26E-02      0.0000054700        5.92
+      219        PCG       F         0.26E-02      0.0000054921        5.95
+      220        PCG       F         0.25E-02      0.0000055164        5.98
+      221        PCG       F         0.25E-02      0.0000055429        6.00
+      222        PCG       F         0.25E-02      0.0000055717        6.03
+      223        PCG       F         0.25E-02      0.0000056028        6.05
+      224        PCG       F         0.25E-02      0.0000056362        6.08
+      225        PCG       F         0.24E-02      0.0000056720        6.11
+      226        PCG       F         0.24E-02      0.0000057101        6.14
+      227        PCG       F         0.24E-02      0.0000057504        6.17
+      228        PCG       F         0.24E-02      0.0000057931        6.20
+      229        PCG       F         0.24E-02      0.0000058379        6.22
+      230        PCG       F         0.24E-02      0.0000058848        6.25
+      231        PCG       F         0.23E-02      0.0000059337        6.27
+      232        PCG       F         0.23E-02      0.0000059846        6.30
+      233        PCG       F         0.23E-02      0.0000060373        6.33
+      234        PCG       F         0.23E-02      0.0000060916        6.35
+      235        PCG       F         0.23E-02      0.0000061475        6.38
+      236        PCG       F         0.23E-02      0.0000062048        6.40
+      237        PCG       F         0.22E-02      0.0000062633        6.43
+      238        PCG       F         0.22E-02      0.0000063229        6.46
+      239        PCG       F         0.22E-02      0.0000063833        6.48
+      240        PCG       F         0.22E-02      0.0000064445        6.51
+      241        PCG       F         0.22E-02      0.0000065061        6.54
+      242        PCG       F         0.22E-02      0.0000065681        6.57
+      243        PCG       F         0.21E-02      0.0000066303        6.59
+      244        PCG       F         0.21E-02      0.0000066923        6.62
+      245        PCG       F         0.21E-02      0.0000067542        6.64
+      246        PCG       F         0.21E-02      0.0000068155        6.67
+      247        PCG       F         0.21E-02      0.0000068763        6.70
+      248        PCG       F         0.21E-02      0.0000069362        6.72
+      249        PCG       F         0.20E-02      0.0000069951        6.75
+      250        PCG       F         0.20E-02      0.0000070529        6.77
+      251        PCG       T         0.20E-02      0.0000071094        6.82
+      252        PCG       F         0.20E-02      0.0000071644        6.85
+      253        PCG       F         0.20E-02      0.0000072178        6.88
+      254        PCG       F         0.20E-02      0.0000072696        6.90
+      255        PCG       F         0.20E-02      0.0000073195        6.93
+      256        PCG       F         0.19E-02      0.0000073675        6.95
+      257        PCG       F         0.19E-02      0.0000074135        6.98
+      258        PCG       F         0.19E-02      0.0000074574        7.00
+      259        PCG       F         0.19E-02      0.0000074993        7.03
+      260        PCG       F         0.19E-02      0.0000075390        7.05
+      261        PCG       F         0.19E-02      0.0000075767        7.08
+      262        PCG       F         0.19E-02      0.0000076122        7.10
+      263        PCG       F         0.19E-02      0.0000076455        7.13
+      264        PCG       F         0.18E-02      0.0000076769        7.16
+      265        PCG       F         0.18E-02      0.0000077061        7.18
+      266        PCG       F         0.18E-02      0.0000077335        7.21
+      267        PCG       F         0.18E-02      0.0000077589        7.23
+      268        PCG       F         0.18E-02      0.0000077825        7.26
+      269        PCG       F         0.18E-02      0.0000078044        7.29
+      270        PCG       F         0.18E-02      0.0000078247        7.31
+      271        PCG       F         0.18E-02      0.0000078436        7.34
+      272        PCG       F         0.17E-02      0.0000078611        7.37
+      273        PCG       F         0.17E-02      0.0000078773        7.39
+      274        PCG       F         0.17E-02      0.0000078925        7.42
+      275        PCG       F         0.17E-02      0.0000079067        7.45
+      276        PCG       F         0.17E-02      0.0000079201        7.48
+      277        PCG       F         0.17E-02      0.0000079328        7.50
+      278        PCG       F         0.17E-02      0.0000079450        7.53
+      279        PCG       F         0.17E-02      0.0000079568        7.56
+      280        PCG       F         0.17E-02      0.0000079684        7.58
+      281        PCG       F         0.16E-02      0.0000079800        7.61
+      282        PCG       F         0.16E-02      0.0000079915        7.63
+      283        PCG       F         0.16E-02      0.0000080033        7.66
+      284        PCG       F         0.16E-02      0.0000080154        7.68
+      285        PCG       F         0.16E-02      0.0000080280        7.71
+      286        PCG       F         0.16E-02      0.0000080411        7.74
+      287        PCG       F         0.16E-02      0.0000080550        7.76
+      288        PCG       F         0.16E-02      0.0000080696        7.79
+      289        PCG       F         0.16E-02      0.0000080852        7.82
+      290        PCG       F         0.16E-02      0.0000081018        7.85
+      291        PCG       F         0.16E-02      0.0000081194        7.87
+      292        PCG       F         0.15E-02      0.0000081383        7.90
+      293        PCG       F         0.15E-02      0.0000081585        7.93
+      294        PCG       F         0.15E-02      0.0000081800        7.96
+      295        PCG       F         0.15E-02      0.0000082028        7.98
+      296        PCG       F         0.15E-02      0.0000082272        8.01
+      297        PCG       F         0.15E-02      0.0000082530        8.03
+      298        PCG       F         0.15E-02      0.0000082804        8.06
+      299        PCG       F         0.15E-02      0.0000083093        8.09
+      300        PCG       F         0.15E-02      0.0000083398        8.11
+      301        PCG       T         0.15E-02      0.0000083719        8.17
+      302        PCG       F         0.15E-02      0.0000084056        8.19
+      303        PCG       F         0.15E-02      0.0000084410        8.22
+      304        PCG       F         0.15E-02      0.0000084779        8.24
+      305        PCG       F         0.14E-02      0.0000085164        8.27
+      306        PCG       F         0.14E-02      0.0000085564        8.29
+      307        PCG       F         0.14E-02      0.0000085980        8.32
+      308        PCG       F         0.14E-02      0.0000086410        8.35
+      309        PCG       F         0.14E-02      0.0000086855        8.37
+      310        PCG       F         0.14E-02      0.0000087314        8.40
+      311        PCG       F         0.14E-02      0.0000087785        8.43
+      312        PCG       F         0.14E-02      0.0000088270        8.46
+      313        PCG       F         0.14E-02      0.0000088766        8.49
+      314        PCG       F         0.14E-02      0.0000089274        8.51
+      315        PCG       F         0.14E-02      0.0000089792        8.54
+      316        PCG       F         0.14E-02      0.0000090319        8.57
+      317        PCG       F         0.14E-02      0.0000090855        8.59
+      318        PCG       F         0.14E-02      0.0000091399        8.62
+      319        PCG       F         0.13E-02      0.0000091949        8.65
+      320        PCG       F         0.13E-02      0.0000092505        8.67
+      321        PCG       F         0.13E-02      0.0000093065        8.70
+      322        PCG       F         0.13E-02      0.0000093630        8.72
+      323        PCG       F         0.13E-02      0.0000094196        8.75
+      324        PCG       F         0.13E-02      0.0000094765        8.78
+      325        PCG       F         0.13E-02      0.0000095333        8.80
+      326        PCG       F         0.13E-02      0.0000095901        8.83
+      327        PCG       F         0.13E-02      0.0000096467        8.85
+      328        PCG       F         0.13E-02      0.0000097031        8.88
+      329        PCG       F         0.13E-02      0.0000097590        8.91
+      330        PCG       F         0.13E-02      0.0000098145        8.93
+      331        PCG       F         0.13E-02      0.0000098694        8.96
+      332        PCG       F         0.13E-02      0.0000099235        8.99
+      333        PCG       F         0.13E-02      0.0000099770        9.01
+      334        PCG       F         0.13E-02      0.0000100295        9.04
+      335        PCG       F         0.12E-02      0.0000100811        9.07
+      336        PCG       F         0.12E-02      0.0000101317        9.09
+      337        PCG       F         0.12E-02      0.0000101811        9.12
+      338        PCG       F         0.12E-02      0.0000102294        9.14
+      339        PCG       F         0.12E-02      0.0000102765        9.17
+      340        PCG       F         0.12E-02      0.0000103223        9.20
+      341        PCG       F         0.12E-02      0.0000103667        9.22
+      342        PCG       F         0.12E-02      0.0000104098        9.25
+      343        PCG       F         0.12E-02      0.0000104515        9.28
+      344        PCG       F         0.12E-02      0.0000104917        9.30
+      345        PCG       F         0.12E-02      0.0000105305        9.33
+      346        PCG       F         0.12E-02      0.0000105679        9.35
+      347        PCG       F         0.12E-02      0.0000106037        9.38
+      348        PCG       F         0.12E-02      0.0000106381        9.40
+      349        PCG       F         0.12E-02      0.0000106711        9.43
+      350        PCG       F         0.12E-02      0.0000107026        9.46
+      351        PCG       T         0.12E-02      0.0000107326        9.51
+      352        PCG       F         0.11E-02      0.0000107613        9.54
+      353        PCG       F         0.11E-02      0.0000107887        9.57
+      354        PCG       F         0.11E-02      0.0000108147        9.59
+      355        PCG       F         0.11E-02      0.0000108395        9.62
+      356        PCG       F         0.11E-02      0.0000108631        9.65
+      357        PCG       F         0.11E-02      0.0000108855        9.67
+      358        PCG       F         0.11E-02      0.0000109069        9.70
+      359        PCG       F         0.11E-02      0.0000109272        9.73
+      360        PCG       F         0.11E-02      0.0000109466        9.75
+      361        PCG       F         0.11E-02      0.0000109651        9.78
+      362        PCG       F         0.11E-02      0.0000109828        9.81
+      363        PCG       F         0.11E-02      0.0000109998        9.83
+      364        PCG       F         0.11E-02      0.0000110162        9.86
+      365        PCG       F         0.11E-02      0.0000110321        9.88
+      366        PCG       F         0.11E-02      0.0000110475        9.91
+      367        PCG       F         0.11E-02      0.0000110625        9.94
+      368        PCG       F         0.11E-02      0.0000110773        9.96
+      369        PCG       F         0.11E-02      0.0000110918        9.99
+      370        PCG       F         0.11E-02      0.0000111063       10.01
+      371        PCG       F         0.11E-02      0.0000111207       10.04
+      372        PCG       F         0.10E-02      0.0000111352       10.07
+      373        PCG       F         0.10E-02      0.0000111498       10.09
+      374        PCG       F         0.10E-02      0.0000111647       10.12
+      375        PCG       F         0.10E-02      0.0000111800       10.14
+      376        PCG       F         0.10E-02      0.0000111956       10.17
+      377        PCG       F         0.10E-02      0.0000112117       10.19
+      378        PCG       F         0.10E-02      0.0000112283       10.22
+      379        PCG       F         0.10E-02      0.0000112456       10.24
+      380        PCG       F         0.10E-02      0.0000112636       10.27
+      381        PCG       F         0.10E-02      0.0000112824       10.29
+      382        PCG       F         0.10E-02      0.0000113019       10.32
+      383        PCG       F         0.10E-02      0.0000113224       10.34
+      384        PCG       F         0.10E-02      0.0000113438       10.37
+      385        PCG       F         0.99E-03      0.0000113663       10.39
+      386        PCG       F         0.99E-03      0.0000113897       10.42
+      387        PCG       F         0.99E-03      0.0000114143       10.45
+      388        PCG       F         0.98E-03      0.0000114400       10.47
+      389        PCG       F         0.98E-03      0.0000114669       10.50
+      390        PCG       F         0.97E-03      0.0000114950       10.52
+      391        PCG       F         0.97E-03      0.0000115243       10.55
+      392        PCG       F         0.97E-03      0.0000115549       10.57
+      393        PCG       F         0.96E-03      0.0000115867       10.60
+      394        PCG       F         0.96E-03      0.0000116199       10.62
+      395        PCG       F         0.96E-03      0.0000116544       10.65
+      396        PCG       F         0.95E-03      0.0000116902       10.68
+      397        PCG       F         0.95E-03      0.0000117273       10.70
+      398        PCG       F         0.94E-03      0.0000117658       10.73
+      399        PCG       F         0.94E-03      0.0000118055       10.75
+      400        PCG       F         0.94E-03      0.0000118466       10.78
+      401        PCG       T         0.93E-03      0.0000118890       10.83
+      402        PCG       F         0.93E-03      0.0000119327       10.85
+      403        PCG       F         0.93E-03      0.0000119776       10.88
+      404        PCG       F         0.92E-03      0.0000120237       10.90
+      405        PCG       F         0.92E-03      0.0000120711       10.93
+      406        PCG       F         0.92E-03      0.0000121196       10.96
+      407        PCG       F         0.91E-03      0.0000121693       10.98
+      408        PCG       F         0.91E-03      0.0000122201       11.01
+      409        PCG       F         0.91E-03      0.0000122719       11.03
+      410        PCG       F         0.90E-03      0.0000123248       11.06
+      411        PCG       F         0.90E-03      0.0000123786       11.08
+      412        PCG       F         0.90E-03      0.0000124333       11.11
+      413        PCG       F         0.89E-03      0.0000124889       11.13
+      414        PCG       F         0.89E-03      0.0000125453       11.16
+      415        PCG       F         0.89E-03      0.0000126023       11.19
+      416        PCG       F         0.88E-03      0.0000126601       11.21
+      417        PCG       F         0.88E-03      0.0000127185       11.24
+      418        PCG       F         0.88E-03      0.0000127774       11.26
+      419        PCG       F         0.87E-03      0.0000128368       11.29
+      420        PCG       F         0.87E-03      0.0000128966       11.31
+      421        PCG       F         0.87E-03      0.0000129566       11.34
+      422        PCG       F         0.87E-03      0.0000130170       11.36
+      423        PCG       F         0.86E-03      0.0000130775       11.39
+      424        PCG       F         0.86E-03      0.0000131381       11.41
+      425        PCG       F         0.86E-03      0.0000131988       11.44
+      426        PCG       F         0.85E-03      0.0000132594       11.47
+      427        PCG       F         0.85E-03      0.0000133198       11.49
+      428        PCG       F         0.85E-03      0.0000133801       11.52
+      429        PCG       F         0.84E-03      0.0000134401       11.54
+      430        PCG       F         0.84E-03      0.0000134997       11.57
+      431        PCG       F         0.84E-03      0.0000135589       11.59
+      432        PCG       F         0.83E-03      0.0000136176       11.62
+      433        PCG       F         0.83E-03      0.0000136757       11.64
+      434        PCG       F         0.83E-03      0.0000137332       11.67
+      435        PCG       F         0.83E-03      0.0000137900       11.70
+      436        PCG       F         0.82E-03      0.0000138460       11.72
+      437        PCG       F         0.82E-03      0.0000139012       11.75
+      438        PCG       F         0.82E-03      0.0000139555       11.77
+      439        PCG       F         0.81E-03      0.0000140088       11.80
+      440        PCG       F         0.81E-03      0.0000140611       11.82
+      441        PCG       F         0.81E-03      0.0000141124       11.85
+      442        PCG       F         0.81E-03      0.0000141626       11.87
+      443        PCG       F         0.80E-03      0.0000142116       11.90
+      444        PCG       F         0.80E-03      0.0000142595       11.92
+      445        PCG       F         0.80E-03      0.0000143061       11.95
+      446        PCG       F         0.79E-03      0.0000143515       11.98
+      447        PCG       F         0.79E-03      0.0000143956       12.00
+      448        PCG       F         0.79E-03      0.0000144384       12.03
+      449        PCG       F         0.79E-03      0.0000144799       12.05
+      450        PCG       F         0.78E-03      0.0000145201       12.08
+      451        PCG       T         0.78E-03      0.0000145589       12.13
+      452        PCG       F         0.78E-03      0.0000145964       12.15
+      453        PCG       F         0.78E-03      0.0000146325       12.18
+      454        PCG       F         0.77E-03      0.0000146673       12.21
+      455        PCG       F         0.77E-03      0.0000147007       12.23
+      456        PCG       F         0.77E-03      0.0000147329       12.26
+      457        PCG       F         0.76E-03      0.0000147637       12.28
+      458        PCG       F         0.76E-03      0.0000147932       12.31
+      459        PCG       F         0.76E-03      0.0000148215       12.33
+      460        PCG       F         0.76E-03      0.0000148485       12.36
+      461        PCG       F         0.75E-03      0.0000148743       12.39
+      462        PCG       F         0.75E-03      0.0000148989       12.41
+      463        PCG       F         0.75E-03      0.0000149224       12.44
+      464        PCG       F         0.75E-03      0.0000149448       12.46
+      465        PCG       F         0.74E-03      0.0000149662       12.49
+      466        PCG       F         0.74E-03      0.0000149866       12.51
+      467        PCG       F         0.74E-03      0.0000150060       12.54
+      468        PCG       F         0.74E-03      0.0000150245       12.56
+      469        PCG       F         0.73E-03      0.0000150422       12.59
+      470        PCG       F         0.73E-03      0.0000150591       12.61
+      471        PCG       F         0.73E-03      0.0000150752       12.64
+      472        PCG       F         0.73E-03      0.0000150907       12.66
+      473        PCG       F         0.72E-03      0.0000151056       12.69
+      474        PCG       F         0.72E-03      0.0000151200       12.71
+      475        PCG       F         0.72E-03      0.0000151339       12.74
+      476        PCG       F         0.72E-03      0.0000151474       12.77
+      477        PCG       F         0.71E-03      0.0000151605       12.79
+      478        PCG       F         0.71E-03      0.0000151734       12.82
+      479        PCG       F         0.71E-03      0.0000151861       12.84
+      480        PCG       F         0.71E-03      0.0000151986       12.87
+      481        PCG       F         0.71E-03      0.0000152111       12.89
+      482        PCG       F         0.70E-03      0.0000152235       12.92
+      483        PCG       F         0.70E-03      0.0000152360       12.94
+      484        PCG       F         0.70E-03      0.0000152487       12.97
+      485        PCG       F         0.70E-03      0.0000152615       12.99
+      486        PCG       F         0.69E-03      0.0000152747       13.02
+      487        PCG       F         0.69E-03      0.0000152881       13.05
+      488        PCG       F         0.69E-03      0.0000153019       13.07
+      489        PCG       F         0.69E-03      0.0000153162       13.10
+      490        PCG       F         0.68E-03      0.0000153310       13.12
+      491        PCG       F         0.68E-03      0.0000153464       13.15
+      492        PCG       F         0.68E-03      0.0000153624       13.17
+      493        PCG       F         0.68E-03      0.0000153790       13.20
+      494        PCG       F         0.68E-03      0.0000153964       13.22
+      495        PCG       F         0.67E-03      0.0000154146       13.25
+      496        PCG       F         0.67E-03      0.0000154337       13.27
+      497        PCG       F         0.67E-03      0.0000154536       13.30
+      498        PCG       F         0.67E-03      0.0000154744       13.32
+      499        PCG       F         0.67E-03      0.0000154962       13.35
+      500        PCG       F         0.66E-03      0.0000155191       13.38
+      501        PCG       T         0.66E-03      0.0000155429       13.43
+      502        PCG       F         0.66E-03      0.0000155679       13.45
+      503        PCG       F         0.66E-03      0.0000155940       13.48
+      504        PCG       F         0.66E-03      0.0000156212       13.50
+      505        PCG       F         0.65E-03      0.0000156497       13.53
+      506        PCG       F         0.65E-03      0.0000156793       13.55
+      507        PCG       F         0.65E-03      0.0000157101       13.58
+      508        PCG       F         0.65E-03      0.0000157422       13.60
+      509        PCG       F         0.65E-03      0.0000157756       13.63
+      510        PCG       F         0.64E-03      0.0000158103       13.65
+      511        PCG       F         0.64E-03      0.0000158462       13.68
+      512        PCG       F         0.64E-03      0.0000158835       13.70
+      513        PCG       F         0.64E-03      0.0000159221       13.73
+      514        PCG       F         0.64E-03      0.0000159620       13.76
+      515        PCG       F         0.63E-03      0.0000160032       13.79
+      516        PCG       F         0.63E-03      0.0000160458       13.81
+      517        PCG       F         0.63E-03      0.0000160896       13.84
+      518        PCG       F         0.63E-03      0.0000161348       13.87
+      519        PCG       F         0.63E-03      0.0000161813       13.89
+      520        PCG       F         0.63E-03      0.0000162291       13.92
+      521        PCG       F         0.62E-03      0.0000162782       13.95
+      522        PCG       F         0.62E-03      0.0000163285       13.97
+      523        PCG       F         0.62E-03      0.0000163801       14.00
+      524        PCG       F         0.62E-03      0.0000164329       14.02
+      525        PCG       F         0.62E-03      0.0000164870       14.05
+      526        PCG       F         0.61E-03      0.0000165422       14.08
+      527        PCG       F         0.61E-03      0.0000165985       14.10
+      528        PCG       F         0.61E-03      0.0000166560       14.13
+      529        PCG       F         0.61E-03      0.0000167146       14.15
+      530        PCG       F         0.61E-03      0.0000167742       14.18
+      531        PCG       F         0.61E-03      0.0000168348       14.21
+      532        PCG       F         0.60E-03      0.0000168965       14.24
+      533        PCG       F         0.60E-03      0.0000169590       14.27
+      534        PCG       F         0.60E-03      0.0000170225       14.29
+      535        PCG       F         0.60E-03      0.0000170868       14.32
+      536        PCG       F         0.60E-03      0.0000171520       14.35
+      537        PCG       F         0.59E-03      0.0000172178       14.37
+      538        PCG       F         0.59E-03      0.0000172844       14.40
+      539        PCG       F         0.59E-03      0.0000173517       14.42
+      540        PCG       F         0.59E-03      0.0000174196       14.45
+      541        PCG       F         0.59E-03      0.0000174880       14.48
+      542        PCG       F         0.59E-03      0.0000175569       14.50
+      543        PCG       F         0.58E-03      0.0000176263       14.53
+      544        PCG       F         0.58E-03      0.0000176960       14.55
+      545        PCG       F         0.58E-03      0.0000177661       14.58
+      546        PCG       F         0.58E-03      0.0000178364       14.60
+      547        PCG       F         0.58E-03      0.0000179070       14.63
+      548        PCG       F         0.58E-03      0.0000179777       14.66
+      549        PCG       F         0.57E-03      0.0000180485       14.69
+      550        PCG       F         0.57E-03      0.0000181193       14.71
+      551        PCG       T         0.57E-03      0.0000181901       14.77
+      552        PCG       F         0.57E-03      0.0000182609       14.79
+      553        PCG       F         0.57E-03      0.0000183314       14.82
+      554        PCG       F         0.57E-03      0.0000184018       14.85
+      555        PCG       F         0.56E-03      0.0000184719       14.87
+      556        PCG       F         0.56E-03      0.0000185416       14.90
+      557        PCG       F         0.56E-03      0.0000186110       14.92
+      558        PCG       F         0.56E-03      0.0000186799       14.95
+      559        PCG       F         0.56E-03      0.0000187484       14.98
+      560        PCG       F         0.56E-03      0.0000188163       15.00
+      561        PCG       F         0.55E-03      0.0000188835       15.03
+      562        PCG       F         0.55E-03      0.0000189501       15.05
+      563        PCG       F         0.55E-03      0.0000190160       15.08
+      564        PCG       F         0.55E-03      0.0000190811       15.11
+      565        PCG       F         0.55E-03      0.0000191455       15.14
+      566        PCG       F         0.55E-03      0.0000192089       15.16
+      567        PCG       F         0.55E-03      0.0000192715       15.19
+      568        PCG       F         0.54E-03      0.0000193331       15.22
+      569        PCG       F         0.54E-03      0.0000193937       15.24
+      570        PCG       F         0.54E-03      0.0000194533       15.27
+      571        PCG       F         0.54E-03      0.0000195118       15.29
+      572        PCG       F         0.54E-03      0.0000195692       15.32
+      573        PCG       F         0.54E-03      0.0000196256       15.35
+      574        PCG       F         0.53E-03      0.0000196807       15.37
+      575        PCG       F         0.53E-03      0.0000197347       15.40
+      576        PCG       F         0.53E-03      0.0000197875       15.42
+      577        PCG       F         0.53E-03      0.0000198390       15.45
+      578        PCG       F         0.53E-03      0.0000198893       15.47
+      579        PCG       F         0.53E-03      0.0000199383       15.50
+      580        PCG       F         0.53E-03      0.0000199861       15.53
+      581        PCG       F         0.52E-03      0.0000200326       15.55
+      582        PCG       F         0.52E-03      0.0000200778       15.58
+      583        PCG       F         0.52E-03      0.0000201217       15.61
+      584        PCG       F         0.52E-03      0.0000201643       15.64
+      585        PCG       F         0.52E-03      0.0000202056       15.66
+      586        PCG       F         0.52E-03      0.0000202457       15.69
+      587        PCG       F         0.52E-03      0.0000202844       15.71
+      588        PCG       F         0.51E-03      0.0000203219       15.74
+      589        PCG       F         0.51E-03      0.0000203581       15.76
+      590        PCG       F         0.51E-03      0.0000203931       15.79
+      591        PCG       F         0.51E-03      0.0000204268       15.82
+      592        PCG       F         0.51E-03      0.0000204593       15.84
+      593        PCG       F         0.51E-03      0.0000204907       15.87
+      594        PCG       F         0.51E-03      0.0000205208       15.89
+      595        PCG       F         0.50E-03      0.0000205499       15.92
+      596        PCG       F         0.50E-03      0.0000205778       15.95
+      597        PCG       F         0.50E-03      0.0000206047       15.98
+      598        PCG       F         0.50E-03      0.0000206305       16.01
+      599        PCG       F         0.50E-03      0.0000206553       16.04
+      600        PCG       F         0.50E-03      0.0000206792       16.07
+      601        PCG       T         0.50E-03      0.0000207021       16.12
+      602        PCG       F         0.49E-03      0.0000207241       16.15
+      603        PCG       F         0.49E-03      0.0000207453       16.17
+      604        PCG       F         0.49E-03      0.0000207657       16.20
+      605        PCG       F         0.49E-03      0.0000207853       16.23
+      606        PCG       F         0.49E-03      0.0000208042       16.25
+      607        PCG       F         0.49E-03      0.0000208225       16.28
+      608        PCG       F         0.49E-03      0.0000208401       16.30
+      609        PCG       F         0.48E-03      0.0000208572       16.33
+      610        PCG       F         0.48E-03      0.0000208737       16.35
+      611        PCG       F         0.48E-03      0.0000208898       16.38
+      612        PCG       F         0.48E-03      0.0000209054       16.41
+      613        PCG       F         0.48E-03      0.0000209207       16.44
+      614        PCG       F         0.48E-03      0.0000209357       16.46
+      615        PCG       F         0.48E-03      0.0000209505       16.49
+      616        PCG       F         0.48E-03      0.0000209650       16.52
+      617        PCG       F         0.47E-03      0.0000209793       16.54
+      618        PCG       F         0.47E-03      0.0000209936       16.57
+      619        PCG       F         0.47E-03      0.0000210078       16.59
+      620        PCG       F         0.47E-03      0.0000210221       16.62
+      621        PCG       F         0.47E-03      0.0000210364       16.65
+      622        PCG       F         0.47E-03      0.0000210508       16.67
+      623        PCG       F         0.47E-03      0.0000210653       16.70
+      624        PCG       F         0.47E-03      0.0000210801       16.72
+      625        PCG       F         0.47E-03      0.0000210951       16.75
+      626        PCG       F         0.46E-03      0.0000211105       16.77
+      627        PCG       F         0.46E-03      0.0000211262       16.80
+      628        PCG       F         0.46E-03      0.0000211423       16.83
+      629        PCG       F         0.46E-03      0.0000211589       16.86
+      630        PCG       F         0.46E-03      0.0000211760       16.88
+      631        PCG       F         0.46E-03      0.0000211936       16.91
+      632        PCG       F         0.46E-03      0.0000212118       16.94
+      633        PCG       F         0.46E-03      0.0000212307       16.97
+      634        PCG       F         0.45E-03      0.0000212502       16.99
+      635        PCG       F         0.45E-03      0.0000212705       17.02
+      636        PCG       F         0.45E-03      0.0000212915       17.05
+      637        PCG       F         0.45E-03      0.0000213133       17.08
+      638        PCG       F         0.45E-03      0.0000213360       17.11
+      639        PCG       F         0.45E-03      0.0000213595       17.13
+      640        PCG       F         0.45E-03      0.0000213839       17.16
+      641        PCG       F         0.45E-03      0.0000214093       17.18
+      642        PCG       F         0.45E-03      0.0000214356       17.21
+      643        PCG       F         0.44E-03      0.0000214629       17.24
+      644        PCG       F         0.44E-03      0.0000214913       17.26
+      645        PCG       F         0.44E-03      0.0000215207       17.29
+      646        PCG       F         0.44E-03      0.0000215512       17.32
+      647        PCG       F         0.44E-03      0.0000215828       17.35
+      648        PCG       F         0.44E-03      0.0000216155       17.37
+      649        PCG       F         0.44E-03      0.0000216494       17.40
+      650        PCG       F         0.44E-03      0.0000216844       17.43
+      651        PCG       T         0.44E-03      0.0000217206       17.48
+      652        PCG       F         0.44E-03      0.0000217580       17.51
+      653        PCG       F         0.43E-03      0.0000217966       17.54
+      654        PCG       F         0.43E-03      0.0000218364       17.56
+      655        PCG       F         0.43E-03      0.0000218774       17.59
+      656        PCG       F         0.43E-03      0.0000219197       17.62
+      657        PCG       F         0.43E-03      0.0000219633       17.64
+      658        PCG       F         0.43E-03      0.0000220081       17.67
+      659        PCG       F         0.43E-03      0.0000220541       17.70
+      660        PCG       F         0.43E-03      0.0000221014       17.73
+      661        PCG       F         0.43E-03      0.0000221500       17.75
+      662        PCG       F         0.43E-03      0.0000221998       17.78
+      663        PCG       F         0.42E-03      0.0000222509       17.81
+      664        PCG       F         0.42E-03      0.0000223032       17.84
+      665        PCG       F         0.42E-03      0.0000223567       17.86
+      666        PCG       F         0.42E-03      0.0000224115       17.89
+      667        PCG       F         0.42E-03      0.0000224676       17.92
+      668        PCG       F         0.42E-03      0.0000225248       17.95
+      669        PCG       F         0.42E-03      0.0000225832       17.98
+      670        PCG       F         0.42E-03      0.0000226428       18.00
+      671        PCG       F         0.42E-03      0.0000227036       18.03
+      672        PCG       F         0.42E-03      0.0000227655       18.05
+      673        PCG       F         0.41E-03      0.0000228286       18.08
+      674        PCG       F         0.41E-03      0.0000228928       18.11
+      675        PCG       F         0.41E-03      0.0000229580       18.13
+      676        PCG       F         0.41E-03      0.0000230244       18.16
+      677        PCG       F         0.41E-03      0.0000230917       18.19
+      678        PCG       F         0.41E-03      0.0000231601       18.22
+      679        PCG       F         0.41E-03      0.0000232295       18.25
+      680        PCG       F         0.41E-03      0.0000232998       18.27
+      681        PCG       F         0.41E-03      0.0000233710       18.30
+      682        PCG       F         0.41E-03      0.0000234432       18.33
+      683        PCG       F         0.41E-03      0.0000235161       18.36
+      684        PCG       F         0.40E-03      0.0000235900       18.39
+      685        PCG       F         0.40E-03      0.0000236646       18.41
+      686        PCG       F         0.40E-03      0.0000237399       18.44
+      687        PCG       F         0.40E-03      0.0000238160       18.47
+      688        PCG       F         0.40E-03      0.0000238928       18.50
+      689        PCG       F         0.40E-03      0.0000239702       18.52
+      690        PCG       F         0.40E-03      0.0000240482       18.55
+      691        PCG       F         0.40E-03      0.0000241267       18.58
+      692        PCG       F         0.40E-03      0.0000242057       18.61
+      693        PCG       F         0.40E-03      0.0000242853       18.64
+      694        PCG       F         0.40E-03      0.0000243652       18.67
+      695        PCG       F         0.39E-03      0.0000244456       18.70
+      696        PCG       F         0.39E-03      0.0000245262       18.73
+      697        PCG       F         0.39E-03      0.0000246072       18.76
+      698        PCG       F         0.39E-03      0.0000246884       18.79
+      699        PCG       F         0.39E-03      0.0000247698       18.82
+      700        PCG       F         0.39E-03      0.0000248513       18.85
+      701        PCG       T         0.39E-03      0.0000249330       18.91
+      702        PCG       F         0.39E-03      0.0000250147       18.94
+      703        PCG       F         0.39E-03      0.0000250964       18.97
+      704        PCG       F         0.39E-03      0.0000251781       18.99
+      705        PCG       F         0.39E-03      0.0000252597       19.02
+      706        PCG       F         0.38E-03      0.0000253411       19.05
+      707        PCG       F         0.38E-03      0.0000254224       19.08
+      708        PCG       F         0.38E-03      0.0000255034       19.11
+      709        PCG       F         0.38E-03      0.0000255842       19.14
+      710        PCG       F         0.38E-03      0.0000256646       19.17
+      711        PCG       F         0.38E-03      0.0000257447       19.20
+      712        PCG       F         0.38E-03      0.0000258244       19.24
+      713        PCG       F         0.38E-03      0.0000259036       19.27
+      714        PCG       F         0.38E-03      0.0000259823       19.30
+      715        PCG       F         0.38E-03      0.0000260604       19.33
+      716        PCG       F         0.38E-03      0.0000261380       19.36
+      717        PCG       F         0.38E-03      0.0000262149       19.39
+      718        PCG       F         0.37E-03      0.0000262912       19.42
+      719        PCG       F         0.37E-03      0.0000263667       19.45
+      720        PCG       F         0.37E-03      0.0000264415       19.48
+      721        PCG       F         0.37E-03      0.0000265155       19.52
+      722        PCG       F         0.37E-03      0.0000265886       19.55
+      723        PCG       F         0.37E-03      0.0000266609       19.58
+      724        PCG       F         0.37E-03      0.0000267323       19.60
+      725        PCG       F         0.37E-03      0.0000268028       19.63
+      726        PCG       F         0.37E-03      0.0000268723       19.65
+      727        PCG       F         0.37E-03      0.0000269408       19.68
+      728        PCG       F         0.37E-03      0.0000270083       19.70
+      729        PCG       F         0.37E-03      0.0000270747       19.73
+      730        PCG       F         0.36E-03      0.0000271401       19.75
+      731        PCG       F         0.36E-03      0.0000272043       19.78
+      732        PCG       F         0.36E-03      0.0000272674       19.81
+      733        PCG       F         0.36E-03      0.0000273294       19.83
+      734        PCG       F         0.36E-03      0.0000273902       19.86
+      735        PCG       F         0.36E-03      0.0000274499       19.88
+      736        PCG       F         0.36E-03      0.0000275083       19.91
+      737        PCG       F         0.36E-03      0.0000275655       19.93
+      738        PCG       F         0.36E-03      0.0000276215       19.96
+      739        PCG       F         0.36E-03      0.0000276763       19.98
+      740        PCG       F         0.36E-03      0.0000277298       20.01
+      741        PCG       F         0.36E-03      0.0000277821       20.03
+      742        PCG       F         0.35E-03      0.0000278331       20.06
+      743        PCG       F         0.35E-03      0.0000278828       20.09
+      744        PCG       F         0.35E-03      0.0000279313       20.11
+      745        PCG       F         0.35E-03      0.0000279786       20.14
+      746        PCG       F         0.35E-03      0.0000280246       20.16
+      747        PCG       F         0.35E-03      0.0000280693       20.19
+      748        PCG       F         0.35E-03      0.0000281127       20.21
+      749        PCG       F         0.35E-03      0.0000281550       20.24
+      750        PCG       F         0.35E-03      0.0000281960       20.27
+      751        PCG       T         0.35E-03      0.0000282358       20.32
+      752        PCG       F         0.35E-03      0.0000282743       20.35
+      753        PCG       F         0.35E-03      0.0000283117       20.37
+      754        PCG       F         0.35E-03      0.0000283479       20.40
+      755        PCG       F         0.34E-03      0.0000283829       20.43
+      756        PCG       F         0.34E-03      0.0000284168       20.45
+      757        PCG       F         0.34E-03      0.0000284496       20.48
+      758        PCG       F         0.34E-03      0.0000284813       20.51
+      759        PCG       F         0.34E-03      0.0000285119       20.53
+      760        PCG       F         0.34E-03      0.0000285414       20.56
+      761        PCG       F         0.34E-03      0.0000285699       20.59
+      762        PCG       F         0.34E-03      0.0000285975       20.61
+      763        PCG       F         0.34E-03      0.0000286240       20.64
+      764        PCG       F         0.34E-03      0.0000286496       20.67
+      765        PCG       F         0.34E-03      0.0000286743       20.69
+      766        PCG       F         0.34E-03      0.0000286981       20.72
+      767        PCG       F         0.34E-03      0.0000287211       20.74
+      768        PCG       F         0.34E-03      0.0000287432       20.77
+      769        PCG       F         0.33E-03      0.0000287646       20.79
+      770        PCG       F         0.33E-03      0.0000287852       20.82
+      771        PCG       F         0.33E-03      0.0000288052       20.85
+      772        PCG       F         0.33E-03      0.0000288244       20.88
+      773        PCG       F         0.33E-03      0.0000288430       20.90
+      774        PCG       F         0.33E-03      0.0000288611       20.93
+      775        PCG       F         0.33E-03      0.0000288785       20.96
+      776        PCG       F         0.33E-03      0.0000288955       20.99
+      777        PCG       F         0.33E-03      0.0000289119       21.01
+      778        PCG       F         0.33E-03      0.0000289280       21.04
+      779        PCG       F         0.33E-03      0.0000289436       21.06
+      780        PCG       F         0.33E-03      0.0000289589       21.09
+      781        PCG       F         0.33E-03      0.0000289738       21.12
+      782        PCG       F         0.33E-03      0.0000289885       21.14
+      783        PCG       F         0.33E-03      0.0000290030       21.17
+      784        PCG       F         0.32E-03      0.0000290172       21.19
+      785        PCG       F         0.32E-03      0.0000290313       21.22
+      786        PCG       F         0.32E-03      0.0000290453       21.25
+      787        PCG       F         0.32E-03      0.0000290592       21.27
+      788        PCG       F         0.32E-03      0.0000290731       21.30
+      789        PCG       F         0.32E-03      0.0000290870       21.33
+      790        PCG       F         0.32E-03      0.0000291009       21.35
+      791        PCG       F         0.32E-03      0.0000291149       21.38
+      792        PCG       F         0.32E-03      0.0000291291       21.41
+      793        PCG       F         0.32E-03      0.0000291434       21.44
+      794        PCG       F         0.32E-03      0.0000291579       21.46
+      795        PCG       F         0.32E-03      0.0000291727       21.49
+      796        PCG       F         0.32E-03      0.0000291877       21.51
+      797        PCG       F         0.32E-03      0.0000292031       21.54
+      798        PCG       F         0.32E-03      0.0000292188       21.57
+      799        PCG       F         0.32E-03      0.0000292349       21.59
+      800        PCG       F         0.31E-03      0.0000292515       21.62
+      801        PCG       T         0.31E-03      0.0000292684       21.67
+      802        PCG       F         0.31E-03      0.0000292859       21.70
+      803        PCG       F         0.31E-03      0.0000293040       21.72
+      804        PCG       F         0.31E-03      0.0000293225       21.75
+      805        PCG       F         0.31E-03      0.0000293417       21.78
+      806        PCG       F         0.31E-03      0.0000293615       21.81
+      807        PCG       F         0.31E-03      0.0000293819       21.83
+      808        PCG       F         0.31E-03      0.0000294031       21.86
+      809        PCG       F         0.31E-03      0.0000294249       21.89
+      810        PCG       F         0.31E-03      0.0000294475       21.91
+      811        PCG       F         0.31E-03      0.0000294708       21.94
+      812        PCG       F         0.31E-03      0.0000294949       21.96
+      813        PCG       F         0.31E-03      0.0000295199       21.99
+      814        PCG       F         0.31E-03      0.0000295456       22.02
+      815        PCG       F         0.31E-03      0.0000295723       22.04
+      816        PCG       F         0.31E-03      0.0000295998       22.07
+      817        PCG       F         0.30E-03      0.0000296282       22.10
+      818        PCG       F         0.30E-03      0.0000296575       22.12
+      819        PCG       F         0.30E-03      0.0000296878       22.15
+      820        PCG       F         0.30E-03      0.0000297191       22.18
+      821        PCG       F         0.30E-03      0.0000297513       22.21
+      822        PCG       F         0.30E-03      0.0000297845       22.23
+      823        PCG       F         0.30E-03      0.0000298187       22.26
+      824        PCG       F         0.30E-03      0.0000298539       22.29
+      825        PCG       F         0.30E-03      0.0000298901       22.31
+      826        PCG       F         0.30E-03      0.0000299274       22.34
+      827        PCG       F         0.30E-03      0.0000299658       22.37
+      828        PCG       F         0.30E-03      0.0000300051       22.39
+      829        PCG       F         0.30E-03      0.0000300456       22.42
+      830        PCG       F         0.30E-03      0.0000300871       22.44
+      831        PCG       F         0.30E-03      0.0000301297       22.47
+      832        PCG       F         0.30E-03      0.0000301734       22.50
+      833        PCG       F         0.30E-03      0.0000302182       22.52
+      834        PCG       F         0.30E-03      0.0000302641       22.55
+      835        PCG       F         0.30E-03      0.0000303110       22.57
+      836        PCG       F         0.29E-03      0.0000303591       22.60
+      837        PCG       F         0.29E-03      0.0000304082       22.63
+      838        PCG       F         0.29E-03      0.0000304584       22.66
+      839        PCG       F         0.29E-03      0.0000305098       22.68
+      840        PCG       F         0.29E-03      0.0000305621       22.71
+      841        PCG       F         0.29E-03      0.0000306156       22.74
+      842        PCG       F         0.29E-03      0.0000306701       22.76
+      843        PCG       F         0.29E-03      0.0000307257       22.79
+      844        PCG       F         0.29E-03      0.0000307823       22.81
+      845        PCG       F         0.29E-03      0.0000308400       22.84
+      846        PCG       F         0.29E-03      0.0000308987       22.87
+      847        PCG       F         0.29E-03      0.0000309584       22.89
+      848        PCG       F         0.29E-03      0.0000310192       22.92
+      849        PCG       F         0.29E-03      0.0000310809       22.94
+      850        PCG       F         0.29E-03      0.0000311436       22.97
+      851        PCG       T         0.29E-03      0.0000312073       23.02
+      852        PCG       F         0.29E-03      0.0000312719       23.05
+      853        PCG       F         0.29E-03      0.0000313374       23.08
+      854        PCG       F         0.29E-03      0.0000314038       23.11
+      855        PCG       F         0.29E-03      0.0000314712       23.13
+      856        PCG       F         0.28E-03      0.0000315394       23.16
+      857        PCG       F         0.28E-03      0.0000316084       23.19
+      858        PCG       F         0.28E-03      0.0000316783       23.22
+      859        PCG       F         0.28E-03      0.0000317490       23.25
+      860        PCG       F         0.28E-03      0.0000318204       23.28
+      861        PCG       F         0.28E-03      0.0000318927       23.30
+      862        PCG       F         0.28E-03      0.0000319656       23.33
+      863        PCG       F         0.28E-03      0.0000320393       23.36
+      864        PCG       F         0.28E-03      0.0000321136       23.39
+      865        PCG       F         0.28E-03      0.0000321885       23.41
+      866        PCG       F         0.28E-03      0.0000322641       23.44
+      867        PCG       F         0.28E-03      0.0000323403       23.47
+      868        PCG       F         0.28E-03      0.0000324171       23.49
+      869        PCG       F         0.28E-03      0.0000324943       23.52
+      870        PCG       F         0.28E-03      0.0000325721       23.55
+      871        PCG       F         0.28E-03      0.0000326504       23.58
+      872        PCG       F         0.28E-03      0.0000327290       23.62
+      873        PCG       F         0.28E-03      0.0000328081       23.65
+      874        PCG       F         0.28E-03      0.0000328876       23.67
+      875        PCG       F         0.28E-03      0.0000329674       23.70
+      876        PCG       F         0.28E-03      0.0000330475       23.73
+      877        PCG       F         0.28E-03      0.0000331278       23.76
+      878        PCG       F         0.27E-03      0.0000332084       23.79
+      879        PCG       F         0.27E-03      0.0000332892       23.81
+      880        PCG       F         0.27E-03      0.0000333702       23.84
+      881        PCG       F         0.27E-03      0.0000334513       23.87
+      882        PCG       F         0.27E-03      0.0000335325       23.89
+      883        PCG       F         0.27E-03      0.0000336137       23.92
+      884        PCG       F         0.27E-03      0.0000336950       23.95
+      885        PCG       F         0.27E-03      0.0000337763       23.98
+      886        PCG       F         0.27E-03      0.0000338575       24.01
+      887        PCG       F         0.27E-03      0.0000339386       24.04
+      888        PCG       F         0.27E-03      0.0000340196       24.07
+      889        PCG       F         0.27E-03      0.0000341005       24.10
+      890        PCG       F         0.27E-03      0.0000341811       24.13
+      891        PCG       F         0.27E-03      0.0000342615       24.15
+      892        PCG       F         0.27E-03      0.0000343417       24.18
+      893        PCG       F         0.27E-03      0.0000344216       24.21
+      894        PCG       F         0.27E-03      0.0000345011       24.23
+      895        PCG       F         0.27E-03      0.0000345803       24.26
+      896        PCG       F         0.27E-03      0.0000346590       24.28
+      897        PCG       F         0.27E-03      0.0000347373       24.31
+      898        PCG       F         0.27E-03      0.0000348152       24.34
+      899        PCG       F         0.27E-03      0.0000348925       24.36
+      900        PCG       F         0.26E-03      0.0000349693       24.39
+      901        PCG       T         0.26E-03      0.0000350455       24.44
+      902        PCG       F         0.26E-03      0.0000351212       24.47
+      903        PCG       F         0.26E-03      0.0000351962       24.50
+      904        PCG       F         0.26E-03      0.0000352705       24.52
+      905        PCG       F         0.26E-03      0.0000353441       24.55
+      906        PCG       F         0.26E-03      0.0000354171       24.58
+      907        PCG       F         0.26E-03      0.0000354892       24.60
+      908        PCG       F         0.26E-03      0.0000355606       24.63
+      909        PCG       F         0.26E-03      0.0000356312       24.66
+      910        PCG       F         0.26E-03      0.0000357010       24.68
+      911        PCG       F         0.26E-03      0.0000357699       24.71
+      912        PCG       F         0.26E-03      0.0000358379       24.74
+      913        PCG       F         0.26E-03      0.0000359050       24.76
+      914        PCG       F         0.26E-03      0.0000359712       24.79
+      915        PCG       F         0.26E-03      0.0000360365       24.81
+      916        PCG       F         0.26E-03      0.0000361007       24.84
+      917        PCG       F         0.26E-03      0.0000361640       24.87
+      918        PCG       F         0.26E-03      0.0000362263       24.89
+      919        PCG       F         0.26E-03      0.0000362876       24.92
+      920        PCG       F         0.26E-03      0.0000363478       24.95
+      921        PCG       F         0.26E-03      0.0000364070       24.97
+      922        PCG       F         0.26E-03      0.0000364651       25.00
+      923        PCG       F         0.26E-03      0.0000365222       25.03
+      924        PCG       F         0.25E-03      0.0000365781       25.06
+      925        PCG       F         0.25E-03      0.0000366330       25.08
+      926        PCG       F         0.25E-03      0.0000366867       25.11
+      927        PCG       F         0.25E-03      0.0000367393       25.14
+      928        PCG       F         0.25E-03      0.0000367908       25.16
+      929        PCG       F         0.25E-03      0.0000368412       25.19
+      930        PCG       F         0.25E-03      0.0000368904       25.21
+      931        PCG       F         0.25E-03      0.0000369385       25.24
+      932        PCG       F         0.25E-03      0.0000369855       25.27
+      933        PCG       F         0.25E-03      0.0000370313       25.29
+      934        PCG       F         0.25E-03      0.0000370759       25.32
+      935        PCG       F         0.25E-03      0.0000371195       25.35
+      936        PCG       F         0.25E-03      0.0000371619       25.37
+      937        PCG       F         0.25E-03      0.0000372031       25.40
+      938        PCG       F         0.25E-03      0.0000372432       25.43
+      939        PCG       F         0.25E-03      0.0000372822       25.46
+      940        PCG       F         0.25E-03      0.0000373201       25.48
+      941        PCG       F         0.25E-03      0.0000373569       25.51
+      942        PCG       F         0.25E-03      0.0000373926       25.54
+      943        PCG       F         0.25E-03      0.0000374272       25.56
+      944        PCG       F         0.25E-03      0.0000374607       25.59
+      945        PCG       F         0.25E-03      0.0000374932       25.61
+      946        PCG       F         0.25E-03      0.0000375246       25.64
+      947        PCG       F         0.25E-03      0.0000375550       25.67
+      948        PCG       F         0.25E-03      0.0000375844       25.69
+      949        PCG       F         0.24E-03      0.0000376127       25.72
+      950        PCG       F         0.24E-03      0.0000376401       25.74
+      951        PCG       T         0.24E-03      0.0000376665       25.80
+      952        PCG       F         0.24E-03      0.0000376920       25.82
+      953        PCG       F         0.24E-03      0.0000377166       25.85
+      954        PCG       F         0.24E-03      0.0000377402       25.88
+      955        PCG       F         0.24E-03      0.0000377630       25.91
+      956        PCG       F         0.24E-03      0.0000377849       25.94
+      957        PCG       F         0.24E-03      0.0000378060       25.96
+      958        PCG       F         0.24E-03      0.0000378262       25.99
+      959        PCG       F         0.24E-03      0.0000378457       26.01
+      960        PCG       F         0.24E-03      0.0000378645       26.04
+      961        PCG       F         0.24E-03      0.0000378825       26.06
+      962        PCG       F         0.24E-03      0.0000378998       26.09
+      963        PCG       F         0.24E-03      0.0000379164       26.12
+      964        PCG       F         0.24E-03      0.0000379324       26.14
+      965        PCG       F         0.24E-03      0.0000379477       26.17
+      966        PCG       F         0.24E-03      0.0000379625       26.20
+      967        PCG       F         0.24E-03      0.0000379767       26.22
+      968        PCG       F         0.24E-03      0.0000379904       26.25
+      969        PCG       F         0.24E-03      0.0000380036       26.28
+      970        PCG       F         0.24E-03      0.0000380163       26.31
+      971        PCG       F         0.24E-03      0.0000380286       26.33
+      972        PCG       F         0.24E-03      0.0000380405       26.36
+      973        PCG       F         0.24E-03      0.0000380520       26.39
+      974        PCG       F         0.24E-03      0.0000380632       26.41
+      975        PCG       F         0.23E-03      0.0000380740       26.44
+      976        PCG       F         0.23E-03      0.0000380846       26.47
+      977        PCG       F         0.23E-03      0.0000380950       26.49
+      978        PCG       F         0.23E-03      0.0000381051       26.52
+      979        PCG       F         0.23E-03      0.0000381151       26.55
+      980        PCG       F         0.23E-03      0.0000381249       26.58
+      981        PCG       F         0.23E-03      0.0000381346       26.60
+      982        PCG       F         0.23E-03      0.0000381443       26.63
+      983        PCG       F         0.23E-03      0.0000381539       26.66
+      984        PCG       F         0.23E-03      0.0000381635       26.69
+      985        PCG       F         0.23E-03      0.0000381731       26.71
+      986        PCG       F         0.23E-03      0.0000381828       26.74
+      987        PCG       F         0.23E-03      0.0000381925       26.77
+      988        PCG       F         0.23E-03      0.0000382024       26.80
+      989        PCG       F         0.23E-03      0.0000382124       26.83
+      990        PCG       F         0.23E-03      0.0000382226       26.85
+      991        PCG       F         0.23E-03      0.0000382331       26.88
+      992        PCG       F         0.23E-03      0.0000382437       26.90
+      993        PCG       F         0.23E-03      0.0000382547       26.93
+      994        PCG       F         0.23E-03      0.0000382660       26.96
+      995        PCG       F         0.23E-03      0.0000382776       26.98
+      996        PCG       F         0.23E-03      0.0000382895       27.01
+      997        PCG       F         0.23E-03      0.0000383019       27.04
+      998        PCG       F         0.23E-03      0.0000383147       27.07
+      999        PCG       F         0.23E-03      0.0000383280       27.10
+     1000        PCG       F         0.23E-03      0.0000383417       27.13
+
+ *** WARNING in qs_linres_methods.F:446 :: The linear solver didn't ***
+ *** converge! Maximum number of iterations reached.                ***
+
+
+ POLAR| Polarizability tensor [a.u.]
+ POLAR| xx,yy,zz            5.908687316549     4.632747474958     2.722178084133
+ POLAR| xy,xz,yz            0.000000000014    -0.000000000636     0.000000001596
+ POLAR| yx,zx,zy            0.000000000012    -0.000000000358     0.000000001281
+
+ POLAR| Polarizability tensor [ang^3]
+ POLAR| xx,yy,zz            0.875577113701     0.686502338898     0.403385168684
+ POLAR| xy,xz,yz            0.000000000002    -0.000000000094     0.000000000236
+ POLAR| yx,zx,zy            0.000000000002    -0.000000000053     0.000000000190
+  POLAR : CheckSum  =                                         0.132636128775E+02
+
+ ===============================================================================
+                        ENDED LINRES CALCULATION
+ ===============================================================================
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    13 x     5 x     4              1108120       0.0%    100.0%      0.0%     
+ flops     5 x    13 x     4              1108120       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     4              1278600       0.0%    100.0%      0.0%     
+ flops     5 x     4 x     5              2543200       0.0%    100.0%      0.0%     
+ flops    13 x    13 x     4              2881112       0.0%    100.0%      0.0%     
+ flops    13 x     4 x     5              3306160       0.0%    100.0%      0.0%     
+ flops     5 x     4 x    13              3306160       0.0%    100.0%      0.0%     
+ flops    13 x     4 x    13              4298008       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        19.829480E+06       0.0%    100.0%      0.0%
+ flops max/rank                     11.593400E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                              41397       0.0%    100.0%      0.0%
+ number of processed stacks                 27598       0.0%    100.0%      0.0%
+ average stack size                                     0.0       1.5       0.0
+ marketing flops                    22.471920E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           5310
+ max memory usage/rank             942.522368E+06
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                   10620
+ MPI messages size (bytes):
+  total size                         3.908160E+06
+  min size                           0.000000E+00
+  max size                         736.000000E+00
+  average size                     368.000000E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                2131                        0
+       128 < size <=     8192                8489                  3908160
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                9                     12.
+ MP_Allreduce        20227                      8.
+ MP_Alltoall         84778                    234.
+ MP_ISend            38218                    172.
+ MP_IRecv            42480                    102.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 1     collocate ortho    CPU                                 318900      25.36%
+ 0     collocate ortho    CPU                                 289136      22.99%
+ 2     collocate ortho    CPU                                 178584      14.20%
+ 1     integrate ortho    CPU                                 161100      12.81%
+ 0     integrate ortho    CPU                                 146064      11.61%
+ 2     integrate ortho    CPU                                  90216       7.17%
+ 3     collocate ortho    CPU                                  46772       3.72%
+ 3     integrate ortho    CPU                                  23628       1.88%
+ 4     collocate ortho    CPU                                   2126       0.17%
+ 4     integrate ortho    CPU                                   1074       0.09%
+ 0     collocate general  CPU                                      3       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                          49206     0.000     0.000     8.360     8.445
+ 2d_local                         24595     0.017     0.018     5.930     5.991
+ 2d_l_bw_o_60_60_30                7520     2.872     2.904     2.872     2.904
+ 2d_l_fw_o_60_60_30                7475     2.623     2.648     2.623     2.648
+ 1d_local                         24595     0.015     0.016     2.427     2.451
+ 1d_l_bw_o_60_1800                 7520     1.148     1.163     1.148     1.163
+ 1d_l_fw_o_60_1800                 7475     1.104     1.111     1.104     1.111
+ 2d_l_fw_o_36_36_18                2126     0.246     0.246     0.246     0.246
+ 2d_l_bw_o_36_36_18                1074     0.143     0.146     0.143     0.146
+ 1d_l_fw_o_36_649                  2126     0.047     0.095     0.047     0.095
+ 1d_l_bw_o_36_649                  1074     0.026     0.052     0.026     0.052
+ 2d_l_fw_o_20_20_10                2126     0.015     0.015     0.015     0.015
+ 2d_l_bw_o_20_20_10                1074     0.007     0.008     0.007     0.008
+ 1d_l_fw_o_20_201                  2126     0.003     0.007     0.003     0.007
+ 2d_l_fw_o_12_12_6                 2126     0.004     0.004     0.004     0.004
+ 1d_l_bw_o_20_201                  1074     0.002     0.004     0.002     0.004
+ register_2d_local                    8     0.000     0.000     0.003     0.003
+ 2d_l_bw_o_12_12_6                 1074     0.002     0.003     0.002     0.003
+ 1d_l_fw_o_12_73                   2126     0.001     0.002     0.001     0.002
+ 1d_l_bw_o_12_73                   1074     0.001     0.002     0.001     0.002
+ register_2d_l_fw_o_36_36_18          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_36_36_18          1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_60_60_30          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_60_60_30          1     0.000     0.000     0.000     0.000
+ register_1d_local                    8     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_20_20_10          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_12_12_6           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_649            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_649            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_60_1800           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_60_1800           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_20_20_10          1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_12_12_6           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_20_201            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_73             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_73             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_20_201            1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           2           2
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 238
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                5
+ MP_Bcast             1109                   7406.
+ MP_Allreduce        10819                     14.
+ MP_Sync                27
+ MP_Alltoall         27827                1966682.
+ MP_SendRecv          8591                 269888.
+ MP_ISendRecv         4296                 272384.
+ MP_Wait              4296
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ S. Luber, M. Iannuzzi, J. Hutter.
+ J. Chem. Phys. 141, 094503 (2014).
+ Raman spectra from ab initio molecular dynamics and its application to liquid 
+ S-methyloxirane.
+ https://doi.org/10.1063/1.4894425
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ A. D. Becke.
+ Phys. Rev. A 38, 3098-3100 (1988).
+ Density-functional exchange-energy approximation with correct asymptotic 
+ behavior.
+ https://doi.org/10.1103/PhysRevA.38.3098
+
+ C. T. Lee, W. T. Yang, R. G. Parr.
+ Phys. Rev. B 37, 785-789 (1988).
+ Development of the Colle-Salvetti correlation-energy formula into a functional 
+ of the electron density.
+ https://doi.org/10.1103/PhysRevB.37.785
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.004   28.830   28.830
+ linres_calculation                   1  2.0    0.000    0.000   28.143   28.143
+ linres_calculation_low               1  3.0    0.001    0.001   28.143   28.143
+ polar_response                       1  4.0    0.000    0.000   28.111   28.111
+ linres_solver                        3  5.0    0.052    0.096   28.111   28.111
+ apply_op                          1054  6.0    0.024    0.024   27.902   27.947
+ apply_op_2_dft                    1051  7.0    0.026    0.027   16.952   16.954
+ fft_wrap_pw1pw2                  24595 10.5    0.053    0.057   15.797   15.802
+ fft_wrap_pw1pw2_130              14995 11.6    0.288    0.299   14.472   14.483
+ fft3d_ps                         24595 12.5   10.152   10.249   13.494   13.521
+ qs_fxc_apply                      1051  8.0    0.013    0.013   12.076   12.076
+ qs_fxc_eval                       1051  9.0    1.343    1.348   12.063   12.063
+ qs_rho_update_rho_low             2126  7.5    0.007    0.007    8.917    8.918
+ calculate_rho_elec                2126  8.5    0.422    0.424    8.910    8.911
+ xc_calc_2nd_deriv_analytical      1051 10.0    1.410    1.413    6.743    6.745
+ density_rs2pw                     2126  9.5    0.029    0.029    6.260    6.413
+ xc_pw_divergence                  1074 11.0    0.416    0.417    4.794    4.800
+ p_env_update_rho                  1051  7.0    0.004    0.004    4.522    4.522
+ integrate_v_rspace                1074  8.0    0.022    0.022    3.272    3.277
+ grid_collocate_task_list          2126  9.5    2.169    2.341    2.169    2.341
+ mp_alltoall_z22v                 24595 14.5    2.043    2.177    2.043    2.177
+ potential_pw2rs                   1074  9.0    0.022    0.023    2.067    2.072
+ yz_to_x                          13853 13.8    0.669    0.679    1.730    1.799
+ x_to_yz                          10742 13.1    0.561    0.563    1.543    1.597
+ cp_dbcsr_sm_fm_multiply           3179  7.7    0.028    0.029    1.520    1.566
+ dbcsr_multiply_generic            5310  9.0    0.090    0.093    1.197    1.199
+ transfer_rs2pw                    8505 10.5    0.017    0.017    1.012    1.184
+ grid_integrate_task_list          1074  9.0    1.121    1.168    1.121    1.168
+ fft_wrap_pw1pw2_50                3200 11.3    0.038    0.040    1.033    1.048
+ transfer_rs2pw_130                2127 11.5    0.422    0.430    0.752    0.921
+ apply_op_1                        1054  7.0    0.003    0.003    0.830    0.874
+ cp_dbcsr_sm_fm_multiply_core      3179  8.7    0.005    0.005    0.731    0.733
+ dbcsr_complete_redistribute      10594  9.5    0.155    0.157    0.608    0.664
+ pw_zero                          11704 10.6    0.654    0.663    0.654    0.663
+ qs_energies                          1  2.0    0.000    0.000    0.659    0.659
+ scf_env_do_scf                       1  3.0    0.000    0.000    0.638    0.638
+ scf_env_do_scf_inner_loop           22  4.0    0.001    0.002    0.637    0.638
+ pw_gather_p                      13853 12.8    0.612    0.626    0.612    0.626
+ pw_scatter_p                     10742 12.1    0.590    0.599    0.590    0.599
+ mp_sendrecv_dv                    8505 12.5    0.410    0.583    0.410    0.583
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 2
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 20:36:12.634
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                490297
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

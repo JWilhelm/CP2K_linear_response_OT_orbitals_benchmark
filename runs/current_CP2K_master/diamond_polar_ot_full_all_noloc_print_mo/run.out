@@ -1,0 +1,1421 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 21:05:05.378
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                669504
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   45d27ec517
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 13:21:41
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                      GTH_BASIS_SETS
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                   response
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             236037080     236037080     236037080     236037080
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              141100488     141100488     141100488     141100488
+ MEMORY| Slab                 38884896      38884896      38884896      38884896
+ MEMORY| SReclaimable         33796156      33796156      33796156      33796156
+ MEMORY| MemLikelyFree       400761128     400761128     400761128     400761128
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          8
+                             - Shell sets:                                    16
+                             - Shells:                                        40
+                             - Primitive Cartesian functions:                 40
+                             - Cartesian basis functions:                    112
+                             - Spherical basis functions:                    104
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      0
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                              60
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        Outer loop SCF in use 
+                        No variables optimised in outer loop
+                        eps_scf                                         1.00E-07
+                        max_scf                                                5
+                        No outer loop optimization
+                        step_size                                       5.00E-01
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         32
+ Number of occupied orbitals:                                                 16
+ Number of molecular orbitals:                                                16
+
+ Number of orbital functions:                                                104
+ Number of independent orbital functions:                                    104
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     1 OT DIIS     0.15E+00    0.1     0.14337795       -41.4272509735 -4.14E+01
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     2 OT DIIS     0.15E+00    0.2     0.17025800       -42.8189691127 -1.39E+00
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     3 OT DIIS     0.15E+00    0.2     0.06366697       -44.1745767978 -1.36E+00
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     4 OT DIIS     0.15E+00    0.2     0.04308458       -44.4840778366 -3.10E-01
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     5 OT DIIS     0.15E+00    0.2     0.03677564       -44.5595182975 -7.54E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     6 OT DIIS     0.15E+00    0.2     0.01579011       -44.6414366607 -8.19E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     7 OT DIIS     0.15E+00    0.2     0.00962158       -44.6662258407 -2.48E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     8 OT DIIS     0.15E+00    0.2     0.00582867       -44.6777646736 -1.15E-02
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     9 OT DIIS     0.15E+00    0.2     0.00311631       -44.6831431246 -5.38E-03
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    10 OT DIIS     0.15E+00    0.2     0.00178741       -44.6844117370 -1.27E-03
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    11 OT DIIS     0.15E+00    0.2     0.00101869       -44.6849679268 -5.56E-04
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    12 OT DIIS     0.15E+00    0.2     0.00064656       -44.6851116792 -1.44E-04
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    13 OT DIIS     0.15E+00    0.2     0.00044632       -44.6851808270 -6.91E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    14 OT DIIS     0.15E+00    0.2     0.00035894       -44.6852081907 -2.74E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    15 OT DIIS     0.15E+00    0.2     0.00028912       -44.6852307576 -2.26E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    16 OT DIIS     0.15E+00    0.2     0.00022899       -44.6852476472 -1.69E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    17 OT DIIS     0.15E+00    0.2     0.00020250       -44.6852642130 -1.66E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    18 OT DIIS     0.15E+00    0.2     0.00017698       -44.6852790811 -1.49E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    19 OT DIIS     0.15E+00    0.2     0.00014333       -44.6852932166 -1.41E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    20 OT DIIS     0.15E+00    0.2     0.00011693       -44.6853045715 -1.14E-05
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    21 OT DIIS     0.15E+00    0.2     0.00008835       -44.6853109222 -6.35E-06
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    22 OT DIIS     0.15E+00    0.2     0.00007595       -44.6853135514 -2.63E-06
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    23 OT DIIS     0.15E+00    0.2     0.00005841       -44.6853146114 -1.06E-06
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    24 OT DIIS     0.15E+00    0.2     0.00003464       -44.6853150664 -4.55E-07
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    25 OT DIIS     0.15E+00    0.2     0.00002551       -44.6853152305 -1.64E-07
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    26 OT DIIS     0.15E+00    0.2     0.00002073       -44.6853153007 -7.02E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    27 OT DIIS     0.15E+00    0.2     0.00001453       -44.6853153289 -2.82E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    28 OT DIIS     0.15E+00    0.2     0.00001129       -44.6853153503 -2.14E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    29 OT DIIS     0.15E+00    0.2     0.00000914       -44.6853153599 -9.61E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    30 OT DIIS     0.15E+00    0.2     0.00000818       -44.6853153716 -1.16E-08
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    31 OT DIIS     0.15E+00    0.2     0.00000747       -44.6853153763 -4.73E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    32 OT DIIS     0.15E+00    0.2     0.00000576       -44.6853153843 -8.06E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    33 OT DIIS     0.15E+00    0.2     0.00000500       -44.6853153903 -5.97E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    34 OT DIIS     0.15E+00    0.2     0.00000458       -44.6853153965 -6.21E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    35 OT DIIS     0.15E+00    0.2     0.00000404       -44.6853154006 -4.10E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    36 OT DIIS     0.15E+00    0.2     0.00000348       -44.6853154054 -4.77E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    37 OT DIIS     0.15E+00    0.2     0.00000305       -44.6853154093 -3.95E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    38 OT DIIS     0.15E+00    0.2     0.00000283       -44.6853154131 -3.76E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    39 OT DIIS     0.15E+00    0.2     0.00000265       -44.6853154151 -2.03E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    40 OT DIIS     0.15E+00    0.2     0.00000200       -44.6853154172 -2.09E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    41 OT DIIS     0.15E+00    0.2     0.00000159       -44.6853154185 -1.25E-09
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    42 OT DIIS     0.15E+00    0.2     0.00000137       -44.6853154192 -7.48E-10
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    43 OT DIIS     0.15E+00    0.2     0.00000113       -44.6853154195 -3.34E-10
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    44 OT DIIS     0.15E+00    0.2     0.00000089       -44.6853154198 -2.11E-10
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    45 OT DIIS     0.15E+00    0.2     0.00000072       -44.6853154199 -9.53E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    46 OT DIIS     0.15E+00    0.2     0.00000062       -44.6853154199 -7.43E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    47 OT DIIS     0.15E+00    0.2     0.00000059       -44.6853154199 -2.32E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    48 OT DIIS     0.15E+00    0.2     0.00000044       -44.6853154200 -3.25E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    49 OT DIIS     0.15E+00    0.2     0.00000037       -44.6853154200 -2.36E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    50 OT DIIS     0.15E+00    0.2     0.00000033       -44.6853154200 -1.94E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    51 OT DIIS     0.15E+00    0.2     0.00000029       -44.6853154200 -1.72E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    52 OT DIIS     0.15E+00    0.2     0.00000026       -44.6853154201 -1.34E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    53 OT DIIS     0.15E+00    0.2     0.00000022       -44.6853154201 -1.34E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    54 OT DIIS     0.15E+00    0.2     0.00000021       -44.6853154201 -1.26E-11
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    55 OT DIIS     0.15E+00    0.2     0.00000020       -44.6853154201 -8.51E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    56 OT DIIS     0.15E+00    0.2     0.00000017       -44.6853154201 -8.38E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    57 OT DIIS     0.15E+00    0.2     0.00000015       -44.6853154201 -8.06E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    58 OT DIIS     0.15E+00    0.2     0.00000013       -44.6853154201 -6.20E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    59 OT DIIS     0.15E+00    0.2     0.00000012       -44.6853154201 -5.51E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+    60 OT DIIS     0.15E+00    0.2     0.00000010       -44.6853154201 -3.82E-12
+
+  Leaving inner SCF loop after reaching    60 steps.
+
+
+  Electronic density on regular grids:        -32.0000000000       -0.0000000000
+  Core density on regular grids:               32.0000000000       -0.0000000000
+  Total charge density on r-space grids:       -0.0000000000
+  Total charge density g-space grids:          -0.0000000000
+
+  Overlap energy of the core charge distribution:               0.00000009016136
+  Self energy of the core charge distribution:               -106.80791246189882
+  Core Hamiltonian energy:                                     35.66878911613341
+  Hartree energy:                                              40.63275409447380
+  Exchange-correlation energy:                                -14.17894625899202
+
+  Total energy:                                               -44.68531542012227
+
+  outer SCF iter =    1 RMS gradient =   0.10E-06 energy =        -44.6853154201
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     1 OT DIIS     0.15E+00    0.3     0.00000017       -44.6853154201 -3.02E-12
+
+ *** WARNING in qs_scf_output.F:449 :: The MO information is only  ***
+ *** calculated after SCF convergence is achieved when the orbital ***
+ *** transformation (OT) method is used                            ***
+
+     2 OT DIIS     0.15E+00    0.2     0.00000007       -44.6853154201 -3.92E-12
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:        -32.0000000000       -0.0000000000
+  Core density on regular grids:               32.0000000000       -0.0000000000
+  Total charge density on r-space grids:       -0.0000000001
+  Total charge density g-space grids:          -0.0000000001
+
+  Overlap energy of the core charge distribution:               0.00000009016136
+  Self energy of the core charge distribution:               -106.80791246189882
+  Core Hamiltonian energy:                                     35.66878907309259
+  Hartree energy:                                              40.63275413440824
+  Exchange-correlation energy:                                -14.17894625589257
+
+  Total energy:                                               -44.68531542012921
+
+  outer SCF iter =    2 RMS gradient =   0.69E-07 energy =        -44.6853154201
+  outer SCF loop converged in   2 iterations or   62 steps
+
+
+ MO| EIGENVALUES, OCCUPATION NUMBERS, AND SPHERICAL EIGENVECTORS
+ MO|
+ MO|                             1            2            3            4
+ MO|                         -0.339763    -0.023589    -0.023589    -0.023589
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1  C  2s       -0.271252     0.186974    -0.087869    -0.573388
+ MO|    2     1  C  3s       -0.072832     0.142951    -0.067180    -0.438383
+ MO|    3     1  C  3py       0.000000    -0.007265    -0.186776     0.024026
+ MO|    4     1  C  3pz       0.000000    -0.001122     0.110271    -0.035255
+ MO|    5     1  C  3px       0.000000     0.008899     0.152816     0.000135
+ MO|    6     1  C  4py      -0.000000     0.000131     0.003376    -0.000434
+ MO|    7     1  C  4pz      -0.000000     0.000020    -0.001993     0.000637
+ MO|    8     1  C  4px       0.000000    -0.000161    -0.002762    -0.000002
+ MO|    9     1  C  3d-2     -0.000000     0.000075    -0.007328     0.002343
+ MO|   10     1  C  3d-1      0.000000    -0.000591    -0.010156    -0.000009
+ MO|   11     1  C  3d0       0.000000     0.004611    -0.000688    -0.008188
+ MO|   12     1  C  3d+1     -0.000000     0.000483     0.012413    -0.001597
+ MO|   13     1  C  3d+2     -0.000000    -0.016170    -0.000104    -0.006206
+ MO|
+ MO|   14     2  C  2s       -0.271252    -0.701551     0.039245     0.140926
+ MO|   15     2  C  3s       -0.072832    -0.536370     0.030005     0.107745
+ MO|   16     2  C  3py      -0.000000     0.007265     0.186776    -0.024026
+ MO|   17     2  C  3pz      -0.000000     0.001122    -0.110271     0.035255
+ MO|   18     2  C  3px       0.000000     0.008899     0.152816     0.000135
+ MO|   19     2  C  4py       0.000000    -0.000131    -0.003375     0.000434
+ MO|   20     2  C  4pz      -0.000000    -0.000020     0.001993    -0.000637
+ MO|   21     2  C  4px      -0.000000    -0.000161    -0.002762    -0.000002
+ MO|   22     2  C  3d-2     -0.000000    -0.000075     0.007328    -0.002343
+ MO|   23     2  C  3d-1     -0.000000    -0.000591    -0.010156    -0.000009
+ MO|   24     2  C  3d0       0.000000     0.004141     0.001515     0.015544
+ MO|   25     2  C  3d+1      0.000000    -0.000483    -0.012413     0.001597
+ MO|   26     2  C  3d+2      0.000000     0.001010    -0.001328    -0.006534
+ MO|
+ MO|   27     3  C  2s       -0.271252     0.396173     0.046305     0.562261
+ MO|   28     3  C  3s       -0.072832     0.302893     0.035402     0.429876
+ MO|   29     3  C  3py       0.000000    -0.007265    -0.186776     0.024026
+ MO|   30     3  C  3pz      -0.000000     0.001122    -0.110271     0.035255
+ MO|   31     3  C  3px      -0.000000    -0.008899    -0.152816    -0.000135
+ MO|   32     3  C  4py       0.000000     0.000131     0.003375    -0.000434
+ MO|   33     3  C  4pz       0.000000    -0.000020     0.001993    -0.000637
+ MO|   34     3  C  4px      -0.000000     0.000161     0.002762     0.000002
+ MO|   35     3  C  3d-2      0.000000    -0.000075     0.007328    -0.002343
+ MO|   36     3  C  3d-1      0.000000     0.000591     0.010156     0.000009
+ MO|   37     3  C  3d0       0.000000    -0.014530     0.001395     0.008377
+ MO|   38     3  C  3d+1      0.000000     0.000483     0.012413    -0.001597
+ MO|   39     3  C  3d+2      0.000000    -0.001010     0.001328     0.006534
+ MO|
+ MO|   40     4  C  2s       -0.271252     0.118404     0.002319    -0.129799
+ MO|   41     4  C  3s       -0.072832     0.090526     0.001773    -0.099238
+ MO|   42     4  C  3py      -0.000000     0.007265     0.186776    -0.024026
+ MO|   43     4  C  3pz       0.000000    -0.001122     0.110271    -0.035255
+ MO|   44     4  C  3px      -0.000000    -0.008899    -0.152816    -0.000135
+ MO|   45     4  C  4py       0.000000    -0.000131    -0.003376     0.000434
+ MO|   46     4  C  4pz      -0.000000     0.000021    -0.001993     0.000637
+ MO|   47     4  C  4px       0.000000     0.000161     0.002762     0.000003
+ MO|   48     4  C  3d-2     -0.000000     0.000075    -0.007328     0.002343
+ MO|   49     4  C  3d-1      0.000000     0.000591     0.010156     0.000009
+ MO|   50     4  C  3d0       0.000000     0.005777    -0.002222    -0.015733
+ MO|   51     4  C  3d+1      0.000000    -0.000483    -0.012413     0.001597
+ MO|   52     4  C  3d+2      0.000000     0.016170     0.000104     0.006206
+ MO|
+ MO|   53     5  C  2s       -0.271252     0.000800     0.119281    -0.017342
+ MO|   54     5  C  3s       -0.072832     0.000612     0.091196    -0.013259
+ MO|   55     5  C  3py      -0.000000    -0.186536     0.013295     0.003559
+ MO|   56     5  C  3pz      -0.000000    -0.097684     0.027366     0.224934
+ MO|   57     5  C  3px       0.000000     0.164602     0.015554     0.138335
+ MO|   58     5  C  4py       0.000000     0.003371    -0.000240    -0.000064
+ MO|   59     5  C  4pz      -0.000000     0.001765    -0.000495    -0.004065
+ MO|   60     5  C  4px      -0.000000    -0.002975    -0.000281    -0.002500
+ MO|   61     5  C  3d-2     -0.000000    -0.006492     0.001819     0.014949
+ MO|   62     5  C  3d-1     -0.000000     0.010939     0.001034     0.009193
+ MO|   63     5  C  3d0      -0.000000    -0.000103     0.006766    -0.002517
+ MO|   64     5  C  3d+1     -0.000000    -0.012397     0.000884     0.000237
+ MO|   65     5  C  3d+2      0.000000     0.000744     0.015638    -0.001100
+ MO|
+ MO|   66     6  C  2s       -0.271252     0.027019     0.358449     0.017763
+ MO|   67     6  C  3s       -0.072833     0.020657     0.274052     0.013580
+ MO|   68     6  C  3py       0.000000     0.186536    -0.013295    -0.003559
+ MO|   69     6  C  3pz       0.000000     0.097684    -0.027366    -0.224934
+ MO|   70     6  C  3px       0.000000     0.164602     0.015554     0.138335
+ MO|   71     6  C  4py      -0.000000    -0.003371     0.000240     0.000064
+ MO|   72     6  C  4pz      -0.000000    -0.001765     0.000495     0.004065
+ MO|   73     6  C  4px       0.000000    -0.002975    -0.000281    -0.002500
+ MO|   74     6  C  3d-2      0.000000     0.006492    -0.001819    -0.014949
+ MO|   75     6  C  3d-1     -0.000000     0.010939     0.001034     0.009193
+ MO|   76     6  C  3d0      -0.000000    -0.000370    -0.014892     0.002510
+ MO|   77     6  C  3d+1      0.000000     0.012397    -0.000884    -0.000237
+ MO|   78     6  C  3d+2      0.000000     0.000075    -0.001564     0.001113
+ MO|
+ MO|   79     7  C  2s       -0.271252    -0.023512    -0.703177     0.092450
+ MO|   80     7  C  3s       -0.072833    -0.017976    -0.537613     0.070683
+ MO|   81     7  C  3py      -0.000000    -0.186536     0.013295     0.003559
+ MO|   82     7  C  3pz       0.000000     0.097684    -0.027365    -0.224934
+ MO|   83     7  C  3px      -0.000000    -0.164602    -0.015554    -0.138335
+ MO|   84     7  C  4py      -0.000000     0.003371    -0.000240    -0.000064
+ MO|   85     7  C  4pz       0.000000    -0.001765     0.000494     0.004065
+ MO|   86     7  C  4px       0.000000     0.002975     0.000281     0.002500
+ MO|   87     7  C  3d-2      0.000000     0.006492    -0.001819    -0.014949
+ MO|   88     7  C  3d-1     -0.000000    -0.010939    -0.001034    -0.009193
+ MO|   89     7  C  3d0      -0.000000     0.000489     0.003165     0.001239
+ MO|   90     7  C  3d+1     -0.000000    -0.012397     0.000884     0.000237
+ MO|   91     7  C  3d+2     -0.000000    -0.000075     0.001564    -0.001113
+ MO|
+ MO|   92     8  C  2s       -0.271252    -0.004307     0.225446    -0.092871
+ MO|   93     8  C  3s       -0.072833    -0.003293     0.172365    -0.071004
+ MO|   94     8  C  3py       0.000000     0.186536    -0.013295    -0.003559
+ MO|   95     8  C  3pz      -0.000000    -0.097684     0.027366     0.224934
+ MO|   96     8  C  3px      -0.000000    -0.164602    -0.015554    -0.138335
+ MO|   97     8  C  4py       0.000000    -0.003371     0.000240     0.000064
+ MO|   98     8  C  4pz       0.000000     0.001765    -0.000495    -0.004065
+ MO|   99     8  C  4px      -0.000000     0.002975     0.000281     0.002500
+ MO|  100     8  C  3d-2     -0.000000    -0.006492     0.001819     0.014949
+ MO|  101     8  C  3d-1     -0.000000    -0.010939    -0.001034    -0.009193
+ MO|  102     8  C  3d0      -0.000000    -0.000016     0.004961    -0.001232
+ MO|  103     8  C  3d+1     -0.000000     0.012397    -0.000884    -0.000237
+ MO|  104     8  C  3d+2      0.000000    -0.000744    -0.015638     0.001100
+ MO|
+ MO|                             5            6            7            8
+ MO|                         -0.023589    -0.023589    -0.023589     0.212251
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1  C  2s        0.073480    -0.382277     0.039580    -0.000000
+ MO|    2     1  C  3s        0.056179    -0.292269     0.030261     0.000000
+ MO|    3     1  C  3py      -0.016841     0.019580     0.188103     0.062013
+ MO|    4     1  C  3pz      -0.221715    -0.005827     0.094708    -0.006130
+ MO|    5     1  C  3px       0.145470     0.013930     0.163638    -0.029798
+ MO|    6     1  C  4py       0.000304    -0.000354    -0.003399     0.009609
+ MO|    7     1  C  4pz       0.004007     0.000105    -0.001712    -0.000950
+ MO|    8     1  C  4px      -0.002629    -0.000252    -0.002957    -0.004617
+ MO|    9     1  C  3d-2      0.014735     0.000387    -0.006294     0.000084
+ MO|   10     1  C  3d-1     -0.009668    -0.000926    -0.010875     0.000411
+ MO|   11     1  C  3d0       0.000138     0.014621    -0.000969    -0.000000
+ MO|   12     1  C  3d+1      0.001119    -0.001301    -0.012501    -0.000855
+ MO|   13     1  C  3d+2      0.000968     0.001609    -0.000016    -0.000000
+ MO|
+ MO|   14     2  C  2s        0.005652    -0.104507     0.005257    -0.000000
+ MO|   15     2  C  3s        0.004321    -0.079901     0.004019     0.000000
+ MO|   16     2  C  3py       0.016841    -0.019580    -0.188103    -0.115095
+ MO|   17     2  C  3pz       0.221715     0.005827    -0.094708     0.483031
+ MO|   18     2  C  3px       0.145471     0.013930     0.163638     0.029798
+ MO|   19     2  C  4py      -0.000305     0.000354     0.003399    -0.017833
+ MO|   20     2  C  4pz      -0.004007    -0.000105     0.001712     0.074843
+ MO|   21     2  C  4px      -0.002629    -0.000252    -0.002957     0.004617
+ MO|   22     2  C  3d-2     -0.014735    -0.000387     0.006294    -0.006657
+ MO|   23     2  C  3d-1     -0.009668    -0.000926    -0.010875    -0.000411
+ MO|   24     2  C  3d0      -0.001484    -0.006341     0.000206    -0.000000
+ MO|   25     2  C  3d+1     -0.001119     0.001301     0.012501     0.001586
+ MO|   26     2  C  3d+2      0.001363    -0.015950     0.001337    -0.000000
+ MO|
+ MO|   27     3  C  2s       -0.060057    -0.213717     0.006333     0.000000
+ MO|   28     3  C  3s       -0.045917    -0.163397     0.004842     0.000000
+ MO|   29     3  C  3py      -0.016841     0.019580     0.188103    -0.062013
+ MO|   30     3  C  3pz       0.221715     0.005827    -0.094708    -0.483031
+ MO|   31     3  C  3px      -0.145471    -0.013930    -0.163638     0.039174
+ MO|   32     3  C  4py       0.000304    -0.000354    -0.003400    -0.009609
+ MO|   33     3  C  4pz      -0.004007    -0.000106     0.001712    -0.074843
+ MO|   34     3  C  4px       0.002629     0.000252     0.002957     0.006070
+ MO|   35     3  C  3d-2     -0.014735    -0.000387     0.006294     0.006657
+ MO|   36     3  C  3d-1      0.009668     0.000926     0.010875    -0.000540
+ MO|   37     3  C  3d0      -0.000367    -0.004484     0.000188     0.000000
+ MO|   38     3  C  3d+1      0.001119    -0.001301    -0.012501     0.000855
+ MO|   39     3  C  3d+2     -0.001363     0.015950    -0.001337     0.000000
+ MO|
+ MO|   40     4  C  2s       -0.019075     0.700501    -0.051171     0.000000
+ MO|   41     4  C  3s       -0.014584     0.535567    -0.039123    -0.000000
+ MO|   42     4  C  3py       0.016841    -0.019580    -0.188103     0.115095
+ MO|   43     4  C  3pz      -0.221715    -0.005827     0.094708     0.006130
+ MO|   44     4  C  3px      -0.145470    -0.013930    -0.163638    -0.039174
+ MO|   45     4  C  4py      -0.000304     0.000354     0.003400     0.017833
+ MO|   46     4  C  4pz       0.004007     0.000105    -0.001711     0.000950
+ MO|   47     4  C  4px       0.002629     0.000252     0.002958    -0.006070
+ MO|   48     4  C  3d-2      0.014735     0.000387    -0.006294    -0.000084
+ MO|   49     4  C  3d-1      0.009668     0.000926     0.010875     0.000540
+ MO|   50     4  C  3d0       0.001713    -0.003796     0.000575    -0.000000
+ MO|   51     4  C  3d+1     -0.001119     0.001301     0.012501    -0.001586
+ MO|   52     4  C  3d+2     -0.000968    -0.001609     0.000016     0.000000
+ MO|
+ MO|   53     5  C  2s       -0.145502     0.043271     0.697842    -0.000000
+ MO|   54     5  C  3s       -0.111243     0.033083     0.533534     0.000000
+ MO|   55     5  C  3py      -0.004294     0.190645    -0.014687    -0.203964
+ MO|   56     5  C  3pz      -0.017403    -0.101793     0.003708     0.021853
+ MO|   57     5  C  3px      -0.025313     0.155712    -0.014343     0.156027
+ MO|   58     5  C  4py       0.000078    -0.003445     0.000266    -0.031603
+ MO|   59     5  C  4pz       0.000314     0.001840    -0.000067     0.003386
+ MO|   60     5  C  4px       0.000458    -0.002814     0.000259     0.024176
+ MO|   61     5  C  3d-2     -0.001157    -0.006765     0.000246     0.000301
+ MO|   62     5  C  3d-1     -0.001682     0.010348    -0.000953     0.002150
+ MO|   63     5  C  3d0      -0.015209    -0.001201    -0.004316     0.000000
+ MO|   64     5  C  3d+1     -0.000285     0.012670    -0.000976    -0.002811
+ MO|   65     5  C  3d+2      0.007474    -0.000260    -0.001127     0.000000
+ MO|
+ MO|   66     6  C  2s        0.600270     0.000276    -0.186279    -0.000000
+ MO|   67     6  C  3s        0.458936     0.000211    -0.142419    -0.000000
+ MO|   68     6  C  3py       0.004294    -0.190645     0.014687    -0.272937
+ MO|   69     6  C  3pz       0.017403     0.101793    -0.003708     0.031228
+ MO|   70     6  C  3px      -0.025313     0.155712    -0.014343    -0.156027
+ MO|   71     6  C  4py      -0.000078     0.003445    -0.000266    -0.042290
+ MO|   72     6  C  4pz      -0.000315    -0.001840     0.000067     0.004839
+ MO|   73     6  C  4px       0.000457    -0.002814     0.000259    -0.024176
+ MO|   74     6  C  3d-2      0.001157     0.006765    -0.000246     0.000430
+ MO|   75     6  C  3d-1     -0.001682     0.010348    -0.000953    -0.002150
+ MO|   76     6  C  3d0       0.007474     0.000460    -0.004385    -0.000000
+ MO|   77     6  C  3d+1      0.000285    -0.012670     0.000976    -0.003762
+ MO|   78     6  C  3d+2      0.005923     0.001543     0.016197     0.000000
+ MO|
+ MO|   79     7  C  2s        0.092853     0.017940    -0.109796    -0.000000
+ MO|   80     7  C  3s        0.070990     0.013716    -0.083944    -0.000000
+ MO|   81     7  C  3py      -0.004294     0.190645    -0.014687     0.203965
+ MO|   82     7  C  3pz       0.017403     0.101793    -0.003708    -0.031228
+ MO|   83     7  C  3px       0.025313    -0.155712     0.014343     0.333135
+ MO|   84     7  C  4py       0.000077    -0.003446     0.000265     0.031603
+ MO|   85     7  C  4pz      -0.000314    -0.001840     0.000067    -0.004839
+ MO|   86     7  C  4px      -0.000458     0.002814    -0.000259     0.051618
+ MO|   87     7  C  3d-2      0.001157     0.006765    -0.000246    -0.000430
+ MO|   88     7  C  3d-1      0.001682    -0.010348     0.000953     0.004591
+ MO|   89     7  C  3d0       0.016105     0.000160    -0.005686     0.000000
+ MO|   90     7  C  3d+1     -0.000285     0.012670    -0.000976     0.002811
+ MO|   91     7  C  3d+2     -0.005923    -0.001543    -0.016197    -0.000000
+ MO|
+ MO|   92     8  C  2s       -0.547621    -0.061487    -0.401767     0.000000
+ MO|   93     8  C  3s       -0.418683    -0.047010    -0.307170     0.000000
+ MO|   94     8  C  3py       0.004294    -0.190645     0.014687     0.272937
+ MO|   95     8  C  3pz      -0.017403    -0.101793     0.003708    -0.021853
+ MO|   96     8  C  3px       0.025313    -0.155712     0.014343    -0.333135
+ MO|   97     8  C  4py      -0.000078     0.003445    -0.000265     0.042290
+ MO|   98     8  C  4pz       0.000315     0.001840    -0.000067    -0.003386
+ MO|   99     8  C  4px      -0.000457     0.002814    -0.000259    -0.051617
+ MO|  100     8  C  3d-2     -0.001157    -0.006765     0.000246    -0.000301
+ MO|  101     8  C  3d-1      0.001682    -0.010348     0.000953    -0.004591
+ MO|  102     8  C  3d0      -0.008369     0.000581     0.014388    -0.000000
+ MO|  103     8  C  3d+1      0.000285    -0.012670     0.000976     0.003762
+ MO|  104     8  C  3d+2     -0.007474     0.000260     0.001127     0.000000
+ MO|
+ MO|                             9           10           11           12
+ MO|                          0.212251     0.212251     0.212251     0.212251
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1  C  2s        0.000000    -0.000000     0.000000     0.000000
+ MO|    2     1  C  3s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|    3     1  C  3py      -0.115447    -0.072430    -0.393331     0.122630
+ MO|    4     1  C  3pz      -0.028963     0.024686     0.143660     0.480146
+ MO|    5     1  C  3px       0.412257    -0.265696    -0.002107     0.041731
+ MO|    6     1  C  4py      -0.017888    -0.011223    -0.060945     0.019001
+ MO|    7     1  C  4pz      -0.004488     0.003825     0.022259     0.074396
+ MO|    8     1  C  4px       0.063877    -0.041169    -0.000326     0.006466
+ MO|    9     1  C  3d-2      0.000399    -0.000340    -0.001980    -0.006618
+ MO|   10     1  C  3d-1     -0.005682     0.003662     0.000029    -0.000575
+ MO|   11     1  C  3d0       0.000000     0.000000     0.000000     0.000000
+ MO|   12     1  C  3d+1      0.001591     0.000998     0.005421    -0.001690
+ MO|   13     1  C  3d+2     -0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|   14     2  C  2s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   15     2  C  3s        0.000000    -0.000000    -0.000000    -0.000000
+ MO|   16     2  C  3py      -0.246421    -0.311257     0.210038    -0.057595
+ MO|   17     2  C  3pz      -0.025788    -0.102260     0.089305    -0.017229
+ MO|   18     2  C  3px      -0.412257     0.265696     0.002107    -0.041732
+ MO|   19     2  C  4py      -0.038182    -0.048228     0.032545    -0.008924
+ MO|   20     2  C  4pz      -0.003996    -0.015845     0.013837    -0.002669
+ MO|   21     2  C  4px      -0.063877     0.041169     0.000326    -0.006466
+ MO|   22     2  C  3d-2      0.000355     0.001409    -0.001231     0.000237
+ MO|   23     2  C  3d-1      0.005682    -0.003662    -0.000029     0.000575
+ MO|   24     2  C  3d0      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   25     2  C  3d+1      0.003396     0.004290    -0.002895     0.000794
+ MO|   26     2  C  3d+2      0.000000    -0.000000     0.000000     0.000000
+ MO|
+ MO|   27     3  C  2s       -0.000000    -0.000000     0.000000    -0.000000
+ MO|   28     3  C  3s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   29     3  C  3py       0.115447     0.072430     0.393331    -0.122630
+ MO|   30     3  C  3pz       0.025788     0.102260    -0.089305     0.017229
+ MO|   31     3  C  3px       0.085797     0.262839     0.159463    -0.044024
+ MO|   32     3  C  4py       0.017888     0.011223     0.060945    -0.019001
+ MO|   33     3  C  4pz       0.003996     0.015845    -0.013837     0.002669
+ MO|   34     3  C  4px       0.013293     0.040726     0.024708    -0.006821
+ MO|   35     3  C  3d-2     -0.000355    -0.001409     0.001231    -0.000237
+ MO|   36     3  C  3d-1     -0.001182    -0.003623    -0.002198     0.000607
+ MO|   37     3  C  3d0       0.000000     0.000000     0.000000    -0.000000
+ MO|   38     3  C  3d+1     -0.001591    -0.000998    -0.005421     0.001690
+ MO|   39     3  C  3d+2     -0.000000    -0.000000    -0.000000    -0.000000
+ MO|
+ MO|   40     4  C  2s        0.000000     0.000000     0.000000    -0.000000
+ MO|   41     4  C  3s       -0.000000     0.000000     0.000000     0.000000
+ MO|   42     4  C  3py       0.246421     0.311257    -0.210038     0.057595
+ MO|   43     4  C  3pz       0.028963    -0.024686    -0.143660    -0.480146
+ MO|   44     4  C  3px      -0.085797    -0.262839    -0.159463     0.044024
+ MO|   45     4  C  4py       0.038182     0.048228    -0.032545     0.008924
+ MO|   46     4  C  4pz       0.004488    -0.003825    -0.022259    -0.074396
+ MO|   47     4  C  4px      -0.013293    -0.040726    -0.024708     0.006821
+ MO|   48     4  C  3d-2     -0.000399     0.000340     0.001980     0.006618
+ MO|   49     4  C  3d-1      0.001182     0.003623     0.002198    -0.000607
+ MO|   50     4  C  3d0       0.000000    -0.000000    -0.000000    -0.000000
+ MO|   51     4  C  3d+1     -0.003396    -0.004290     0.002895    -0.000794
+ MO|   52     4  C  3d+2      0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO|   53     5  C  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   54     5  C  3s        0.000000    -0.000000    -0.000000    -0.000000
+ MO|   55     5  C  3py      -0.135854     0.303055    -0.035698    -0.274336
+ MO|   56     5  C  3pz      -0.068093     0.193272     0.012969    -0.031371
+ MO|   57     5  C  3px      -0.063900    -0.182886     0.274507    -0.338800
+ MO|   58     5  C  4py      -0.021050     0.046956    -0.005531    -0.042507
+ MO|   59     5  C  4pz      -0.010551     0.029946     0.002010    -0.004860
+ MO|   60     5  C  4px      -0.009901    -0.028337     0.042533    -0.052495
+ MO|   61     5  C  3d-2     -0.000938     0.002664     0.000179    -0.000432
+ MO|   62     5  C  3d-1     -0.000881    -0.002521     0.003783    -0.004669
+ MO|   63     5  C  3d0       0.000000     0.000000    -0.000000     0.000000
+ MO|   64     5  C  3d+1     -0.001872     0.004177    -0.000492    -0.003781
+ MO|   65     5  C  3d+2      0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO|   66     6  C  2s        0.000000     0.000000    -0.000000     0.000000
+ MO|   67     6  C  3s        0.000000     0.000000     0.000000     0.000000
+ MO|   68     6  C  3py       0.190606    -0.225480    -0.197268    -0.188581
+ MO|   69     6  C  3pz       0.429961     0.190415     0.170324    -0.033664
+ MO|   70     6  C  3px       0.063900     0.182886    -0.274507     0.338800
+ MO|   71     6  C  4py       0.029533    -0.034937    -0.030566    -0.029220
+ MO|   72     6  C  4pz       0.066620     0.029504     0.026391    -0.005216
+ MO|   73     6  C  4px       0.009901     0.028337    -0.042533     0.052495
+ MO|   74     6  C  3d-2      0.005926     0.002624     0.002347    -0.000464
+ MO|   75     6  C  3d-1      0.000881     0.002521    -0.003783     0.004669
+ MO|   76     6  C  3d0       0.000000     0.000000     0.000000     0.000000
+ MO|   77     6  C  3d+1      0.002627    -0.003108    -0.002719    -0.002599
+ MO|   78     6  C  3d+2     -0.000000    -0.000000     0.000000    -0.000000
+ MO|
+ MO|   79     7  C  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   80     7  C  3s        0.000000    -0.000000    -0.000000    -0.000000
+ MO|   81     7  C  3py       0.135854    -0.303055     0.035698     0.274336
+ MO|   82     7  C  3pz      -0.429961    -0.190415    -0.170324     0.033664
+ MO|   83     7  C  3px       0.067075     0.055940    -0.328862    -0.158575
+ MO|   84     7  C  4py       0.021050    -0.046956     0.005531     0.042507
+ MO|   85     7  C  4pz      -0.066620    -0.029504    -0.026391     0.005216
+ MO|   86     7  C  4px       0.010393     0.008667    -0.050955    -0.024571
+ MO|   87     7  C  3d-2     -0.005926    -0.002624    -0.002347     0.000464
+ MO|   88     7  C  3d-1      0.000924     0.000771    -0.004533    -0.002186
+ MO|   89     7  C  3d0      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   90     7  C  3d+1      0.001872    -0.004177     0.000492     0.003781
+ MO|   91     7  C  3d+2     -0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO|   92     8  C  2s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   93     8  C  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   94     8  C  3py      -0.190606     0.225480     0.197268     0.188581
+ MO|   95     8  C  3pz       0.068093    -0.193272    -0.012969     0.031371
+ MO|   96     8  C  3px      -0.067075    -0.055940     0.328862     0.158575
+ MO|   97     8  C  4py      -0.029533     0.034937     0.030566     0.029220
+ MO|   98     8  C  4pz       0.010551    -0.029947    -0.002010     0.004861
+ MO|   99     8  C  4px      -0.010393    -0.008667     0.050955     0.024571
+ MO|  100     8  C  3d-2      0.000938    -0.002664    -0.000179     0.000432
+ MO|  101     8  C  3d-1     -0.000924    -0.000771     0.004533     0.002186
+ MO|  102     8  C  3d0      -0.000000     0.000000     0.000000    -0.000000
+ MO|  103     8  C  3d+1     -0.002627     0.003108     0.002719     0.002599
+ MO|  104     8  C  3d+2     -0.000000    -0.000000    -0.000000    -0.000000
+ MO|
+ MO|                            13           14           15           16
+ MO|                          0.212251     0.442084     0.442084     0.442084
+ MO|
+ MO|                          2.000000     2.000000     2.000000     2.000000
+ MO|
+ MO|    1     1  C  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|    2     1  C  3s       -0.000000     0.000000    -0.000000    -0.000000
+ MO|    3     1  C  3py      -0.246383    -0.231397     0.150594     0.331062
+ MO|    4     1  C  3pz       0.014407     0.312776    -0.117852     0.272225
+ MO|    5     1  C  3px      -0.098428    -0.185610    -0.386338     0.046005
+ MO|    6     1  C  4py      -0.038176    -0.011935     0.007767     0.017075
+ MO|    7     1  C  4pz       0.002232     0.016132    -0.006078     0.014040
+ MO|    8     1  C  4px      -0.015251    -0.009573    -0.019926     0.002373
+ MO|    9     1  C  3d-2     -0.000199    -0.024595     0.009267    -0.021406
+ MO|   10     1  C  3d-1      0.001357     0.014595     0.030379    -0.003618
+ MO|   11     1  C  3d0      -0.000000     0.000000     0.000000    -0.000000
+ MO|   12     1  C  3d+1      0.003396     0.018195    -0.011842    -0.026032
+ MO|   13     1  C  3d+2      0.000000     0.000000     0.000000     0.000000
+ MO|
+ MO|   14     2  C  2s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   15     2  C  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   16     2  C  3py      -0.185978    -0.231397     0.150594     0.331062
+ MO|   17     2  C  3pz       0.012578     0.312776    -0.117852     0.272225
+ MO|   18     2  C  3px       0.098428    -0.185610    -0.386338     0.046005
+ MO|   19     2  C  4py      -0.028816    -0.011934     0.007767     0.017075
+ MO|   20     2  C  4pz       0.001949     0.016132    -0.006079     0.014040
+ MO|   21     2  C  4px       0.015251    -0.009573    -0.019926     0.002373
+ MO|   22     2  C  3d-2     -0.000173    -0.024595     0.009267    -0.021406
+ MO|   23     2  C  3d-1     -0.001357     0.014595     0.030379    -0.003618
+ MO|   24     2  C  3d0       0.000000    -0.000000     0.000000    -0.000000
+ MO|   25     2  C  3d+1      0.002563     0.018195    -0.011842    -0.026032
+ MO|   26     2  C  3d+2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|
+ MO|   27     3  C  2s        0.000000     0.000000     0.000000     0.000000
+ MO|   28     3  C  3s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   29     3  C  3py       0.246383    -0.231397     0.150594     0.331062
+ MO|   30     3  C  3pz      -0.012578     0.312776    -0.117852     0.272225
+ MO|   31     3  C  3px      -0.384091    -0.185610    -0.386338     0.046005
+ MO|   32     3  C  4py       0.038176    -0.011935     0.007767     0.017075
+ MO|   33     3  C  4pz      -0.001949     0.016132    -0.006078     0.014041
+ MO|   34     3  C  4px      -0.059513    -0.009573    -0.019926     0.002373
+ MO|   35     3  C  3d-2      0.000173    -0.024595     0.009267    -0.021406
+ MO|   36     3  C  3d-1      0.005294     0.014595     0.030379    -0.003618
+ MO|   37     3  C  3d0      -0.000000    -0.000000    -0.000000     0.000000
+ MO|   38     3  C  3d+1     -0.003396     0.018195    -0.011842    -0.026032
+ MO|   39     3  C  3d+2      0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|   40     4  C  2s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   41     4  C  3s        0.000000     0.000000     0.000000    -0.000000
+ MO|   42     4  C  3py       0.185978    -0.231397     0.150594     0.331062
+ MO|   43     4  C  3pz      -0.014407     0.312776    -0.117852     0.272225
+ MO|   44     4  C  3px       0.384091    -0.185610    -0.386338     0.046005
+ MO|   45     4  C  4py       0.028816    -0.011935     0.007767     0.017075
+ MO|   46     4  C  4pz      -0.002232     0.016132    -0.006079     0.014040
+ MO|   47     4  C  4px       0.059513    -0.009573    -0.019926     0.002372
+ MO|   48     4  C  3d-2      0.000199    -0.024595     0.009267    -0.021406
+ MO|   49     4  C  3d-1     -0.005294     0.014595     0.030379    -0.003618
+ MO|   50     4  C  3d0      -0.000000     0.000000    -0.000000     0.000000
+ MO|   51     4  C  3d+1     -0.002563     0.018195    -0.011842    -0.026032
+ MO|   52     4  C  3d+2     -0.000000     0.000000     0.000000    -0.000000
+ MO|
+ MO|   53     5  C  2s       -0.000000     0.000000     0.000000    -0.000000
+ MO|   54     5  C  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   55     5  C  3py      -0.156324     0.231397    -0.150594    -0.331062
+ MO|   56     5  C  3pz       0.457440    -0.312776     0.117852    -0.272225
+ MO|   57     5  C  3px       0.029288     0.185610     0.386338    -0.046005
+ MO|   58     5  C  4py      -0.024222     0.011935    -0.007767    -0.017075
+ MO|   59     5  C  4pz       0.070878    -0.016132     0.006078    -0.014040
+ MO|   60     5  C  4px       0.004538     0.009573     0.019926    -0.002373
+ MO|   61     5  C  3d-2      0.006305    -0.024595     0.009267    -0.021406
+ MO|   62     5  C  3d-1      0.000404     0.014595     0.030379    -0.003618
+ MO|   63     5  C  3d0       0.000000    -0.000000     0.000000     0.000000
+ MO|   64     5  C  3d+1     -0.002155     0.018195    -0.011842    -0.026032
+ MO|   65     5  C  3d+2     -0.000000    -0.000000     0.000000    -0.000000
+ MO|
+ MO|   66     6  C  2s       -0.000000    -0.000000    -0.000000     0.000000
+ MO|   67     6  C  3s        0.000000    -0.000000     0.000000    -0.000000
+ MO|   68     6  C  3py       0.129339     0.231397    -0.150594    -0.331062
+ MO|   69     6  C  3pz      -0.025079    -0.312776     0.117852    -0.272225
+ MO|   70     6  C  3px      -0.029288     0.185610     0.386338    -0.046005
+ MO|   71     6  C  4py       0.020040     0.011934    -0.007767    -0.017075
+ MO|   72     6  C  4pz      -0.003886    -0.016132     0.006078    -0.014041
+ MO|   73     6  C  4px      -0.004538     0.009573     0.019926    -0.002373
+ MO|   74     6  C  3d-2     -0.000346    -0.024595     0.009267    -0.021406
+ MO|   75     6  C  3d-1     -0.000404     0.014595     0.030379    -0.003618
+ MO|   76     6  C  3d0      -0.000000    -0.000000    -0.000000    -0.000000
+ MO|   77     6  C  3d+1      0.001783     0.018195    -0.011842    -0.026032
+ MO|   78     6  C  3d+2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|
+ MO|   79     7  C  2s       -0.000000    -0.000000     0.000000     0.000000
+ MO|   80     7  C  3s       -0.000000     0.000000    -0.000000     0.000000
+ MO|   81     7  C  3py       0.156324     0.231397    -0.150594    -0.331062
+ MO|   82     7  C  3pz       0.025079    -0.312776     0.117852    -0.272225
+ MO|   83     7  C  3px      -0.031118     0.185610     0.386338    -0.046005
+ MO|   84     7  C  4py       0.024222     0.011935    -0.007767    -0.017075
+ MO|   85     7  C  4pz       0.003886    -0.016132     0.006078    -0.014040
+ MO|   86     7  C  4px      -0.004822     0.009573     0.019926    -0.002373
+ MO|   87     7  C  3d-2      0.000346    -0.024595     0.009267    -0.021406
+ MO|   88     7  C  3d-1     -0.000429     0.014595     0.030379    -0.003618
+ MO|   89     7  C  3d0       0.000000    -0.000000     0.000000    -0.000000
+ MO|   90     7  C  3d+1      0.002155     0.018195    -0.011842    -0.026032
+ MO|   91     7  C  3d+2      0.000000    -0.000000     0.000000    -0.000000
+ MO|
+ MO|   92     8  C  2s        0.000000     0.000000    -0.000000    -0.000000
+ MO|   93     8  C  3s        0.000000    -0.000000     0.000000     0.000000
+ MO|   94     8  C  3py      -0.129339     0.231397    -0.150594    -0.331062
+ MO|   95     8  C  3pz      -0.457440    -0.312776     0.117852    -0.272225
+ MO|   96     8  C  3px       0.031118     0.185610     0.386338    -0.046005
+ MO|   97     8  C  4py      -0.020040     0.011935    -0.007767    -0.017075
+ MO|   98     8  C  4pz      -0.070878    -0.016132     0.006078    -0.014041
+ MO|   99     8  C  4px       0.004822     0.009573     0.019925    -0.002373
+ MO|  100     8  C  3d-2     -0.006305    -0.024595     0.009267    -0.021406
+ MO|  101     8  C  3d-1      0.000429     0.014595     0.030379    -0.003618
+ MO|  102     8  C  3d0       0.000000     0.000000    -0.000000     0.000000
+ MO|  103     8  C  3d+1     -0.001783     0.018195    -0.011842    -0.026032
+ MO|  104     8  C  3d+2     -0.000000    -0.000000    -0.000000     0.000000
+ MO|
+ MO| E(Fermi):            0.442084 a.u.         12.029705 eV
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -44.685315420129214
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+                                                        Electric Polarizability
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                                FULL_ALL
+ LINRES| EPS                                                            1.0E-10
+ LINRES| MAX_ITER                                                          1000
+
+  Total energy ground state:                                 -44.68531542013007
+
+ POLAR| Starting polarizability calculation
+ POLAR| Initialization of the polar environment
+ POLAR| Self consistent optimization of the response wavefunctions
+
+
+ POLAR| Response to the perturbation operator Berry phase_x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.4829150970        0.01
+        2        PCG       F         0.99E+00      0.0189559252        0.24
+        3        PCG       F         0.42E+00      0.0015375815        0.47
+        4        PCG       F         0.70E+00      0.0001293317        0.70
+        5        PCG       F         0.62E+00      0.0000238744        0.93
+        6        PCG       F         0.54E+00      0.0000007100        1.16
+        7        PCG       F         0.65E+00      0.0000000068        1.39
+        8        PCG       F         0.87E+00      0.0000000001        1.62
+  The linear solver converged in    8 iterations.                           1.62
+
+ POLAR| Response to the perturbation operator Berry phase_y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.4829150977        0.00
+        2        PCG       F         0.95E+00      0.0382714249        0.23
+        3        PCG       F         0.39E+00      0.0013271338        0.46
+        4        PCG       F         0.60E+00      0.0000476691        0.69
+        5        PCG       F         0.82E+00      0.0000069140        0.92
+        6        PCG       F         0.46E+00      0.0000003392        1.15
+        7        PCG       F         0.83E+00      0.0000000042        1.39
+        8        PCG       F         0.84E+00      0.0000000001        1.61
+        9        PCG       F         0.81E+00      0.0000000000        1.84
+  The linear solver converged in    9 iterations.                           1.84
+
+ POLAR| Response to the perturbation operator Berry phase_z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.4829150969        0.00
+        2        PCG       F         0.91E+00      0.0737051043        0.23
+        3        PCG       F         0.39E+00      0.0007539817        0.46
+        4        PCG       F         0.67E+00      0.0000515400        0.69
+        5        PCG       F         0.65E+00      0.0000084077        0.92
+        6        PCG       F         0.53E+00      0.0000002658        1.15
+        7        PCG       F         0.90E+00      0.0000000028        1.38
+        8        PCG       F         0.83E+00      0.0000000001        1.62
+        9        PCG       F         0.85E+00      0.0000000000        1.85
+  The linear solver converged in    9 iterations.                           1.85
+
+ POLAR| Polarizability tensor [a.u.]
+ POLAR| xx,yy,zz           91.848998757906    89.046092655278    87.577563888255
+ POLAR| xy,xz,yz            1.060102508140    -1.194042256402     1.736105256095
+ POLAR| yx,zx,zy            1.060165920031    -1.194033577288     1.736098087500
+
+ POLAR| Polarizability tensor [ang^3]
+ POLAR| xx,yy,zz           13.610617201474    13.195269374819    12.977655866043
+ POLAR| xy,xz,yz            0.157090982240    -0.176938804930     0.257264253086
+ POLAR| yx,zx,zy            0.157100378912    -0.176937518818     0.257263190810
+  POLAR : CheckSum  =                                         0.271677051240E+03
+
+ ===============================================================================
+                        ENDED LINRES CALCULATION
+ ===============================================================================
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    16 x    16 x    16              4390912       0.0%    100.0%      0.0%     
+ flops    16 x    16 x    52             13471744       0.0%    100.0%      0.0%     
+ flops    52 x    16 x    16             16613376       0.0%    100.0%      0.0%     
+ flops    13 x    13 x    16             22389120       0.0%    100.0%      0.0%     
+ flops    52 x    16 x    52             44302336       0.0%    100.0%      0.0%     
+ flops    13 x    16 x    13             81682432       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                       182.849920E+06       0.0%    100.0%      0.0%
+ flops max/rank                    100.356288E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                              21422       0.0%    100.0%      0.0%
+ number of processed stacks                  3352       0.0%    100.0%      0.0%
+ average stack size                                     0.0       6.4       0.0
+ marketing flops                   200.583168E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           1586
+ max memory usage/rank             876.154880E+06
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                    3172
+ MPI messages size (bytes):
+  total size                        11.485184E+06
+  min size                           0.000000E+00
+  max size                          13.312000E+03
+  average size                       3.620802E+03
+ MPI breakdown and total messages size (bytes):
+             size <=      128                 973                        0
+       128 < size <=     8192                2084                  9954304
+      8192 < size <=    32768                 115                  1530880
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                7                     12.
+ MP_Allreduce         7485                      8.
+ MP_Alltoall          6889                   1210.
+ MP_ISend            10100                   1211.
+ MP_IRecv            10840                   1055.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 2     collocate ortho    CPU                                1801552      38.46%
+ 2     integrate ortho    CPU                                1421408      30.34%
+ 3     collocate ortho    CPU                                 739456      15.78%
+ 3     integrate ortho    CPU                                 583424      12.45%
+ 4     collocate ortho    CPU                                  77608       1.66%
+ 4     integrate ortho    CPU                                  61232       1.31%
+ 0     collocate general  CPU                                      8       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           3226     0.000     0.000     0.159     0.161
+ 2d_local                          1605     0.001     0.001     0.112     0.112
+ 2d_l_bw_o_36_36_18                 542     0.057     0.057     0.057     0.057
+ 2d_l_fw_o_36_36_18                 478     0.052     0.053     0.052     0.053
+ 1d_local                          1605     0.001     0.001     0.045     0.046
+ 1d_l_bw_o_36_648                   542     0.023     0.024     0.023     0.024
+ 1d_l_fw_o_36_648                   478     0.020     0.021     0.020     0.021
+ register_2d_local                    8     0.000     0.000     0.002     0.002
+ register_2d_l_fw_o_36_36_18          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_36_36_18          1     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_20_20_10                 109     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_20_20_10                  86     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_20_201                   109     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_20_201                    86     0.000     0.000     0.000     0.000
+ register_1d_local                    8     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_12_12_6                  109     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_20_20_10          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_12_12_6           1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_12_12_6                   86     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_8_8_4             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_648            1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_8_8_4                    109     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_648            1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_12_73                     86     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_12_73                    109     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_8_8_4                     86     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_8_33                     109     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_8_33                      86     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_8_8_4             1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_12_12_6           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_20_20_10          1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_20_201            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_73             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_8_33              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_20_201            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_8_33              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_73             1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 179
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                5
+ MP_Bcast               98                  41882.
+ MP_Allreduce         1677                     34.
+ MP_Sync                77
+ MP_Alltoall          1623                 489549.
+ MP_SendRecv           565                  46585.
+ MP_ISendRecv          344                  56896.
+ MP_Wait               344
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ S. Luber, M. Iannuzzi, J. Hutter.
+ J. Chem. Phys. 141, 094503 (2014).
+ Raman spectra from ab initio molecular dynamics and its application to liquid 
+ S-methyloxirane.
+ https://doi.org/10.1063/1.4894425
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ A. D. Becke.
+ Phys. Rev. A 38, 3098-3100 (1988).
+ Density-functional exchange-energy approximation with correct asymptotic 
+ behavior.
+ https://doi.org/10.1103/PhysRevA.38.3098
+
+ C. T. Lee, W. T. Yang, R. G. Parr.
+ Phys. Rev. B 37, 785-789 (1988).
+ Development of the Colle-Salvetti correlation-energy formula into a functional 
+ of the electron density.
+ https://doi.org/10.1103/PhysRevB.37.785
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.003   15.573   15.573
+ qs_energies                          1  2.0    0.000    0.000   10.144   10.144
+ scf_env_do_scf                       1  3.0    0.000    0.000    9.989    9.989
+ scf_env_do_scf_inner_loop           62  4.0    0.001    0.002    9.813    9.813
+ qs_rho_update_rho_low              109  6.1    0.000    0.000    8.013    8.013
+ calculate_rho_elec                 109  7.1    0.005    0.005    8.013    8.013
+ grid_collocate_task_list           109  8.1    7.898    7.931    7.898    7.931
+ integrate_v_rspace                  86  8.7    0.001    0.001    6.724    6.761
+ grid_integrate_task_list            86  9.7    6.688    6.725    6.688    6.725
+ linres_calculation                   1  2.0    0.000    0.000    5.415    5.415
+ linres_calculation_low               1  3.0    0.000    0.001    5.415    5.415
+ polar_response                       1  4.0    0.000    0.000    5.315    5.315
+ linres_solver                        3  5.0    0.001    0.001    5.315    5.315
+ apply_op                            26  6.0    0.000    0.000    5.305    5.305
+ qs_ks_update_qs_env                 65  5.0    0.000    0.000    5.182    5.182
+ rebuild_ks_matrix                   63  6.0    0.000    0.000    5.180    5.180
+ qs_ks_build_kohn_sham_matrix        63  7.0    0.004    0.004    5.180    5.180
+ sum_up_and_integrate                63  8.0    0.000    0.000    4.921    4.949
+ apply_op_2_dft                      23  7.0    0.000    0.000    1.872    1.882
+ p_env_update_rho                    23  7.0    0.000    0.000    1.687    1.687
+ dbcsr_multiply_generic            1586 10.0    0.017    0.018    0.329    0.354
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 63
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 21:05:21.116
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                669504
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
